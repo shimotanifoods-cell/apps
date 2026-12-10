@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小学3・4年 算数</title>
+<meta name="claude:search" content="小学3・4年の算数を学ぶゲームアプリ。下のタブで「れんしゅう」「テスト」「九九」「ごほうび」を切りかえ、計算・数・はかる図形の単元を4つのボタンから選んで答えます。正かいでキャンディがたまり、うさぎのモモの着せかえやシール集め、毎日スタンプ、レベルアップができます。100点まんてんのテストと答案・賞状つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしくて元気、ほめ上手。3年生の女の子がひとりで進められる
+   IDEA: うさぎのモモと算数の国をめぐる。下のタブで れんしゅう・テスト・九九・ごほうび
+   PICTURE: 着せかえできるモモが各画面のまん中で反応する
+   COLOUR and TYPE: ピーチピンク地・ミント・はちみつ色・プラムの文字 / Zen Maru Gothic
+   LAYOUT: 1列のカード。見出しで区切った単元ボタン2列、下に固定タブ */
+:root{color-scheme:light dark;--bg:light-dark(#ffe9f0,#2a1830);--card:light-dark(#fff,#3a2443);--ink:light-dark(#3a2340,#fbeef5);--sub:light-dark(#8a6b86,#cdb3c8);--mint:light-dark(#2bb3a3,#4fd3c1);--mintd:light-dark(#1d8478,#2a9e8f);--pink:light-dark(#ff5c93,#ff7eaa);--pinkd:light-dark(#d93a72,#c4406f);--honey:light-dark(#ffc93c,#ffd45e);--line:light-dark(#f6c6d8,#5a3d63);--sky:light-dark(#6c8cff,#94adff);--soft:light-dark(#fff4f8,#33203b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;min-height:100vh;transition:background .3s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:600px;margin:0 auto;padding:12px max(4vw,12px) 110px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;min-height:46px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:900;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.back{background:var(--card);border-radius:14px;padding:8px 14px;font-weight:900;box-shadow:0 3px 0 var(--line);min-height:44px}
+.candy{width:22px;height:22px;flex:none}
+h1{margin:2px 0 4px;font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:900;text-wrap:balance}
+h1 b{color:var(--pink)}
+.sub{color:var(--sub);font-size:15px;margin:0 0 6px}
+.sec{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;margin:22px 2px 8px}
+.sec i{width:10px;height:22px;border-radius:5px;flex:none}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line);margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.u{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:12px;box-shadow:0 5px 0 var(--line);text-align:left;min-height:80px;transition:transform .08s}
+.u:active,.big:active,.ch button:active,.pad button:active,.back:active{transform:translateY(4px);box-shadow:none}
+.u .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff}
+.u .nm{font-weight:900;font-size:16px;line-height:1.25;display:block}
+.u .st{display:flex;gap:1px;margin-top:3px}
+.u .st svg{width:16px;height:16px}
+.u.wide{grid-column:1/-1}
+.u.mix{background:var(--soft)}
+.big{display:block;width:100%;min-height:58px;border-radius:18px;font-weight:900;font-size:20px;background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pinkd);margin-top:12px;padding:8px 12px;line-height:1.3}
+.big small{display:block;font-size:13px;font-weight:700;opacity:.92}
+.big.m{background:var(--mint);box-shadow:0 5px 0 var(--mintd)}
+.big.w{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.big:disabled{background:var(--line);box-shadow:none;color:var(--sub)}
+.ghost{display:block;width:100%;padding:12px;font-weight:700;color:var(--sub);margin-top:4px}
+.hero{display:flex;align-items:center;gap:12px;margin:4px 0}
+.hero .mo{width:104px;height:104px}
+.bub{flex:1;background:var(--card);border-radius:18px;padding:10px 14px;font-weight:700;position:relative;box-shadow:0 3px 0 var(--line)}
+.bub::before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-right-color:var(--card);border-left:0}
+.lv{background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 var(--line);margin-top:10px}
+.lv .t{display:flex;justify-content:space-between;gap:8px;font-weight:900;flex-wrap:wrap}
+.lv small{color:var(--sub);font-weight:700}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:99px;transition:width .4s}
+.note{font-size:13px;color:var(--sub);text-align:center;margin-top:16px;line-height:1.7}
+.mo.bounce{animation:bn .55s}.mo.shake,.shk{animation:sk .4s}
+@keyframes bn{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -4px 16px rgba(80,30,60,.12);border-radius:22px 22px 0 0;padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav .in{display:flex;max-width:600px;margin:0 auto}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;border-radius:14px;font-size:12px;font-weight:900;color:var(--sub);min-height:54px}
+nav button b{font-size:20px;line-height:1.3}
+nav button.on{color:var(--pink);background:var(--soft)}
+</style>
+<div class="app" id="app"></div>
+<nav id="nav"><div class="in">
+  <button data-t="home"><b>＋×</b>れんしゅう</button>
+  <button data-t="test"><b>100</b>テスト</button>
+  <button data-t="kuku"><b>九九</b>九九</button>
+  <button data-t="reward"><b>★</b>ごほうび</button>
+</div></nav>
+
+<style>
+.pbar{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.x{width:46px;height:46px;border-radius:50%;background:var(--card);font-size:22px;font-weight:900;box-shadow:0 3px 0 var(--line);flex:none}
+.dots{flex:1;display:flex;gap:4px}
+.dots i{flex:1;height:12px;border-radius:9px;background:var(--card)}
+.dots i.ok{background:var(--mint)}.dots i.ng{background:var(--pink)}.dots i.now{background:var(--honey)}
+.combo{font-weight:900;color:var(--pink);white-space:nowrap;font-size:15px}
+.stage{display:flex;align-items:flex-end;gap:10px}
+.stage .mo{width:84px;height:84px;flex:none}
+.qcard{flex:1;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 var(--line);min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.tg{font-size:13px;font-weight:900;color:var(--mint)}
+.qt{font-size:clamp(26px,7vw,40px);font-weight:900;line-height:1.4}
+.qt.l{font-size:clamp(19px,4.8vw,23px);line-height:1.65}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:3px solid currentColor}
+.hint{display:inline-block;margin-top:12px;background:light-dark(#fff6d0,#4a3a20);border-radius:12px;padding:6px 12px;font-weight:700;font-size:15px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.ch button{min-height:74px;border-radius:20px;background:var(--card);font-size:clamp(19px,5.4vw,27px);font-weight:900;box-shadow:0 5px 0 var(--line);padding:6px;border:3px solid transparent}
+.ch button.ok{border-color:var(--mint);background:light-dark(#e2f8f4,#21483f)}
+.ch button.ng{border-color:var(--pink);background:light-dark(#ffe3ec,#4a2233)}
+.ch button.dim{opacity:.45}
+.box{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:22px;font-weight:900}
+.box b{min-width:3.6em;min-height:60px;padding:0 10px;border-radius:16px;background:var(--card);border:4px solid var(--line);display:grid;place-items:center;font-size:30px;cursor:pointer}
+.box b.on{border-color:var(--sky)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.pad button{min-height:56px;border-radius:16px;background:var(--card);font-size:26px;font-weight:900;box-shadow:0 4px 0 var(--line)}
+.pad .ent{grid-column:span 2;background:var(--mint);color:#fff;box-shadow:0 4px 0 var(--mintd);font-size:21px}
+.fb{margin-top:14px;border-radius:20px;padding:12px 16px;animation:pop .25s}
+.fb.ok{background:light-dark(#e2f8f4,#21483f)}.fb.ng{background:light-dark(#ffe3ec,#4a2233)}
+.fb h3{margin:0;font-size:23px;line-height:1.3}
+.fb p{margin:4px 0 0;font-size:16px}
+.pop{position:fixed;left:50%;top:38%;font-size:22px;font-weight:900;color:#3a2340;background:var(--honey);border-radius:999px;padding:6px 18px;white-space:nowrap;pointer-events:none;animation:up .9s ease-out forwards;box-shadow:0 4px 0 #e0a800;z-index:40}
+@keyframes up{from{transform:translate(-50%,0) scale(.7);opacity:1}to{transform:translate(-50%,-90px) scale(1.1);opacity:0}}
+.timer{height:14px;background:var(--card);border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.timer i{display:block;height:100%;background:var(--honey);transition:width 1s linear}
+</style>
+
+<style>
+.res{text-align:center}
+.res .mo{width:128px;height:128px}
+.stars{display:flex;justify-content:center;gap:8px;margin:4px 0}
+.stars svg{width:52px;height:52px}
+.stars svg.on{animation:bn .6s both}
+.sc{font-size:clamp(52px,15vw,80px);font-weight:900;line-height:1;color:var(--pink)}
+.sc small{font-size:.38em;color:var(--ink)}
+.msg{font-size:20px;font-weight:900;margin:8px 0 4px}
+.got{color:var(--sub);font-size:15px;font-weight:700}
+.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.sheet div{border:2px solid var(--line);border-radius:10px;padding:4px 0;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.sheet b{display:block;font-size:22px;line-height:1.1}
+.sheet .o b{color:var(--pink)}.sheet .x b{color:var(--sky)}
+.parts{display:grid;gap:6px;margin-top:10px;text-align:left}
+.parts div{display:flex;justify-content:space-between;background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:700}
+.cert{border:6px double var(--honey);border-radius:18px;padding:16px;margin-top:14px;background:light-dark(#fffbea,#3f2e2a);text-align:center}
+.cert h2{margin:0;font-size:30px;letter-spacing:.3em;color:light-dark(#b07800,#ffd45e)}
+.cert p{margin:6px 0}
+.cert input{font:inherit;font-weight:900;font-size:20px;text-align:center;border:0;border-bottom:3px dashed var(--honey);background:transparent;color:var(--ink);width:8em}
+.miss{text-align:left;margin-top:14px;font-size:15px}
+.miss div{padding:8px 4px;border-top:2px dashed var(--line)}
+.miss b{color:var(--mint)}
+.danb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.danb button{min-height:64px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:900;font-size:20px;line-height:1.1}
+.danb button small{display:block;font-size:11px;color:var(--sub)}
+.danb button.done{background:light-dark(#e2f8f4,#21483f)}
+.stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stk div{background:var(--card);border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 var(--line);font-size:12px;font-weight:700;line-height:1.3}
+.stk svg{width:54px;height:54px;display:block;margin:0 auto 2px}
+.stk .lk{opacity:.4;filter:grayscale(1)}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.it{background:var(--card);border-radius:18px;padding:8px 6px 10px;text-align:center;box-shadow:0 4px 0 var(--line);border:3px solid transparent}
+.it.on{border-color:var(--mint)}
+.it .mo{width:74px;height:74px;display:block;margin:0 auto}
+.it .nm{font-weight:900;font-size:14px}
+.it button{margin-top:4px;width:100%;border-radius:12px;padding:6px 4px;font-weight:900;font-size:14px;background:var(--pink);color:#fff;min-height:36px}
+.it button.wear{background:var(--mint)}.it button.off{background:var(--line);color:var(--ink)}
+.it button:disabled{background:var(--soft);color:var(--sub)}
+.stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+.stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900;color:var(--sub);font-size:14px}
+.stamps span.on{border:2px solid var(--pink);background:var(--soft);color:var(--pink)}
+.modal{position:fixed;inset:0;background:rgba(60,20,50,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.modal>div{background:var(--card);border-radius:24px;padding:20px;max-width:380px;width:100%;text-align:center;animation:pop .3s}
+.modal h2{margin:4px 0;font-size:22px}
+.modal .mo{width:96px;height:96px}
+.toasts{position:fixed;left:0;right:0;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:45;pointer-events:none}
+.toast{background:rgba(58,35,64,.94);color:#fff;padding:8px 16px;font-size:14px;border-radius:999px;font-weight:700;animation:pop .2s;max-width:92vw;text-align:center}
+.conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:41;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.set{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.set button{background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--line);min-height:40px}
+</style>
+
+<script>
+{
+/* ========== べんり ========== */
+const $=id=>document.getElementById(id);
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[r(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const fx=x=>String(+x.toFixed(3));
+const N=n=>n.toLocaleString('ja-JP');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KD='〇一二三四五六七八九';
+const k4=g=>{let s='';[[1000,'千'],[100,'百'],[10,'十']].forEach(([v,c])=>{const d=Math.floor(g/v)%10;if(d)s+=(d>1?KD[d]:'')+c});return s+(g%10?KD[g%10]:'')};
+const kan=n=>{const m=Math.floor(n/1e4),u=n%1e4;return(m?k4(m)+'万':'')+(u?k4(u):'')};
+const Qn=(t,a,o={})=>({t,a,k:'n',...o});
+const Qp=(t,a,lb,o={})=>({t,a,k:'p',lb,...o});
+const Qf=(t,n,d,o={})=>({t,a:{n,d},k:'f',...o});
+const Qt=(t,a,w,o={})=>({t,a,k:'t',w,...o});
+
+/* ========== もんだい ========== */
+const U={
+add:{nm:'たし算',c:'#ff8fb1',ic:'+',f(){const k=r(0,2);if(k==2){const a=r(120,480),b=r(110,390);return Qn(`ビーズが ${a}こ あります。${b}こ もらうと、ぜんぶで なんこ？`,a+b,{u:'こ',l:1,hi:'「ぜんぶで」は たし算だよ。',h:`${a}+${b}=${a+b}`})}const big=k==1,a=big?r(1000,6999):r(100,899),b=big?r(100,2999):r(100,899);return Qn(`${a} + ${b} =`,a+b,{hi:'一のくらいから じゅんに たそう。くり上がりに 気をつけて。',h:`${a}+${b}=${a+b}`})}},
+sub:{nm:'ひき算',c:'#ff9e6b',ic:'−',f(){const k=r(0,2);if(k==2){const a=r(200,500),b=r(110,a-20);return Qn(`シールを ${a}まい もっています。${b}まい あげると、のこりは？`,a-b,{u:'まい',l:1,hi:'「のこりは」は ひき算だよ。',h:`${a}−${b}=${a-b}`})}const big=k==1,a=big?r(2000,9000):r(300,999),b=big?r(100,a-500):r(100,a-50);return Qn(`${a} − ${b} =`,a-b,{hi:'くり下がりに 気をつけて、一のくらいから！',h:`${a}−${b}=${a-b}`})}},
+mul:{nm:'かけ算',c:'#ffb347',ic:'×',f(){const k=r(0,3);if(k==3){const a=r(3,9),b=r(12,48);return Qn(`1こ ${b}円の あめを ${a}こ かうと なん円？`,a*b,{u:'円',l:1,hi:`${b}円が ${a}こ分 → ${b}×${a}`,h:`${b}×${a}=${a*b}`})}let a,b;if(k==0){a=r(12,98);b=r(2,9)}else if(k==1){a=r(102,499);b=r(2,9)}else{a=r(12,49);b=r(11,29)}return Qn(`${a} × ${b} =`,a*b,{hi:k==2?`${a}×${b%10} と ${a}×${Math.floor(b/10)}0 を たそう。`:'一のくらいから かけて、くり上がりを たそう。',h:`${a}×${b}=${a*b}`})}},
+div:{nm:'わり算',c:'#7bd389',ic:'÷',f(){const b=r(2,9),q=r(1,9),k=r(0,3);if(k==0)return Qn(`${b*q} ÷ ${b} =`,q,{hi:`${b}のだんの 九九で 考えよう。${b}× □ = ${b*q}`,h:`${b}×${q}=${b*q} だから ${q}`});const m=r(1,b-1),a=b*q+m;if(k==1)return Qp(`${a} ÷ ${b} =`,[q,m],['','あまり'],{hi:`${b}のだんで ${a}を こえない 一ばん大きい数は？`,h:`${b}×${q}=${b*q}、${a}−${b*q}=${m}。あまりは ${b}より 小さいよ。`});if(k==2)return Qp(`あめが ${a}こ。${b}人で 同じ数ずつ 分けると、1人 なんこで なんこ あまる？`,[q,m],['こ','こあまり'],{l:1,hi:`${a}÷${b} を 計算しよう。`,h:`${a}÷${b}=${q} あまり ${m}`});return Qn(`${a}この クッキーを ${b}こずつ ふくろに 入れます。ぜんぶ 入れるには ふくろは いくつ いる？`,q+1,{u:'ふくろ',l:1,hi:'あまった クッキーにも ふくろが いるよ！',h:`${a}÷${b}=${q} あまり ${m}。あまり用に もう1ふくろで ${q+1}`})}},
+big:{nm:'大きな数',c:'#6c8cff',ic:'万',f(){const k=r(0,3);if(k==0){const n=r(1,999)*1e4+r(0,9)*1000;return Qn(`「${kan(n)}」を 数字で かくと？`,n,{l:1,hi:'一万のくらいから 右へ 4つ くらいが あるよ。',h:`${N(n)}`})}if(k==1){const a=r(12,99);return Qn(`1000を ${a}こ あつめた 数は？`,a*1000,{l:1,hi:'1000が 10こで 10000 だよ。',h:`1000が ${a}こで ${N(a*1000)}`})}if(k==2){const a=r(12,999),t=pick([10,100]);return Qn(`${N(a)} を ${t}ばい した 数は？`,a*t,{l:1,hi:`${t}ばいすると 右に 0が ${t==10?1:2}こ つくよ。`,h:`${N(a)}→${N(a*t)}`})}const a=r(11,999)*10;return Qn(`${N(a)} を 10で わった 数は？`,a/10,{l:1,hi:'10で わると 右の 0が 1こ へるよ。',h:`${N(a)}→${N(a/10)}`})}},
+dec:{nm:'小数',c:'#c58cff',ic:'0.1',f(){const k=r(0,2);if(k==0){const a=r(5,59),b=r(1,a-1),p=Math.random()<.5;return Qn(`${fx(a/10)} ${p?'+':'−'} ${fx(b/10)} =`,(p?a+b:a-b)/10,{d:1,hi:'0.1が なんこ分か 考えると かんたん！',h:`0.1が ${a}こ ${p?'+':'−'} ${b}こ で ${p?a+b:a-b}こ → ${fx((p?a+b:a-b)/10)}`})}if(k==1){const a=r(11,49);return Qn(`0.1を ${a}こ あつめた 数は？`,a/10,{d:1,l:1,hi:'0.1が 10こで 1 だよ。',h:`0.1が ${a}こで ${fx(a/10)}`})}const a=r(11,49);return Qn(`${fx(a/10)}L は 0.1L の なんこ分？`,a,{u:'こ分',l:1,hi:'1L は 0.1L の 10こ分。',h:`${fx(a/10)}L = 0.1L の ${a}こ分`})}},
+frac:{nm:'分数',c:'#ff7eb6',ic:'½',f(){const d=r(3,9),k=r(0,3),a=r(1,d-1);if(k==0){const b=r(1,d-a);return Qf(`${F(a,d)} + ${F(b,d)} =`,a+b,d,{hi:`${F(1,d)}が なんこ分か 数えよう。`,h:`${F(1,d)}が ${a}こと ${b}こで ${a+b}こ分${a+b==d?'。つまり 1 だよ。':''}`})}if(k==1&&a>1){const b=r(1,a-1);return Qf(`${F(a,d)} − ${F(b,d)} =`,a-b,d,{hi:`${F(1,d)}が なんこ分か 数えよう。`,h:`${F(1,d)}が ${a}−${b}=${a-b}こ分`})}if(k==2)return Qf(`${F(1,d)} の ${a}こ分は？`,a,d,{l:1,hi:'分母は そのまま、分子が こ数だよ。',h:`${F(1,d)}が ${a}こで ${F(a,d)}`});return Qn(`1 は ${F(1,d)} の なんこ分？`,d,{u:'こ分',l:1,hi:`${F(d,d)} = 1 だよ。`,h:`${F(1,d)}が ${d}こで 1`})}},
+len:{nm:'長さ・重さ',c:'#2bb3a3',ic:'cm',f(){const k=r(0,4);if(k==0){const a=r(1,5),b=r(10,990);return Qn(`${a}km${b}m は なんm？`,a*1000+b,{u:'m',l:1,hi:'1km = 1000m',h:`${a*1000}+${b}=${a*1000+b}`})}if(k==1){const a=r(1,5),b=r(5,995);return Qn(`${a}kg${b}g は なんg？`,a*1000+b,{u:'g',l:1,hi:'1kg = 1000g',h:`${a*1000}+${b}=${a*1000+b}`})}if(k==2){const n=r(1050,4950);return Qp(`${N(n)}m は なんkm なんm？`,[Math.floor(n/1000),n%1000],['km','m'],{l:1,hi:'1000m で 1km',h:`${N(n)}m = ${Math.floor(n/1000)}km${n%1000}m`})}if(k==3){const a=r(1,15),b=r(1,9);return Qn(`${a}cm${b}mm は なんmm？`,a*10+b,{u:'mm',l:1,hi:'1cm = 10mm',h:`${a*10}+${b}=${a*10+b}`})}return Qt('1t（トン）は なんkg？','1000kg',['100kg','10kg','10000kg'],{l:1,hi:'とても 重い ものを はかる たんいだよ。',h:'1t = 1000kg'})}},
+time:{nm:'時こく・時間',c:'#5bb8ff',ic:'時',f(){const k=r(0,3);if(k==0){const h=r(7,11),m=r(2,10)*5,d=r(3,8)*5,t=h*60+m+d;return Qp(`${h}時${m}分の ${d}分後は？`,[Math.floor(t/60),t%60],['時','分'],{l:1,hi:'60分で 1時間。ちょうどの 時こくを はさもう。',h:`${h}時${m}分 → ${Math.floor(t/60)}時${t%60}分`})}if(k==1){const h=r(8,11),m=r(1,5)*5,d=r(2,8)*5,t=h*60+m-d;return Qp(`${h}時${m}分の ${d}分前は？`,[Math.floor(t/60),t%60],['時','分'],{l:1,hi:'まず ちょうどの 時こくまで もどろう。',h:`${h}時${m}分 → ${Math.floor(t/60)}時${t%60}分`})}if(k==2){const m=r(5,55);return Qn(`1時間${m}分は なん分？`,60+m,{u:'分',l:1,hi:'1時間 = 60分',h:`60+${m}=${60+m}`})}const s=r(5,55);return Qn(`1分${s}びょうは なんびょう？`,60+s,{u:'びょう',l:1,hi:'1分 = 60びょう',h:`60+${s}=${60+s}`})}},
+circle:{nm:'円と球',c:'#a77bff',ic:'○',f(){const k=r(0,3),a=r(2,12);if(k==0)return Qn(`半けい ${a}cmの 円の 直けいは？`,a*2,{u:'cm',l:1,hi:'直けいは 半けいの 2ばい。',h:`${a}×2=${a*2}`});if(k==1)return Qn(`直けい ${a*2}cmの 円の 半けいは？`,a,{u:'cm',l:1,hi:'半けいは 直けいの 半分。',h:`${a*2}÷2=${a}`});if(k==2){const c=r(2,4),d=r(3,9);return Qn(`直けい ${d}cmの ボールが ${c}こ、箱に ぴったり 1れつに ならんでいます。箱の 長さは？`,d*c,{u:'cm',l:1,hi:'ボールの 直けいが いくつ分？',h:`${d}×${c}=${d*c}`})}return Qt('ボール（球）を 半分に 切った 切り口は どんな形？','円',['正方形','三角形','長方形'],{l:1,hi:'どこで 切っても 同じ 形になるよ。',h:'球の 切り口は いつも 円。'})}}
+};
+const GR=[
+ {id:'calc',nm:'けいさん',c:'#ff8fb1',u:['add','sub','mul','div']},
+ {id:'num',nm:'数のしくみ',c:'#6c8cff',u:['big','dec','frac']},
+ {id:'meas',nm:'はかる・図形',c:'#2bb3a3',u:['len','time','circle']}
+];
+const kuku=dan=>{const a=dan||r(2,9),b=r(1,9);return Qn(`${a} × ${b} =`,a*b,{hi:`${a}のだんだよ。${a}×${b>1?b-1:1}=${a*(b>1?b-1:1)} から ${b>1?a+' たそう':'考えよう'}。`,h:`${a}×${b}=${a*b}`})};
+
+function wrongs(q){
+  if(q.k=='t')return q.w.slice();
+  const out=new Set(),key=JSON.stringify(q.a);let g=0;
+  while(out.size<3&&g++<300){let w;
+    if(q.k=='n'){const st=q.d?pick([.1,.2,1,.3]):pick([1,2,10,100,9,11,q.a>999?1000:5]);w=q.a+(Math.random()<.5?-st:st);if(w<0)continue;w=+w.toFixed(3)}
+    else if(q.k=='p'){const[x,y]=q.a;w=q.lb[0]=='時'?pick([[x,(y+10)%60],[x+1,y],[x,(y+50)%60],[x-1,y]]):pick([[x+1,y],[x-1,y],[x,y+1],[x,y-1],[x+1,y-1]]);if(w[0]<0||w[1]<0)continue}
+    else{const{n,d}=q.a;w=pick([{n:n+1,d},{n:n-1,d},{n,d:d+n},{n:d,d:n+d}]);if(w.n<0)continue}
+    const s=JSON.stringify(w);if(s!==key)out.add(s)}
+  return[...out].map(s=>JSON.parse(s));
+}
+const show=(q,v)=>q.k=='t'?v:q.k=='n'?(q.d?fx(v):N(v))+(q.u||''):q.k=='p'?(q.lb[0]==''?`${v[0]} あまり ${v[1]}`:`${v[0]}${q.lb[0]} ${v[1]}${q.lb[1]}`):(v.n==0?'0':v.n==v.d?'1':F(v.n,v.d));
+
+/* ========== セーブ ========== */
+let SV={c:0,xp:0,best:{},tb:{},kk:{best:0,dan:{}},own:['f-white','b-pink','h-ribbon'],wear:{fur:'f-white',bg:'b-pink',head:'h-ribbon'},stk:[],day:{last:'',n:0,tot:0},st:{perf:0,cb:0,tests:0,t100:0,kk:0},nm:'',snd:true};
+try{const s=JSON.parse(localStorage.getItem('momoSansu3')||'null');if(s)SV=Object.assign(SV,s,{st:Object.assign(SV.st,s.st||{}),kk:Object.assign(SV.kk,s.kk||{}),day:Object.assign(SV.day,s.day||{})})}catch(e){}
+const save=()=>{try{localStorage.setItem('momoSansu3',JSON.stringify(SV))}catch(e){}};
+
+/* ========== モモ（着せかえ） ========== */
+const SHOP=[
+ {id:'h-ribbon',s:'head',nm:'ピンクリボン',p:0},{id:'h-blue',s:'head',nm:'水色リボン',p:8},{id:'h-flower',s:'head',nm:'お花のかんむり',p:20},{id:'h-party',s:'head',nm:'パーティーぼうし',p:25},{id:'h-crown',s:'head',nm:'おうかん',p:50},
+ {id:'g-round',s:'face',nm:'まるメガネ',p:12},{id:'g-star',s:'face',nm:'ほしメガネ',p:25},{id:'g-heart',s:'face',nm:'ハートほっぺ',p:15},
+ {id:'n-bow',s:'neck',nm:'ちょうネクタイ',p:15},{id:'n-scarf',s:'neck',nm:'マフラー',p:25},{id:'n-pearl',s:'neck',nm:'ネックレス',p:35},
+ {id:'f-white',s:'fur',nm:'しろ',p:0},{id:'f-cream',s:'fur',nm:'クリーム',p:12},{id:'f-pink',s:'fur',nm:'さくら色',p:20},{id:'f-mint',s:'fur',nm:'ミント',p:25},{id:'f-lav',s:'fur',nm:'ラベンダー',p:30},
+ {id:'b-pink',s:'bg',nm:'ピーチ',p:0},{id:'b-sky',s:'bg',nm:'空',p:15},{id:'b-mint',s:'bg',nm:'草原',p:15},{id:'b-lemon',s:'bg',nm:'レモン',p:20},{id:'b-lilac',s:'bg',nm:'ゆめかわ',p:30}
+];
+const FUR={'f-white':['#fff','#f2a7c3'],'f-cream':['#fff3d6','#e8c27a'],'f-pink':['#ffd9e6','#f08cb0'],'f-mint':['#d8f7ee','#6fcdb6'],'f-lav':['#e9ddff','#a98ae6']};
+const BG={'b-pink':'#ffe9f0','b-sky':'#e3f1ff','b-mint':'#e4f7e6','b-lemon':'#fff7cf','b-lilac':'#f1e6ff'};
+function momo(face='smile',w=SV.wear,cls=''){
+  const[fur,line]=FUR[w.fur]||FUR['f-white'];
+  const mouth={smile:'<path d="M42 64q8 7 16 0" stroke="#3a2340" stroke-width="3" fill="none" stroke-linecap="round"/>',yay:'<path d="M40 62q10 12 20 0z" fill="#3a2340"/><path d="M46 66q4 4 8 0" fill="#ff7e9e"/>',oops:'<path d="M43 68q7-5 14 0" stroke="#3a2340" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M75 42q3 6 0 9q-3-3 0-9z" fill="#8fd3ff"/>',think:'<circle cx="50" cy="66" r="3.5" fill="#3a2340"/>'}[face];
+  const eyes=face=='yay'?'<path d="M33 52q4-5 8 0M59 52q4-5 8 0" stroke="#3a2340" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<circle cx="37" cy="53" r="4.5" fill="#3a2340"/><circle cx="63" cy="53" r="4.5" fill="#3a2340"/><circle cx="38.5" cy="51.5" r="1.5" fill="#fff"/><circle cx="64.5" cy="51.5" r="1.5" fill="#fff"/>';
+  const A={
+   'h-ribbon':'<g transform="translate(64 26)"><path d="M0 0l-10-7v14zM0 0l10-7v14z" fill="#ff5c93"/><circle r="3.5" fill="#ff8fb5"/></g>',
+   'h-blue':'<g transform="translate(64 26)"><path d="M0 0l-10-7v14zM0 0l10-7v14z" fill="#5bb8ff"/><circle r="3.5" fill="#9fd6ff"/></g>',
+   'h-flower':[30,40,50,60,70].map((x,i)=>`<g transform="translate(${x} ${30-Math.abs(50-x)*-.12})"><circle r="5" fill="${['#ff8fb1','#ffd45e','#c58cff','#7bd389','#ff8fb1'][i]}"/><circle r="2" fill="#fff"/></g>`).join(''),
+   'h-party':'<path d="M50 2L39 30h22z" fill="#6c8cff"/><path d="M45 16h10M42 23h16" stroke="#ffd45e" stroke-width="3"/><circle cx="50" cy="3" r="4" fill="#ff5c93"/>',
+   'h-crown':'<path d="M36 30L37 12l7 9 6-12 6 12 7-9 1 18z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="24" r="2.5" fill="#ff5c7a"/>',
+   'g-round':'<g fill="none" stroke="#6c8cff" stroke-width="2.5"><circle cx="37" cy="53" r="9"/><circle cx="63" cy="53" r="9"/><path d="M46 52q4-3 8 0"/></g>',
+   'g-star':'<g fill="#ff5c93" fill-opacity=".35" stroke="#ff5c93" stroke-width="2" stroke-linejoin="round">'+[37,63].map(x=>`<path transform="translate(${x} 53)" d="M0-11l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/>`).join('')+'</g><path d="M46 51h8" stroke="#ff5c93" stroke-width="2"/>',
+   'g-heart':[28,72].map(x=>`<path transform="translate(${x} 63)" d="M0 4c-6-4-7-7-5-9 2-2 4-1 5 1 1-2 3-3 5-1 2 2 1 5-5 9z" fill="#ff5c93"/>`).join(''),
+   'n-bow':'<g transform="translate(50 88)"><path d="M0 0l-9-6v12zM0 0l9-6v12z" fill="#6c8cff"/><circle r="3" fill="#4a66d6"/></g>',
+   'n-scarf':'<path d="M24 80q26 14 52 0l1 7q-27 14-54 0z" fill="#ff7e5f"/><rect x="62" y="84" width="8" height="14" rx="3" fill="#ff7e5f"/>',
+   'n-pearl':[30,36,43,50,57,64,70].map((x,i)=>`<circle cx="${x}" cy="${82+Math.sin((i/6)*Math.PI)*6}" r="2.8" fill="#fff" stroke="#e2c4d6"/>`).join('')
+  };
+  const acc=[w.neck,w.face,w.head].map(k=>A[k]||'').join('');
+  const cheeks=w.face=='g-heart'?'':'<circle cx="28" cy="64" r="6" fill="#ffb3c9"/><circle cx="72" cy="64" r="6" fill="#ffb3c9"/>';
+  return `<svg class="mo ${cls}" viewBox="0 0 100 100" aria-label="モモ"><ellipse cx="50" cy="96" rx="30" ry="4" fill="#0002"/><ellipse cx="34" cy="22" rx="9" ry="20" fill="${fur}" stroke="${line}" stroke-width="2" transform="rotate(-12 34 22)"/><ellipse cx="66" cy="22" rx="9" ry="20" fill="${fur}" stroke="${line}" stroke-width="2" transform="rotate(12 66 22)"/><ellipse cx="34" cy="24" rx="4" ry="12" fill="#ffc2d6" transform="rotate(-12 34 24)"/><ellipse cx="66" cy="24" rx="4" ry="12" fill="#ffc2d6" transform="rotate(12 66 24)"/><ellipse cx="50" cy="62" rx="36" ry="32" fill="${fur}" stroke="${line}" stroke-width="2"/>${cheeks}${eyes}${mouth}${acc}</svg>`;
+}
+const star=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="${on?'#ffc93c':'none'}" stroke="${on?'#ffc93c':'#d9b8c8'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const stars=n=>[1,2,3].map(k=>star(n>=k)).join('');
+const candyI='<svg class="candy" viewBox="0 0 24 24"><path d="M3 8l4 4-4 4zM21 8l-4 4 4 4z" fill="#ffc93c"/><circle cx="12" cy="12" r="6" fill="#ff5c93"/><path d="M8 10q4 3 8 0" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+function applyBg(){document.body.style.setProperty('--bg',`light-dark(${BG[SV.wear.bg]||BG['b-pink']},#2a1830)`)}
+
+/* ========== 音 ========== */
+let AC=null;
+function tone(f,t0,d,type='triangle',v=.15,f2){if(!SV.snd)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.05)}catch(e){}}
+const sOk=()=>{tone(880,0,.12);tone(1320,.1,.2)};
+const sNg=()=>tone(300,0,.25,'square',.06,200);
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.22));
+const sTap=()=>tone(660,0,.05,'triangle',.06);
+
+/* ========== ごほうび：レベル・シール・スタンプ ========== */
+const LV=[[0,'たまご'],[10,'ひよこ'],[25,'めばえ'],[45,'つぼみ'],[70,'おはな'],[100,'にじ'],[140,'おほしさま'],[190,'おつきさま'],[250,'プリンセス'],[330,'さんすうクイーン']];
+function lvl(x=SV.xp){let i=0;while(i+1<LV.length&&x>=LV[i+1][0])i++;const n=LV[i+1];return{lv:i+1,nm:LV[i][1],left:n?n[0]-x:0,pct:n?Math.round((x-LV[i][0])/(n[0]-LV[i][0])*100):100}}
+const lvHTML=()=>{const l=lvl();return`<div class="lv"><div class="t"><span>Lv.${l.lv} ${l.nm}</span><small>${l.left?`つぎまで あと${l.left}問`:'さいこうレベル！'}</small></div><div class="bar"><i style="width:${l.pct}%"></i></div></div>`};
+const SHP={heart:'<path d="M50 84C18 60 14 40 26 28c10-10 22-4 24 6 2-10 14-16 24-6 12 12 8 32-24 56z"/>',star:'<path d="M50 12l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>',flower:'<circle cx="50" cy="28" r="16"/><circle cx="72" cy="46" r="16"/><circle cx="63" cy="72" r="16"/><circle cx="37" cy="72" r="16"/><circle cx="28" cy="46" r="16"/><circle cx="50" cy="52" r="11" fill="#ffe680"/>',moon:'<path d="M64 14a38 38 0 1 0 22 54A30 30 0 0 1 64 14z"/>',candy:'<path d="M14 36l18 14-18 14zM86 36l-18 14 18 14z"/><circle cx="50" cy="50" r="22"/>',drop:'<path d="M50 12C36 36 24 50 24 64a26 26 0 0 0 52 0C76 50 64 36 50 12z"/>',medal:'<circle cx="50" cy="58" r="28"/><path d="M36 8h12l6 24H42zM64 8H52l-6 24h12z"/>'};
+const sticker=(s,c)=>`<svg viewBox="0 0 100 100"><g fill="${c}" stroke="#fff" stroke-width="4">${SHP[s]}</g><circle cx="38" cy="38" r="5" fill="#fff" opacity=".7"/></svg>`;
+const ACH=[
+ ['first','heart','#ff5c93','はじめての 正かい',()=>SV.xp>=1],
+ ['c5','star','#ffc93c','5もん れんぞく',()=>SV.st.cb>=5],
+ ['c10','star','#ff8a5c','10もん れんぞく',()=>SV.st.cb>=10],
+ ['perf','flower','#ff8fb1','はじめての ★3つ',()=>SV.st.perf>=1],
+ ['perf10','flower','#c58cff','★3つを 10回',()=>SV.st.perf>=10],
+ ['q50','candy','#2bb3a3','正かい 50もん',()=>SV.xp>=50],
+ ['q200','candy','#ff5c93','正かい 200もん',()=>SV.xp>=200],
+ ['t1','drop','#6c8cff','はじめての テスト',()=>SV.st.tests>=1],
+ ['t100','medal','#ffc93c','テストで 100点',()=>SV.st.t100>=1],
+ ['calc3','heart','#ffb347','けいさん ぜんぶ★3',()=>GR[0].u.every(u=>SV.best[u]==3)],
+ ['num3','heart','#6c8cff','数のしくみ ぜんぶ★3',()=>GR[1].u.every(u=>SV.best[u]==3)],
+ ['meas3','heart','#2bb3a3','はかる ぜんぶ★3',()=>GR[2].u.every(u=>SV.best[u]==3)],
+ ['kk20','moon','#a77bff','九九で 20もん',()=>SV.kk.best>=20],
+ ['kkall','moon','#ffc93c','九九の だん ぜんぶ',()=>[1,2,3,4,5,6,7,8,9].every(d=>SV.kk.dan[d])],
+ ['shop','flower','#7bd389','はじめての おかいもの',()=>SV.own.length>3],
+ ['d7','drop','#ff8fb1','スタンプ 7こ',()=>SV.day.tot>=7],
+ ['lv5','star','#6c8cff','レベル5',()=>lvl().lv>=5],
+ ['lv10','medal','#ff5c93','さんすうクイーン',()=>lvl().lv>=10]
+];
+function toast(m,ms=2400){let b=document.querySelector('.toasts');if(!b){b=document.createElement('div');b.className='toasts';document.body.appendChild(b)}while(b.children.length>=2)b.firstChild.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;b.appendChild(d);setTimeout(()=>d.remove(),ms)}
+function confetti(n=24){const c=['#ff5c93','#ffc93c','#2bb3a3','#6c8cff','#c58cff'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+function checkAch(){ACH.forEach(a=>{if(!SV.stk.includes(a[0])&&a[4]()){SV.stk.push(a[0]);SV.c+=2;save();toast(`シールゲット！「${a[3]}」 キャンディ+2`,3000)}});updC()}
+function addXp(n){const b=lvl().lv;SV.xp+=n;const a=lvl();if(a.lv>b){SV.c+=5;sWin();confetti(30);toast(`レベルアップ！ Lv.${a.lv} ${a.nm}  キャンディ+5`,3200)}save()}
+function updC(){document.querySelectorAll('.cn').forEach(e=>e.textContent=SV.c)}
+function modal(html){closeM();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div>${html}</div>`;document.body.appendChild(m);const b=m.querySelector('[data-close]');if(b)b.onclick=()=>{closeM();checkAch()}}
+function closeM(){const m=$('modal');if(m)m.remove()}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const stampHTML=()=>`<div class="stamps">${Array.from({length:7},(_,i)=>`<span class="${i<SV.day.n?'on':''}">${i<SV.day.n?'★':i+1}</span>`).join('')}</div>`;
+function daily(){const t=today();if(SV.day.last===t)return;SV.day.last=t;SV.day.n=SV.day.n>=7?1:SV.day.n+1;SV.day.tot++;const full=SV.day.n===7,get=3+(full?10:0);SV.c+=get;save();updC();sWin();if(full)confetti(30);
+ modal(`<h2>まいにちボーナス！</h2>${momo('yay')}<div style="font-weight:700">きょうも 来てくれて ありがとう！</div>${stampHTML()}<div style="font-weight:900">キャンディ +${get}${full?'（7こ コンプリート +10！）':''}</div><button class="big" data-close>やったー！</button>`)}
+
+/* ========== 画面 ========== */
+const app=$('app');
+let TAB='home',G=null,STREAK=0,KT=null;
+const top=(back)=>`<div class="top">${back?`<button class="back" id="bk">← もどる</button>`:'<span></span>'}<span class="pill">${candyI}<span class="cn">${SV.c}</span></span></div>`;
+function page(html,tab,back){
+  if(KT){clearInterval(KT);KT=null}
+  app.innerHTML=top(back)+html;
+  $('nav').style.display=tab?'':'none';
+  if(tab){TAB=tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
+  if(back)$('bk').onclick=back;
+  applyBg();window.scrollTo(0,0);
+}
+const TALK=['きょうも いっしょに がんばろう！','キャンディを あつめて おしゃれしよう♪','九九は さんすうの まほうだよ！','まちがえても だいじょうぶ。ヒントも 見てね','テストで 100点 とったら しょうじょうが もらえるよ！'];
+const uBtn=(id,cls='')=>{const u=U[id];return`<button class="u ${cls}" data-u="${id}"><span class="ic" style="background:${u.c}">${u.ic=='½'?F(1,2):u.ic}</span><span><span class="nm">${u.nm}</span><span class="st">${stars(SV.best[id]||0)}</span></span></button>`};
+
+function home(){
+  page(`<h1>小学3・4年 <b>算数</b></h1><p class="sub">モモといっしょに れんしゅう・テスト</p>
+   <div class="hero">${momo('smile',SV.wear,'tapmo')}<div class="bub">${pick(TALK)}</div></div>
+   ${lvHTML()}
+   ${GR.map(g=>`<div class="sec"><i style="background:${g.c}"></i>${g.nm}</div><div class="grid">${g.u.map(u=>uBtn(u)).join('')}<button class="u mix ${g.u.length%2?'':'wide'}" data-mix="${g.id}"><span class="ic" style="background:${g.c}">?</span><span><span class="nm">${g.nm}<br>まぜまぜ</span><span class="st">${stars(SV.best['mix-'+g.id]||0)}</span></span></button></div>`).join('')}
+   <div class="note">1回 8もん。4つの 中から えらんでね。<br>正かい1もん キャンディ1こ ／ 3もん れんぞくで 2こ！</div>
+   <div class="set"><button id="snd">${SV.snd?'こうか音 ON':'こうか音 OFF'}</button></div>`,'home');
+  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>practice({unit:b.dataset.u}));
+  app.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>practice({grp:b.dataset.mix}));
+  app.querySelector('.tapmo').onclick=e=>{const s=e.currentTarget;s.classList.remove('bounce');void s.getBoundingClientRect();s.classList.add('bounce');tone(900,0,.1);tone(1200,.08,.12)};
+  $('snd').onclick=()=>{SV.snd=!SV.snd;save();home()};
+  setTimeout(daily,400);
+}
+
+function testHome(){
+  const tb=k=>SV.tb[k]!=null?`さいこう ${SV.tb[k]}点`:'まだ';
+  page(`<h1><b>テスト</b></h1><p class="sub">テストでは 答えを じぶんで 数字ボタンで 入れるよ。とちゅうで 答えは 出ないよ。</p>
+   <div class="hero">${momo('smile')}<div class="bub">80点 いじょうで しょうじょう、100点で はなまるだよ！</div></div>
+   <div class="sec"><i style="background:var(--pink)"></i>たんげんテスト（10もん）</div>
+   <div class="grid">${GR.map(g=>`<button class="u" data-t="${g.id}"><span class="ic" style="background:${g.c}">10</span><span><span class="nm">${g.nm}テスト</span><span class="got">${tb(g.id)}</span></span></button>`).join('')}
+   <button class="u" data-t="kuku"><span class="ic" style="background:#a77bff">九</span><span><span class="nm">九九テスト</span><span class="got">${tb('kuku')}</span></span></button></div>
+   <div class="sec"><i style="background:var(--honey)"></i>ほんばんテスト</div>
+   <button class="big" data-t="all">ほんばんテスト 20もん<small>ぜんぶの たんげんから ・ 100点まんてん ・ ${tb('all')}</small></button>`,'test');
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>startTest(b.dataset.t));
+}
+
+function kukuHome(){
+  page(`<h1><b>九九</b> マスター</h1>
+   <div class="hero">${momo('smile')}<div class="bub">九九が はやく なると、かけ算も わり算も かんたんに なるよ！</div></div>
+   <div class="sec"><i style="background:#a77bff"></i>だんを えらんで れんしゅう</div>
+   <div class="danb">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}" class="${SV.kk.dan[d]?'done':''}">${d}<small>のだん${SV.kk.dan[d]?' ★':''}</small></button>`).join('')}<button data-d="0">ぜんぶ<small>ばらばら</small></button></div>
+   <div class="sec"><i style="background:var(--honey)"></i>タイムアタック</div>
+   <button class="big m" id="ta">60びょうで なんもん とける？<small>さいこう記ろく ${SV.kk.best}もん</small></button>
+   <div class="note">だんの れんしゅうで 8もん ぜんぶ 正かいすると ★が つくよ。</div>`,'kuku');
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>practice({dan:+b.dataset.d}));
+  $('ta').onclick=timeAttack;
+}
+
+function reward(){
+  page(`<h1><b>ごほうび</b></h1>
+   <div class="hero">${momo('yay')}<div class="bub">キャンディで モモを おしゃれに してね！</div></div>
+   ${lvHTML()}
+   <button class="big" id="go-shop">きせかえショップ<small>リボン・メガネ・毛の色・はいけい</small></button>
+   <button class="big m" id="go-stk">シールちょう<small>${SV.stk.length} / ${ACH.length}まい</small></button>
+   <div class="sec"><i style="background:var(--pink)"></i>まいにちスタンプ</div>
+   <div class="card" style="margin-top:0">${stampHTML()}<div class="got" style="text-align:center">来た日：${SV.day.tot}日 ・ 7こで キャンディ+10</div></div>
+   <div class="note">キャンディの もらいかた<br>正かい1こ ／ 3もん れんぞく2こ ／ ★3つ +3 ／ テスト合かく +5<br>まいにちスタンプ +3 ／ シール +2 ／ レベルアップ +5</div>`,'reward');
+  $('go-shop').onclick=shop;$('go-stk').onclick=stickers;
+}
+function shop(){
+  const sl=[['head','あたま'],['face','かお'],['neck','くび'],['fur','毛の色'],['bg','はいけい']];
+  page(`<h1>きせかえ<b>ショップ</b></h1><div style="text-align:center">${momo('yay').replace('class="mo ','class="mo big-mo ')}</div>
+   ${sl.map(([s,n])=>`<div class="sec"><i style="background:var(--pink)"></i>${n}</div><div class="shop">${SHOP.filter(i=>i.s==s).map(i=>{const own=SV.own.includes(i.id),on=SV.wear[i.s]===i.id;const pv=Object.assign({},SV.wear,{[i.s]:i.id});
+   const prev=s=='bg'?`<svg class="mo" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="20" fill="${BG[i.id]}" stroke="#0001"/></svg>`:momo('smile',pv);
+   const btn=!own?`<button data-buy="${i.id}" ${SV.c<i.p?'disabled':''}>キャンディ${i.p}</button>`:on?(s=='fur'||s=='bg'?'<button class="off" disabled>つけてる</button>':`<button class="off" data-wear="${i.id}">はずす</button>`):`<button class="wear" data-wear="${i.id}">つける</button>`;
+   return`<div class="it ${on?'on':''}">${prev}<div class="nm">${i.nm}</div>${btn}</div>`}).join('')}</div>`).join('')}`,null,reward);
+  const bm=app.querySelector('.big-mo');if(bm){bm.style.width='130px';bm.style.height='130px'}
+  app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const i=SHOP.find(x=>x.id==b.dataset.buy);if(SV.c<i.p)return;SV.c-=i.p;SV.own.push(i.id);SV.wear[i.s]=i.id;save();sWin();confetti(16);toast(i.nm+' を ゲット！');checkAch();shop()});
+  app.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{const i=SHOP.find(x=>x.id==b.dataset.wear);if(SV.wear[i.s]===i.id&&i.s!='fur'&&i.s!='bg')delete SV.wear[i.s];else SV.wear[i.s]=i.id;save();sTap();shop()});
+}
+function stickers(){
+  page(`<h1><b>シール</b>ちょう</h1><p class="sub">${SV.stk.length} / ${ACH.length}まい あつめたよ</p>
+   <div class="stk">${ACH.map(a=>{const h=SV.stk.includes(a[0]);return`<div><span class="${h?'':'lk'}">${sticker(a[1],a[2])}</span>${h?a[3]:'？？？'}</div>`}).join('')}</div>
+   <div class="note">？？？の シールは どうやったら もらえるかな？</div>`,null,reward);
+}
+
+/* ========== れんしゅう（4択） ========== */
+function practice(o){
+  let qs;
+  if(o.unit)qs=Array.from({length:8},()=>({...U[o.unit].f(),uid:o.unit}));
+  else if(o.grp){const g=GR.find(x=>x.id==o.grp);qs=Array.from({length:8},(_,k)=>{const u=g.u[k%g.u.length];return{...U[u].f(),uid:u}});qs=shuf(qs)}
+  else qs=Array.from({length:8},()=>({...kuku(o.dan),uid:'kuku'}));
+  G={mode:'p',o,qs,i:0,ok:0,got:0,res:[],miss:[]};play();
+}
+const lbl=q=>q.uid=='kuku'?'九九':U[q.uid].nm;
+function play(){
+  const q=G.qs[G.i];G.q=q;G.lock=false;G.opts=null;G.buf=null;
+  const backTo=G.mode=='t'?testHome:G.o&&G.o.dan!=null?kukuHome:home;
+  page(`<div class="pbar"><button class="x" id="qx" aria-label="やめる">×</button><div class="dots">${G.qs.map((_,k)=>`<i class="${k<G.i?(G.res[k]?'ok':'ng'):k==G.i?'now':''}"></i>`).join('')}</div><span class="combo">${G.mode=='p'&&STREAK>=2?STREAK+'れんぞく！':''}</span></div>
+   <div class="stage"><span id="mo">${momo('think')}</span><div class="qcard"><span class="tg">${G.mode=='t'?'テスト ・ ':''}${lbl(q)} ・ ${G.i+1}/${G.qs.length}</span><div class="qt ${q.l?'l':''}">${q.t}</div></div></div>
+   ${G.mode=='p'&&q.hi?`<button class="hint" id="hint">ヒントを見る</button>`:''}
+   <div id="area"></div><div id="fb"></div>`);
+  $('qx').onclick=()=>{G=null;backTo()};
+  if($('hint'))$('hint').onclick=e=>{e.currentTarget.outerHTML=`<div class="hint">ヒント：${q.hi}</div>`};
+  if(G.mode=='t'&&(q.k=='n'||q.k=='p')){
+    G.buf=q.k=='p'?['','']:[''];G.cur=0;
+    $('area').innerHTML=`<div class="box" id="box"></div><div class="pad">${['7','8','9','⌫','4','5','6',q.d?'.':'','1','2','3','0'].map(k=>`<button data-k="${k}" ${k?'':'disabled style="visibility:hidden"'}>${k}</button>`).join('')}${q.k=='p'?'<button data-k="→" style="grid-column:span 2;font-size:18px">つぎのはこ</button>':''}<button class="ent" data-k="ok" ${q.k=='p'?'':'style="grid-column:span 4"'}>こたえる</button></div>`;
+    drawBox();
+  }else{
+    G.opts=shuf([q.a,...wrongs(q)]);
+    $('area').innerHTML=`<div class="ch">${G.opts.map((v,k)=>`<button data-o="${k}">${show(q,v)}</button>`).join('')}</div>`;
+  }
+}
+function drawBox(){const q=G.q,b=G.buf.map((v,k)=>`<b class="${k==G.cur?'on':''}" data-b="${k}">${v||'&nbsp;'}</b>`);$('box').innerHTML=q.k=='p'?(q.lb[0]==''?`${b[0]}<span>あまり</span>${b[1]}`:`${b[0]}<span>${q.lb[0]}</span>${b[1]}<span>${q.lb[1]}</span>`):b[0]+(q.u?`<span>${q.u}</span>`:'')}
+function key(k){
+  if(G.lock)return;
+  if(k=='ok'){if(G.buf.some(v=>v===''||v==='.')){const b=$('box');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');return}const q=G.q;const ok=q.k=='p'?(+G.buf[0]===q.a[0]&&+G.buf[1]===q.a[1]):Math.abs(+G.buf[0]-q.a)<1e-9;return answer(ok)}
+  sTap();
+  if(k=='→')G.cur=(G.cur+1)%G.buf.length;
+  else if(k=='⌫')G.buf[G.cur]=G.buf[G.cur].slice(0,-1);
+  else if(G.buf[G.cur].length<8&&!(k=='.'&&G.buf[G.cur].includes('.')))G.buf[G.cur]+=k;
+  drawBox();
+}
+const PR=['やったね！','せいかい！','すごい！','かんぺき！','天才かも！','その ちょうし！'];
+const NG=['おしい！','ドンマイ！','つぎは できるよ！'];
+function popC(n){const p=document.createElement('div');p.className='pop';p.textContent='キャンディ +'+n;document.body.appendChild(p);setTimeout(()=>p.remove(),950)}
+function answer(ok,btn){
+  G.lock=true;const q=G.q;G.res[G.i]=ok;
+  if(G.mode=='t'){if(ok)G.ok++;else G.miss.push(q);sTap();setTimeout(next,250);
+    if(G.opts)app.querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add('ok')});return}
+  const mo=$('mo');
+  if(ok){G.ok++;STREAK++;SV.st.cb=Math.max(SV.st.cb,STREAK);const add=STREAK>=3?2:1;G.got+=add;SV.c+=add;addXp(1);sOk();popC(add);mo.innerHTML=momo('yay',SV.wear,'bounce');updC()}
+  else{STREAK=0;G.miss.push(q);sNg();mo.innerHTML=momo('oops',SV.wear,'shake')}
+  save();
+  app.querySelectorAll('[data-o]').forEach((b,k)=>{b.disabled=true;if(JSON.stringify(G.opts[k])===JSON.stringify(q.a))b.classList.add('ok');else if(b===btn)b.classList.add('ng');else b.classList.add('dim')});
+  const last=G.i+1>=G.qs.length;
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><h3>${ok?pick(PR):pick(NG)}</h3>${ok?'':`<p>こたえは <b>${show(q,q.a)}</b></p>`}<p>${q.h||''}</p></div><button class="big ${ok?'m':''}" id="nx">${last?'けっかを見る':'つぎへ'}</button>`;
+  $('nx').onclick=next;$('nx').focus({preventScroll:true});
+  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+  checkAch();
+}
+function next(){if(!G)return;G.i++;if(G.i<G.qs.length)play();else(G.mode=='t'?testResult():practiceResult())}
+
+function practiceResult(){
+  const n=G.qs.length,ok=G.ok,s=ok==n?3:ok>=6?2:ok>=4?1:0,o=G.o;
+  let bonus=0;if(s==3){bonus=3;SV.c+=3;SV.st.perf++}
+  const key=o.unit||(o.grp?'mix-'+o.grp:null);if(key)SV.best[key]=Math.max(SV.best[key]||0,s);
+  if(o.dan&&s==3)SV.kk.dan[o.dan]=1;
+  save();if(s>=2){sWin();confetti(s==3?36:16)}
+  const g=G,backTo=o.dan!=null?kukuHome:home;
+  page(`<div class="card res">${momo(s>=2?'yay':'smile',SV.wear,s>=2?'bounce':'')}<div class="stars">${stars(s)}</div><div class="sc">${ok}<small> / ${n}</small></div>
+   <div class="msg">${s==3?'ぜんもん せいかい！ ★3つ！':s==2?'あと少しで ★3つ！':s==1?'よく がんばったね！':'もう一回 やってみよう！'}</div>
+   <div class="got">キャンディ +${g.got+bonus}${bonus?'（★3つ ボーナス +3）':''}</div>${lvHTML()}
+   ${g.miss.length?'<button class="big m" id="redo">まちがえた もんだいを やりなおす</button>':''}
+   <button class="big ${g.miss.length?'w':''}" id="again">もう一回</button><button class="ghost" id="hm">もどる</button>
+   ${g.miss.length?`<div class="miss"><b>まちがえた もんだい</b>${g.miss.map(q=>`<div>${q.t} → <b>${show(q,q.a)}</b></div>`).join('')}</div>`:''}</div>`,o.dan!=null?'kuku':'home');
+  $('again').onclick=()=>practice(o);$('hm').onclick=backTo;
+  if($('redo'))$('redo').onclick=()=>{G={mode:'p',o:{},qs:g.miss.map(q=>({...q})),i:0,ok:0,got:0,res:[],miss:[]};play()};
+  setTimeout(checkAch,500);
+}
+
+/* ========== テスト ========== */
+function startTest(t){
+  let qs;
+  if(t=='all'){qs=[];const all=GR.flatMap(g=>g.u);for(let k=0;k<20;k++){const u=all[k%all.length];qs.push({...U[u].f(),uid:u})}qs=shuf(qs)}
+  else if(t=='kuku')qs=Array.from({length:10},()=>({...kuku(),uid:'kuku'}));
+  else{const g=GR.find(x=>x.id==t);qs=shuf(Array.from({length:10},(_,k)=>{const u=g.u[k%g.u.length];return{...U[u].f(),uid:u}}))}
+  G={mode:'t',t,qs,i:0,ok:0,res:[],miss:[],t0:Date.now()};play();
+}
+function testResult(){
+  const n=G.qs.length,sc=Math.round(G.ok/n*100),sec=Math.round((Date.now()-G.t0)/1000),g=G;
+  SV.tb[g.t]=Math.max(SV.tb[g.t]||0,sc);SV.st.tests++;if(sc==100)SV.st.t100++;
+  const earn=g.ok+(sc>=80?5:0);SV.c+=earn;addXp(g.ok);save();if(sc>=80){sWin();confetti(sc==100?50:24)}
+  const name=g.t=='all'?'ほんばんテスト':g.t=='kuku'?'九九テスト':GR.find(x=>x.id==g.t).nm+'テスト';
+  const parts=g.t=='all'?GR.map(gr=>{const idx=g.qs.map((q,k)=>gr.u.includes(q.uid)?k:-1).filter(k=>k>=0);return`<div><span>${gr.nm}</span><span>${idx.filter(k=>g.res[k]).length} / ${idx.length}</span></div>`}).join(''):'';
+  const d=new Date();
+  page(`<div class="card res">${momo(sc>=80?'yay':'smile',SV.wear,sc>=80?'bounce':'')}<div class="got">${name}</div><div class="sc">${sc}<small> 点</small></div>
+   <div class="msg">${sc==100?'100点まんてん！ はなまる！':sc>=80?'とっても よくできました！':sc>=60?'よく がんばったね！':'ふくしゅうして また ちょうせん！'}</div>
+   <div class="got">${Math.floor(sec/60)}分${sec%60}びょう ・ キャンディ +${earn}${sc>=80?'（合かく +5）':''}</div>
+   ${sc>=80?`<div class="cert"><h2>しょうじょう</h2><p><input id="nm" value="${esc(SV.nm)}" placeholder="なまえ" aria-label="なまえ"> さん</p><p>あなたは ${name}で<br><b style="font-size:26px;color:var(--pink)">${sc}点</b> を とりました。<br>よって これを しょうします。</p><p style="font-size:14px">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　モモより</p></div>`:''}
+   ${parts?`<div class="parts">${parts}</div>`:''}</div>
+   <div class="card"><div style="font-weight:900;text-align:center">こたえあわせ</div><div class="sheet">${g.qs.map((q,k)=>`<div class="${g.res[k]?'o':'x'}">${k+1}<b>${g.res[k]?'○':'×'}</b></div>`).join('')}</div>
+   ${g.miss.length?`<div class="miss">${g.miss.map(q=>`<div>${q.t} → <b>${show(q,q.a)}</b></div>`).join('')}</div>`:''}
+   ${g.miss.length?'<button class="big m" id="redo">まちがえた もんだいを れんしゅう</button>':''}
+   <button class="big ${g.miss.length?'w':''}" id="again">もう一回 テスト</button><button class="ghost" id="hm">テストの ページへ</button></div>`,'test');
+  const nm=$('nm');if(nm)nm.oninput=()=>{SV.nm=nm.value.slice(0,12);save()};
+  $('again').onclick=()=>startTest(g.t);$('hm').onclick=testHome;
+  if($('redo'))$('redo').onclick=()=>{G={mode:'p',o:{},qs:g.miss.map(q=>({...q})),i:0,ok:0,got:0,res:[],miss:[]};play()};
+  setTimeout(checkAch,500);
+}
+
+/* ========== 九九タイムアタック ========== */
+function timeAttack(){
+  let left=60,cnt=0,q;
+  page(`<div class="pbar"><button class="x" id="qx" aria-label="やめる">×</button><div style="flex:1"><div class="timer"><i id="tm" style="width:100%"></i></div></div><span class="combo" id="cnt">0もん</span></div>
+   <div class="stage"><span id="mo">${momo('think')}</span><div class="qcard"><span class="tg">九九タイムアタック ・ <span id="sec">60</span>びょう</span><div class="qt" id="tq"></div></div></div><div class="ch" id="tch"></div>`);
+  $('qx').onclick=kukuHome;
+  const nq=()=>{q=kuku();const o=shuf([q.a,...wrongs(q)]);$('tq').textContent=q.t;$('tch').innerHTML=o.map(v=>`<button data-v="${v}">${v}</button>`).join('')};
+  $('tch').onclick=e=>{const b=e.target.closest('button');if(!b||left<=0)return;if(+b.dataset.v===q.a){cnt++;sOk();$('cnt').textContent=cnt+'もん';const m=$('mo');m.innerHTML=momo('yay',SV.wear,'bounce');nq()}else{sNg();b.classList.add('ng');b.disabled=true;$('mo').innerHTML=momo('oops',SV.wear,'shake')}};
+  nq();
+  KT=setInterval(()=>{left--;$('sec').textContent=left;$('tm').style.width=(left/60*100)+'%';if(left<=0){clearInterval(KT);KT=null;
+    const best=cnt>SV.kk.best;if(best)SV.kk.best=cnt;const earn=Math.floor(cnt/3);SV.c+=earn;addXp(cnt);save();sWin();if(best)confetti(30);
+    page(`<div class="card res">${momo('yay',SV.wear,'bounce')}<div class="got">九九タイムアタック</div><div class="sc">${cnt}<small> もん</small></div><div class="msg">${best?'しんきろく！ すごい！':'よく がんばったね！'}</div><div class="got">さいこう記ろく ${SV.kk.best}もん ・ キャンディ +${earn}</div>
+     <button class="big" id="again">もう一回</button><button class="ghost" id="hm">九九の ページへ</button></div>`,'kuku');
+    $('again').onclick=timeAttack;$('hm').onclick=kukuHome;setTimeout(checkAch,500)}},1000);
+}
+
+/* ========== イベント ========== */
+const TABS={home,test:testHome,kuku:kukuHome,reward};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){sTap();TABS[b.dataset.t]()}};
+app.addEventListener('click',e=>{
+  if(!G)return;
+  const o=e.target.closest('[data-o]');if(o&&!G.lock&&G.opts){answer(JSON.stringify(G.opts[+o.dataset.o])===JSON.stringify(G.q.a),o);return}
+  const k=e.target.closest('[data-k]');if(k&&G.buf){key(k.dataset.k);return}
+  const bx=e.target.closest('[data-b]');if(bx&&G.buf){G.cur=+bx.dataset.b;drawBox()}
+});
+document.addEventListener('keydown',e=>{
+  if(!G||!$('area'))return;
+  if(G.lock){if(e.key=='Enter'&&$('nx')){e.preventDefault();$('nx').click()}return}
+  if(G.buf){if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('⌫');else if(e.key=='Tab'){e.preventDefault();key('→')}else if(e.key=='Enter'){e.preventDefault();key('ok')}}
+  else if(/^[1-4]$/.test(e.key)){const b=app.querySelectorAll('[data-o]')[+e.key-1];if(b)b.click()}
+});
+home();
+}
+</script>
+</body>
+</html>
