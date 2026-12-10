@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英単語ジャンプ</title>
+<meta name="claude:search" content="英単語ジャンプは、大学入試レベルの英単語をミリタリー風の訓練として覚える単語帳とクイズのアプリ。大きな出撃ボタンで今日の10問に挑み、正解を重ねて二等兵から元帥へ昇進する。赤シートで意味を隠す単語帳、あとで復習のチェック、間違えた語が集まる弱点ファイル、60秒の速射訓練、本日の任務と勲章がある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 訓練基地。短く、力強く、でも説教しない。
+   IDEA 作戦ファイルと階級章。単語は訓練、正解は命中、昇進で強くなる。
+   PICTURE ホームの階級章バンドと巨大な「出撃」ボタン。
+   COLOUR オリーブドラブ、カーキの紙、墨。命中=緑、被弾と赤シート=朱、勲章=金。
+   TYPE 数字と見出し英字 Black Ops One、英単語 Outfit、和文 Zen Kaku Gothic New。 LAYOUT 1列、下にタブ。 */
+:root{color-scheme:light dark;--bg:light-dark(#ece8db,#12150e);--card:light-dark(#f8f6ee,#1c2116);--ink:light-dark(#1c2015,#ecebe3);--mut:light-dark(#66675a,#a3a593);--line:light-dark(#d9d4c2,#313826);--ol:light-dark(#4a5a28,#8ea35a);--olD:#2c3518;--red:light-dark(#c63d25,#ff6a52);--ok:light-dark(#3b7a34,#7fc76a);--gold:light-dark(#b98a12,#f0c24a);--un:light-dark(#dedac9,#2a3121);--soft:light-dark(#f6e6de,#33201b);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:Outfit,"Zen Kaku Gothic New",sans-serif}.ops{font-family:"Black Ops One",Outfit,sans-serif;font-weight:400;letter-spacing:.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(100px + var(--sb))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--olD);color:#ecebe3;padding-top:var(--st)}
+.top div{max-width:680px;margin:0 auto;padding:8px 12px 8px 16px;display:flex;align-items:center;gap:8px}
+.top h1{flex:1;margin:0;font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 span{color:#f0c24a}
+.top small{opacity:.7;font-size:12px;white-space:nowrap}
+.help{width:38px;height:38px;min-height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(236,235,227,.5);font-weight:900}
+.sheetbtn{background:var(--red);color:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:14px;min-height:38px}
+.sheetbtn[aria-pressed=false]{background:transparent;box-shadow:inset 0 0 0 2px #ff8a73;color:#ffb3a3}
+body.sheet .ja:not(.peek){color:transparent!important;background:var(--red);border-radius:5px;cursor:pointer;user-select:none}
+body.sheet .ja:not(.peek) *{color:transparent!important}
+body.sheet b.ja:not(.peek){padding:0 .3em}
+.peek{background:var(--soft);border-radius:5px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:var(--sb)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:var(--mut);text-decoration:none;font-weight:700}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current]{color:var(--ol)}
+nav.tabs a[aria-current] svg{stroke-width:2.6}
+.view{display:none}.view.on{display:block}
+h2{font-size:15px;color:var(--mut);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:14px;height:4px;background:var(--ol);border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:0 18px;font-weight:700;background:var(--ink);color:var(--bg);min-height:48px}
+.btn.go{background:var(--ol);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.say{width:40px;height:40px;min-height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--un);flex:none}
+.say svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chk{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none}
+.chk svg{width:26px;height:26px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chk[aria-pressed=true] svg rect{fill:var(--ol);stroke:var(--ol)}.chk[aria-pressed=true] svg path{stroke:#fff}
+.chk:not([aria-pressed=true]) svg path{display:none}
+.fab{position:fixed;right:max(16px,calc(50vw - 324px));bottom:calc(78px + var(--sb));z-index:45;display:none;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:99px;padding:0 18px 0 14px;min-height:52px;font-weight:700;box-shadow:0 8px 22px -8px rgba(0,0,0,.55)}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab.show{display:inline-flex}body.sheet .fab{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;top:calc(64px + var(--st));transform:translate(-50%,-20px);opacity:0;transition:.3s;z-index:60;background:var(--olD);color:#ecebe3;border-radius:14px;padding:10px 16px;font-weight:700;display:flex;gap:10px;align-items:center;max-width:92vw;pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast svg{width:34px;height:38px;flex:none}
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(12,14,9,.8);display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.overlay.on{display:flex}
+.obox{background:var(--card);border-radius:20px;padding:24px 20px;max-width:380px;width:100%;position:relative;z-index:2;animation:zoom .4s cubic-bezier(.2,1.4,.4,1);max-height:90vh;overflow:auto}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.conf{position:absolute;top:-20px;width:9px;height:16px;border-radius:2px;animation:fall linear forwards;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<header class="top"><div><h1>英単語<span>ジャンプ</span></h1><small id="sync">この端末に保存</small><button class="help" id="helpBtn" aria-label="使い方">?</button><button class="sheetbtn" id="sheetBtn" aria-pressed="false">赤シート</button></div></header>
+
+<main class="wrap">
+<style>
+.rank{background:var(--olD);color:#ecebe3;border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;position:relative;overflow:hidden}
+.rank::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px);pointer-events:none}
+.rank svg.ins{width:74px;height:84px}
+.rank .nm{font-size:26px;font-weight:900;line-height:1.15}
+.rank .lv{font-size:13px;opacity:.75}
+.xp{height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0 4px}.xp i{display:block;height:100%;background:#f0c24a;transition:width .6s}
+.rank .sub{font-size:13px;opacity:.85;display:flex;gap:14px;flex-wrap:wrap}
+.rank .sub b{font-family:"Black Ops One";font-weight:400;font-size:18px;color:#f0c24a;margin-right:3px}
+.launch{width:100%;margin-top:14px;background:var(--ol);color:#fff;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;text-align:left;min-height:104px;box-shadow:0 10px 24px -14px rgba(40,55,20,.9);position:relative;overflow:hidden}
+.launch:active{transform:scale(.98)}
+.launch b{font-size:30px;font-weight:900;line-height:1.1;display:block}
+.launch small{font-size:14px;opacity:.9}
+.launch svg{width:52px;height:52px;flex:none;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.launch .pulse{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(240,194,74,.35),transparent 70%);animation:pl 2.4s infinite}
+@keyframes pl{50%{transform:scale(1.2);opacity:.6}}
+.sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sub3 button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;text-align:center}
+.sub3 svg{width:26px;height:26px;fill:none;stroke:var(--ol);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sub3 b{font-size:14px;line-height:1.3}.sub3 small{font-size:12px;color:var(--mut);line-height:1.3}
+.mis{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.mis:last-child{border-bottom:0}
+.mis i{width:26px;height:26px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-weight:900;font-size:14px}
+.mis.done i{background:var(--ok);box-shadow:none}.mis.done b{color:var(--mut);text-decoration:line-through}
+.mis span{font-size:13px;color:var(--mut);white-space:nowrap}
+.cats{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
+.cat b{font-size:15px}.cat span{font-size:13px;color:var(--mut);white-space:nowrap}
+.stk{grid-column:1/-1;display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--un)}.stk i{height:100%}
+</style>
+<section class="view" id="v-home">
+  <div class="rank">
+    <svg class="ins" id="ins" viewBox="0 0 60 68" aria-hidden="true"></svg>
+    <div><div class="lv en" id="hLv">Lv 1</div><div class="nm" id="hRank">二等兵</div>
+      <div class="xp"><i id="hXpBar" style="width:0"></i></div>
+      <div class="sub"><span><b id="hStreak">0</b>日連続出撃</span><span id="hNext">次の昇進まで 40 XP</span></div></div>
+  </div>
+  <button class="launch" id="qGo"><span class="pulse"></span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M10 5h9v9"/></svg><span><b>出撃する</b><small id="goSub">今日の訓練 10問</small></span></button>
+  <div class="sub3">
+    <button id="qTA"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b>速射訓練</b><small id="taBest">60秒勝負</small></button>
+    <button id="qWeak"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b>弱点を叩く</b><small id="qWeakN">0語</small></button>
+    <button id="qChk"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12.5 3 3 5-6"/></svg><b>チェック</b><small id="qChkN">0語</small></button>
+  </div>
+  <h2>本日の任務</h2>
+  <div class="card" id="missions"></div>
+  <h2>分野ごとの制圧状況</h2>
+  <div class="cats" id="homeCats"></div>
+</section>
+
+<style>
+.filters{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:99px;padding:0 14px;min-height:38px;font-size:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ol);color:#fff;box-shadow:none}
+.search{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:10px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px 10px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left;min-height:62px}
+.row:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:2px;background:var(--un);transform:rotate(45deg)}
+.dot.ok{background:var(--ok)}.dot.learn{background:var(--gold)}.dot.weak{background:var(--red)}
+.row .w{font-size:18px;font-weight:700;line-height:1.25}
+.row .w small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--mut);font-weight:500;margin-left:6px}
+.row .m{font-size:14px;color:var(--red);display:inline-block;line-height:1.4}
+.empty{padding:32px 16px;text-align:center;color:var(--mut)}
+.listInfo{font-size:13px;color:var(--mut);margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin:0 0 8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);margin-right:5px}
+</style>
+<section class="view" id="v-words">
+  <div class="filters" id="catChips"></div>
+  <input class="search" id="search" type="search" placeholder="英語か日本語で検索" aria-label="単語を検索">
+  <div class="legend"><span><i style="background:var(--ok)"></i>覚えた</span><span><i style="background:var(--gold)"></i>訓練中</span><span><i style="background:var(--red)"></i>弱点</span><span><i style="background:var(--un)"></i>未訓練</span></div>
+  <p class="listInfo" id="listInfo"></p>
+  <div class="rows" id="rows"></div>
+</section>
+
+<style>
+.setup .t{display:block;font-weight:700;margin-bottom:8px}.setup .fld{margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+select.sel{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.avail{font-size:14px;color:var(--mut);margin:0 0 12px}
+.qhead{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.pbar{flex:1;height:8px;border-radius:8px;background:var(--un);overflow:hidden}.pbar i{display:block;height:100%;background:var(--ol);transition:width .3s}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px 22px;margin-bottom:12px;position:relative;overflow:hidden}
+.qbox::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ol)}
+.kind{font-size:13px;color:var(--mut);font-weight:700}
+.qw{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+.qw .en{font-size:clamp(30px,9vw,42px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.qja{font-size:22px;font-weight:700;margin:8px 0 2px}
+.qsent{font-size:19px;line-height:1.55;margin:8px 0 6px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--ol);margin:0 2px}
+.qsub{font-size:14px;color:var(--mut)}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:inset 0 0 0 1.5px var(--line);min-height:58px;font-size:16px}
+.choice .k{width:28px;height:28px;border-radius:7px;background:var(--un);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.choice.right{box-shadow:inset 0 0 0 2.5px var(--ok);background:light-dark(#e3efdc,#1d2f19)}
+.choice.wrong{box-shadow:inset 0 0 0 2.5px var(--red);background:var(--soft)}
+.fb{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--card);border:1px solid var(--line);animation:pop .3s}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.fb .r{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fb.ok .r{color:var(--ok)}.fb.ng .r{color:var(--red)}
+.fb.ng{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ex{border-left:3px solid var(--ol);padding:2px 0 2px 12px;margin:10px 0}
+.ex .e1{font-size:16px}.ex .e1 b{color:var(--red)}.ex .e2{font-size:14px;color:var(--mut)}
+.note{font-size:14px;background:var(--un);border-radius:10px;padding:8px 12px;margin-top:8px}
+.combo{display:inline-flex;align-items:center;font-family:"Black Ops One";font-size:14px;color:#1c2015;background:#f0c24a;border-radius:6px;padding:1px 10px;animation:bump .35s}
+@keyframes bump{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+.xpg{font-family:"Black Ops One";color:var(--gold);font-size:15px}
+.score{text-align:center;padding:24px 16px}
+.score .pt{font-family:"Black Ops One";font-size:76px;line-height:1;color:var(--ol)}.score .pt small{font-size:24px;color:var(--ink)}
+.score p{margin:6px 0;color:var(--mut)}
+.res .row{grid-template-columns:28px minmax(0,1fr)}
+.mk{font-size:20px;font-weight:900;text-align:center}.mk.o{color:var(--ok)}.mk.x{color:var(--red)}
+.bar2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.bar2 .btn{flex:1 1 140px}
+.ta{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--olD);color:#ecebe3;border-radius:14px;padding:14px 18px;min-height:68px}
+.ta b{font-size:17px;display:block}.ta small{opacity:.75;font-size:13px}
+.ta svg{width:32px;height:32px;fill:none;stroke:#f0c24a;stroke-width:2.2;stroke-linecap:round;flex:none}
+.tabar{height:10px;border-radius:10px;background:var(--un);overflow:hidden;margin-bottom:12px}.tabar i{display:block;height:100%;background:var(--red);transition:width .25s linear}
+.tascore{font-family:"Black Ops One";font-size:24px}
+</style>
+<section class="view" id="v-quiz"><div id="quizArea"></div></section>
+
+<style>
+.ntop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ntop .btn{flex:1 1 140px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;border-left:6px solid var(--red)}
+.ncard.done{border-left-color:var(--ok)}
+.nh{display:flex;align-items:center;gap:8px}.nh .en{font-size:22px;font-weight:700;flex:1;overflow-wrap:anywhere}
+.miss{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:2px 9px;white-space:nowrap}.miss.done{background:var(--ok)}
+.nm{color:var(--red);font-weight:700;display:inline-block;margin:2px 0}
+.memo{width:100%;min-height:64px;border-radius:10px;border:1.5px dashed var(--line);background:var(--bg);padding:8px 10px;font-size:15px;margin-top:8px;resize:vertical}
+.nact{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.nact .chip{min-height:40px}
+.msg{font-size:13px;color:var(--mut);min-height:1.5em}
+</style>
+<section class="view" id="v-notes">
+  <p class="listInfo" id="nInfo" style="margin-top:0"></p>
+  <div class="ntop"><button class="btn red" id="nQuiz">弱点だけで出撃</button><button class="btn line" id="nCopy">一覧をコピー</button><button class="btn line" id="nClean">克服した語を外す</button></div>
+  <div class="chips" id="nSort" style="margin-bottom:10px"></div>
+  <div id="nList"></div>
+  <textarea id="nOut" class="memo" spellcheck="false" style="display:none" aria-label="弱点一覧のテキスト"></textarea>
+  <p class="msg" id="nMsg"></p>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.kpis b{display:block;font-family:"Black Ops One";font-weight:400;font-size:26px;line-height:1.2}.kpis span{font-size:12px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:150px;padding-top:18px}
+.days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;position:relative}
+.days i{width:100%;border-radius:4px 4px 1px 1px;background:var(--ol);min-height:2px}.days i.z{background:var(--un)}
+.days em{font-style:normal;font-size:11px;color:var(--mut)}.days small{position:absolute;top:-18px;font-size:11px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.medal{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px}
+.medal svg{width:44px;height:54px}
+.medal b{display:block;font-size:13px;line-height:1.3;margin-top:2px}.medal span{display:block;font-size:11px;color:var(--mut);line-height:1.35}
+.medal.no{opacity:.42}.medal.no svg{filter:grayscale(1)}
+.ranks{display:grid;gap:4px}
+.rk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:2px 0}
+.rk svg{width:34px;height:38px}.rk.no{opacity:.4}.rk.cur b{color:var(--ol)}
+.set{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.set input{width:96px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:18px}
+@media(max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.days small{display:none}}
+</style>
+<section class="view" id="v-stats">
+  <div class="kpis" id="kpis"></div>
+  <div class="card" style="margin-top:12px"><div class="stk" id="allStk" style="height:14px"></div><p class="listInfo" id="accLine" style="margin:10px 0 0"></p></div>
+  <h2>勲章 <span class="en" id="bdN" style="font-weight:500"></span></h2>
+  <div class="medals" id="medals"></div>
+  <h2>階級表</h2>
+  <div class="card ranks" id="rankList"></div>
+  <h2>この2週間の解答数</h2>
+  <div class="card"><div class="days" id="days"></div></div>
+  <h2>設定</h2>
+  <div class="card">
+    <div class="set"><label for="goalIn" style="font-weight:700">1日の目標</label><input id="goalIn" class="en" type="number" min="5" max="200" inputmode="numeric"><span>問</span><button class="btn line" id="goalSave">保存</button></div>
+    <p class="msg" id="goalMsg"></p>
+    <p style="font-weight:700;margin:8px 0 0">バックアップ</p>
+    <p class="listInfo" style="margin:4px 0 0">記録をテキストでコピーし、別の端末の下の欄に貼り付けて読み込めます。</p>
+    <textarea id="bk" class="memo" spellcheck="false" placeholder="ここに貼り付け"></textarea>
+    <div class="bar2"><button class="btn line" id="bkCopy">記録をコピー</button><button class="btn line" id="bkLoad">読み込む</button><button class="btn line" id="reset" style="color:var(--red)">記録を消す</button></div>
+    <p class="msg" id="bkMsg"></p>
+  </div>
+</section>
+</main>
+
+<style>
+.sheetWrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.sheetWrap.on{display:flex}
+.sheetBox{background:var(--bg);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + var(--sb));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.dh{display:flex;align-items:center;gap:8px}.dh .en{font-size:clamp(30px,9vw,40px);font-weight:700;line-height:1.1;flex:1;overflow-wrap:anywhere}
+.pos{display:inline-block;border:1.5px solid var(--ink);border-radius:5px;font-size:12px;padding:0 7px;margin-right:6px;font-weight:700}
+.lvtag{font-size:12px;color:var(--mut)}
+.dm{font-size:21px;font-weight:700;color:var(--red);margin:10px 0 4px;display:inline-block}
+.drec{font-size:13px;color:var(--mut);margin:10px 0 0}
+.dact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.dact .btn{padding:0 8px}
+.dnav{display:flex;justify-content:space-between;margin-top:10px}
+.steps{display:grid;gap:10px;margin:14px 0 18px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.step i{font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--ol);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Black Ops One";font-size:20px}
+.step b{display:block}.step span{font-size:14px;color:var(--mut)}
+</style>
+<div class="sheetWrap" id="sheet" role="dialog" aria-modal="true" aria-label="単語の詳細"><div class="sheetBox" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="obox" id="ovBox"></div></div>
+<button class="fab" id="fab" aria-pressed="false"><svg viewBox="0 0 24 24" id="fabIc"></svg><span id="fabT">赤字を隠す</span></button>
+
+<nav class="tabs" aria-label="メイン">
+  <a href="#home" id="t-home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>基地</a>
+  <a href="#words" id="t-words"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>単語帳</a>
+  <a href="#quiz" id="t-quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>出撃</a>
+  <a href="#notes" id="t-notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v5h5"/></svg>弱点ファイル</a>
+  <a href="#stats" id="t-stats"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>戦績</a>
+</nav>
+
+<script>
+// [英単語, 品詞, 意味, 例文(*見出し語部分*), 例文訳, ひとこと, レベル(1基本 2標準 3発展), 分野]
+// 意味・例文・解説はすべてこのアプリのために書き下ろしたものです。
+window.WORDS=[
+["achieve","動","〜を達成する","He worked hard to *achieve* his dream.","彼は夢をかなえるために懸命に働いた。","名詞 achievement「達成、業績」。",1,"行動・変化"],
+["acquire","動","〜を身につける、獲得する","It takes years to *acquire* a new skill.","新しい技能を身につけるには何年もかかる。","名詞 acquisition。時間をかけて得るものに使う。",2,"行動・変化"],
+["adapt","動","適応する、〜を適応させる","Our eyes *adapt* quickly to the dark.","目は暗さにすぐ慣れる。","adapt to 〜。形の似た adopt と区別。",2,"行動・変化"],
+["adopt","動","〜を採用する、養子にする","The city *adopted* a new recycling system.","市は新しいリサイクル制度を採用した。","adapt「適応する」とのひっかけが頻出。",2,"行動・変化"],
+["avoid","動","〜を避ける","Try to *avoid* making the same mistake.","同じ失敗をしないようにしなさい。","後ろは -ing。avoid to do は誤り。",1,"行動・変化"],
+["decline","動","減少する、〜を断る","Sales *declined* by ten percent last year.","昨年、売り上げが10%減った。","名詞も同形で「減少」。",2,"行動・変化"],
+["determine","動","〜を決定する","Genes partly *determine* our height.","身長は遺伝子によって一部決まる。","be determined to do「〜する決意だ」。",2,"行動・変化"],
+["eliminate","動","〜を取り除く","The new system *eliminated* most paperwork.","新システムで書類仕事がほとんどなくなった。","remove より「完全になくす」感じが強い。",3,"行動・変化"],
+["emerge","動","現れる、明らかになる","The moon *emerged* from behind the clouds.","月が雲の後ろから現れた。","名詞 emergence。emergency と同じ語源。",3,"行動・変化"],
+["expand","動","拡大する、〜を広げる","The shop *expanded* its online business.","その店はネット販売を拡大した。","名詞 expansion。",2,"行動・変化"],
+["improve","動","〜を改善する、良くなる","Practice will *improve* your pronunciation.","練習すれば発音は良くなる。","名詞 improvement。",1,"行動・変化"],
+["increase","動","増える、〜を増やす","The number of visitors *increased* this year.","今年は訪問者数が増えた。","反意語 decrease。名詞はアクセントが前。",1,"行動・変化"],
+["maintain","動","〜を維持する、主張する","He *maintains* that he is innocent.","彼は無実だと主張している。","「主張する」の意味が難関校で狙われる。名詞 maintenance。",2,"行動・変化"],
+["obtain","動","〜を手に入れる","You must *obtain* a visa first.","まずビザを取得しなければならない。","get の硬い言い方。",2,"行動・変化"],
+["pursue","動","〜を追求する","She left Japan to *pursue* her dream.","彼女は夢を追うために日本を出た。","名詞 pursuit。",3,"行動・変化"],
+["reduce","動","〜を減らす","Walking can *reduce* stress.","歩くことでストレスが減る。","名詞 reduction。",1,"行動・変化"],
+["replace","動","〜を取り替える、〜に取って代わる","I *replaced* the old battery with a new one.","古い電池を新しいものと交換した。","replace A with B「AをBと取り替える」。",1,"行動・変化"],
+["transform","動","〜を一変させる","Smartphones *transformed* the way we shop.","スマホは買い物のしかたを一変させた。","change より根本的な変化。",2,"行動・変化"],
+["undergo","動","〜を経験する、受ける","The town *underwent* major changes.","その町は大きな変化を経験した。","活用 underwent - undergone。",3,"行動・変化"],
+["abandon","動","〜を捨てる、断念する","They *abandoned* the car in the snow.","彼らは雪の中に車を乗り捨てた。","give up の硬い表現。",2,"行動・変化"],
+["contribute","動","貢献する、一因となる","Stress can *contribute* to illness.","ストレスは病気の一因になりうる。","contribute to 〜。良い意味だけではない。",2,"行動・変化"],
+["establish","動","〜を設立する、確立する","The hospital was *established* in 1920.","その病院は1920年に設立された。","名詞 establishment。",2,"行動・変化"],
+["prevent","動","〜を防ぐ、妨げる","Heavy snow *prevented* us from leaving.","大雪のため出発できなかった。","prevent A from -ing「Aが〜するのを妨げる」。",1,"行動・変化"],
+["provide","動","〜を提供する","The school *provides* lunch for students.","学校は生徒に昼食を提供している。","provide A with B / provide B for A。",1,"行動・変化"],
+["reveal","動","〜を明らかにする","The study *revealed* a surprising fact.","その研究は驚くべき事実を明らかにした。","名詞 revelation。",2,"行動・変化"],
+["remain","動","〜のままである、残る","Please *remain* in your seats.","席についたままでいてください。","名詞 remains「残り物、遺跡」。",1,"行動・変化"],
+["occur","動","起こる、（考えが）浮かぶ","The earthquake *occurred* at midnight.","地震は真夜中に起きた。","It occurred to me that 〜「ふと〜と思った」。",2,"行動・変化"],
+["overcome","動","〜を克服する","He *overcame* his fear of water.","彼は水への恐怖を克服した。","活用 overcame - overcome。",2,"行動・変化"],
+["postpone","動","〜を延期する","The game was *postponed* until Sunday.","試合は日曜日に延期された。","put off と同じ意味。",2,"行動・変化"],
+["enhance","動","〜を高める、強化する","Good lighting *enhances* the mood of a room.","良い照明は部屋の雰囲気を高める。","価値や質を「さらに良くする」。",3,"行動・変化"],
+["anxious","形","不安な、切望して","She was *anxious* about her first day at work.","彼女は初出勤の日を不安に思っていた。","be anxious to do「〜したがっている」。名詞 anxiety。",2,"心・人間関係"],
+["appreciate","動","〜に感謝する、〜の良さがわかる","I *appreciate* your kindness.","ご親切に感謝します。","thank は「人」、appreciate は「行為」が目的語。",1,"心・人間関係"],
+["attitude","名","態度、考え方","Your *attitude* matters more than talent.","才能より姿勢のほうが大事だ。","attitude toward 〜「〜に対する態度」。",1,"心・人間関係"],
+["confident","形","自信のある、確信して","He looked *confident* on stage.","彼は舞台で自信ありげだった。","名詞 confidence。",1,"心・人間関係"],
+["conflict","名","対立、衝突","The two sides are in *conflict* over the plan.","両者はその計画をめぐって対立している。","動詞では「矛盾する」。",2,"心・人間関係"],
+["embarrassed","形","恥ずかしい、気まずい","I felt *embarrassed* when I called her by the wrong name.","名前を間違えて呼んでしまい恥ずかしかった。","人は embarrassed、物事は embarrassing。",1,"心・人間関係"],
+["empathy","名","共感","Reading novels can build *empathy*.","小説を読むと共感する力が育つ。","sympathy「同情」より相手の立場に立つ感じ。",3,"心・人間関係"],
+["frustrated","形","いらいらした","She got *frustrated* with the slow internet.","彼女は遅いネットにいらいらした。","名詞 frustration。",2,"心・人間関係"],
+["grateful","形","感謝している","I'm *grateful* for your advice.","助言に感謝しています。","be grateful to 人 for 事。",2,"心・人間関係"],
+["hostile","形","敵意のある","The cat was *hostile* to the new dog.","その猫は新しい犬に敵意を見せた。","名詞 hostility。",3,"心・人間関係"],
+["isolated","形","孤立した","Many elderly people feel *isolated*.","孤立感を抱く高齢者は多い。","動詞 isolate、名詞 isolation。",2,"心・人間関係"],
+["motivate","動","〜にやる気を起こさせる","Praise *motivates* children to try harder.","ほめられると子どもはもっと頑張る。","motivate 人 to do。名詞 motivation。",2,"心・人間関係"],
+["reluctant","形","気が進まない","He was *reluctant* to lend me money.","彼はお金を貸すのに気が進まなかった。","be reluctant to do。反意語 willing。",3,"心・人間関係"],
+["respect","動","〜を尊敬する、尊重する","I *respect* my grandfather.","私は祖父を尊敬している。","respectful / respectable / respective の区別が頻出。",1,"心・人間関係"],
+["rely","動","頼る","Don't *rely* too much on your phone.","スマホに頼りすぎてはいけない。","rely on 〜。形容詞 reliable。",1,"心・人間関係"],
+["sincere","形","誠実な、心からの","Thank you for your *sincere* words.","心のこもった言葉をありがとう。","手紙の結び Sincerely,。",2,"心・人間関係"],
+["trust","動","〜を信頼する","You can *trust* her with the keys.","彼女になら鍵を預けても大丈夫だ。","名詞も同形。",1,"心・人間関係"],
+["sympathy","名","同情、共感","We felt *sympathy* for the lost child.","迷子の子をかわいそうに思った。","形容詞 sympathetic。",2,"心・人間関係"],
+["cooperate","動","協力する","Neighbors *cooperated* to clean the river.","近所の人たちが協力して川を掃除した。","名詞 cooperation。",1,"心・人間関係"],
+["admire","動","〜に感心する、称賛する","I *admire* your patience.","あなたの忍耐強さに感心する。","名詞 admiration。",2,"心・人間関係"],
+["ashamed","形","恥じている","He was *ashamed* of his rude words.","彼は自分の失礼な言葉を恥じた。","be ashamed of 〜。",2,"心・人間関係"],
+["curious","形","好奇心の強い","Cats are *curious* animals.","猫は好奇心旺盛な動物だ。","名詞 curiosity。",1,"心・人間関係"],
+["eager","形","熱望して","The kids were *eager* to open their presents.","子どもたちはプレゼントを開けたくてうずうずしていた。","be eager to do / for 〜。",2,"心・人間関係"],
+["envy","動","〜をうらやむ","I *envy* people who can sleep anywhere.","どこでも眠れる人がうらやましい。","形容詞 envious。",2,"心・人間関係"],
+["generous","形","気前のよい、寛大な","My uncle is *generous* with gifts.","おじは贈り物に気前がいい。","名詞 generosity。",2,"心・人間関係"],
+["jealous","形","嫉妬した","She was *jealous* of her sister's new bike.","彼女は妹の新しい自転車に嫉妬した。","be jealous of 〜。",2,"心・人間関係"],
+["lonely","形","寂しい、孤独な","I felt *lonely* in the big city.","大都会で寂しさを感じた。","alone は「一人で」という状態。",1,"心・人間関係"],
+["regret","動","〜を後悔する","I *regret* not saying goodbye.","さよならを言わなかったことを後悔している。","regret -ing「〜したことを悔やむ」/ regret to do「残念ながら〜する」。",2,"心・人間関係"],
+["relieved","形","ほっとした","We were *relieved* to hear she was safe.","彼女が無事だと聞いてほっとした。","名詞 relief。",2,"心・人間関係"],
+["willing","形","〜するのをいとわない","Are you *willing* to work on weekends?","週末に働くことはいといませんか。","be willing to do。",2,"心・人間関係"],
+["analyze","動","〜を分析する","We *analyzed* the survey results.","私たちは調査結果を分析した。","名詞 analysis（複数 analyses）。",2,"思考・論理"],
+["assume","動","〜と思い込む、仮定する","I *assumed* the shop was open.","店は開いていると思い込んでいた。","名詞 assumption。",2,"思考・論理"],
+["concept","名","概念","The *concept* of zero was a great invention.","ゼロという概念は偉大な発明だった。","形容詞 conceptual。",2,"思考・論理"],
+["conclude","動","〜と結論づける","The police *concluded* that it was an accident.","警察は事故だったと結論づけた。","名詞 conclusion。",2,"思考・論理"],
+["consider","動","〜をよく考える、〜とみなす","Please *consider* my offer.","私の提案を検討してください。","consider -ing。consider A (to be) B。",1,"思考・論理"],
+["contradict","動","〜と矛盾する、反論する","The two reports *contradict* each other.","2つの報告は互いに矛盾している。","名詞 contradiction。",3,"思考・論理"],
+["evaluate","動","〜を評価する","It is hard to *evaluate* art.","芸術を評価するのは難しい。","名詞 evaluation。",2,"思考・論理"],
+["evidence","名","証拠","Is there any *evidence* for this claim?","この主張に証拠はありますか。","不可算名詞。形容詞 evident。",1,"思考・論理"],
+["hypothesis","名","仮説","Scientists test a *hypothesis* with experiments.","科学者は実験で仮説を検証する。","複数形 hypotheses。",3,"思考・論理"],
+["imply","動","〜をほのめかす","Her smile *implied* that she agreed.","彼女の笑顔は賛成していることを示していた。","名詞 implication。infer と対。",3,"思考・論理"],
+["indicate","動","〜を示す","Dark clouds *indicate* rain.","黒い雲は雨の兆しだ。","名詞 indication、indicator。",2,"思考・論理"],
+["logical","形","論理的な","Your argument is not *logical*.","君の議論は論理的でない。","名詞 logic。",1,"思考・論理"],
+["perspective","名","観点、見方","Travel gives you a new *perspective*.","旅は新しい視点を与えてくれる。","point of view とほぼ同じ。",3,"思考・論理"],
+["recognize","動","〜だとわかる、認める","I didn't *recognize* him with his new haircut.","髪型が変わって彼だとわからなかった。","名詞 recognition。",1,"思考・論理"],
+["reflect","動","〜を反映する、じっくり考える","Take time to *reflect* on your choices.","自分の選択をじっくり振り返りなさい。","reflect on 〜。名詞 reflection。",2,"思考・論理"],
+["suppose","動","〜だと思う、仮定する","I *suppose* you're right.","君の言う通りだと思う。","be supposed to do「〜することになっている」。",1,"思考・論理"],
+["interpret","動","〜を解釈する、通訳する","How do you *interpret* this poem?","この詩をどう解釈しますか。","名詞 interpretation、interpreter。",2,"思考・論理"],
+["distinguish","動","〜を区別する","Can you *distinguish* real news from fake news?","本物のニュースと偽物を区別できますか。","distinguish A from B。",2,"思考・論理"],
+["criticize","動","〜を批判する","The plan was *criticized* as too expensive.","その計画は費用がかかりすぎると批判された。","名詞 criticism、critic。",2,"思考・論理"],
+["objective","形","客観的な","Try to be *objective* when you judge.","判断するときは客観的になりなさい。","反意語 subjective。名詞では「目的」。",3,"思考・論理"],
+["aspect","名","側面、観点","Money is only one *aspect* of a job.","お金は仕事の一側面にすぎない。","",2,"思考・論理"],
+["bias","名","偏見、偏り","Everyone has some *bias*.","誰にでも多少の偏りはある。","be biased against 〜。",3,"思考・論理"],
+["compare","動","〜を比較する","*Compare* prices before you buy.","買う前に値段を比べなさい。","compare A with B「比較」/ compare A to B「たとえる」。",1,"思考・論理"],
+["consequence","名","結果、影響","Think about the *consequences* of your actions.","行動の結果をよく考えなさい。","as a consequence「その結果」。",2,"思考・論理"],
+["define","動","〜を定義する","It is hard to *define* happiness.","幸福を定義するのは難しい。","名詞 definition。",2,"思考・論理"],
+["doubt","動","〜ではないと思う、疑う","I *doubt* that it will snow.","雪は降らないと思う。","doubt that は「〜でないと思う」、suspect that は「〜だと思う」。",2,"思考・論理"],
+["estimate","動","〜と見積もる","They *estimated* the cost at one million yen.","彼らは費用を100万円と見積もった。","名詞も同形。",2,"思考・論理"],
+["factor","名","要因","Price is an important *factor* in choosing a phone.","値段は携帯選びの重要な要因だ。","",2,"思考・論理"],
+["predict","動","〜を予測する","No one can *predict* the future.","誰にも未来は予測できない。","名詞 prediction。",2,"思考・論理"],
+["infer","動","〜を推測する","What can you *infer* from his silence?","彼の沈黙から何が推測できるか。","名詞 inference。",3,"思考・論理"],
+["authority","名","権威、当局","The *authorities* closed the beach.","当局はその海岸を閉鎖した。","「当局」は the authorities。",2,"社会・政治"],
+["citizen","名","市民、国民","*Citizens* have the right to vote.","市民には投票する権利がある。","名詞 citizenship。",1,"社会・政治"],
+["democracy","名","民主主義","Free speech is a pillar of *democracy*.","言論の自由は民主主義の柱だ。","形容詞 democratic。",2,"社会・政治"],
+["discrimination","名","差別","*Discrimination* at work is against the law.","職場での差別は法律違反だ。","discriminate against 〜。",2,"社会・政治"],
+["diverse","形","多様な","The class has a *diverse* group of students.","そのクラスにはさまざまな生徒がいる。","名詞 diversity。",2,"社会・政治"],
+["equality","名","平等","They called for *equality* in pay.","彼らは賃金の平等を求めた。","inequality「不平等」。",1,"社会・政治"],
+["immigrant","名","（外国からの）移民","The city welcomed many *immigrants*.","その都市は多くの移民を受け入れた。","emigrant は出ていく側の移民。",2,"社会・政治"],
+["policy","名","政策、方針","The store has a no-return *policy*.","その店は返品不可の方針だ。","politics「政治」と区別。",1,"社会・政治"],
+["poverty","名","貧困","Education can help people escape *poverty*.","教育は人が貧困から抜け出す助けになる。","形容詞 poor。",2,"社会・政治"],
+["regulation","名","規制、規則","Strict *regulations* protect the river.","厳しい規制が川を守っている。","動詞 regulate。",3,"社会・政治"],
+["welfare","名","福祉、幸福","Child *welfare* is a top priority.","子どもの福祉は最優先事項だ。","",3,"社会・政治"],
+["community","名","地域社会、共同体","The library is the heart of our *community*.","図書館は私たちの地域の中心だ。","",1,"社会・政治"],
+["population","名","人口","The town's *population* is shrinking.","町の人口は減っている。","多い／少ないは large / small。",1,"社会・政治"],
+["tradition","名","伝統","Making rice cakes is a family *tradition*.","餅つきはわが家の伝統だ。","形容詞 traditional。",1,"社会・政治"],
+["sustainable","形","持続可能な","We need *sustainable* fishing.","持続可能な漁業が必要だ。","SDGs の S。名詞 sustainability。",2,"社会・政治"],
+["privacy","名","私生活、プライバシー","Please respect my *privacy*.","私のプライバシーを尊重してください。","形容詞 private。",1,"社会・政治"],
+["consensus","名","合意","There is no *consensus* on the issue yet.","その問題についてはまだ合意がない。","reach a consensus。",3,"社会・政治"],
+["protest","動","抗議する","Workers *protested* against the pay cut.","労働者たちは賃金カットに抗議した。","名詞はアクセントが前。",2,"社会・政治"],
+["elect","動","〜を選挙で選ぶ","She was *elected* class president.","彼女は学級委員長に選ばれた。","名詞 election。",2,"社会・政治"],
+["majority","名","大多数","The *majority* voted for the plan.","大多数がその案に賛成票を投じた。","反意語 minority。",2,"社会・政治"],
+["oppose","動","〜に反対する","Many residents *oppose* the new road.","多くの住民が新しい道路に反対している。","be opposed to 〜。",2,"社会・政治"],
+["refugee","名","難民","The camp shelters thousands of *refugees*.","そのキャンプには何千人もの難民が身を寄せている。","",2,"社会・政治"],
+["reform","名","改革","The school needs *reform*.","その学校には改革が必要だ。","「リフォーム（改築）」は renovation。",2,"社会・政治"],
+["rural","形","田舎の、農村の","Life in *rural* areas is quiet.","農村部の暮らしは静かだ。","反意語 urban。",2,"社会・政治"],
+["urban","形","都市の","*Urban* life can be stressful.","都会の生活はストレスがたまりがちだ。","",2,"社会・政治"],
+["volunteer","名","ボランティア、志願者","*Volunteers* cleaned the beach.","ボランティアが海岸を清掃した。","動詞「自分から申し出る」。",1,"社会・政治"],
+["donate","動","〜を寄付する","She *donated* her old clothes.","彼女は古着を寄付した。","名詞 donation。",2,"社会・政治"],
+["justice","名","正義、公正","The victims want *justice*.","被害者たちは正当な裁きを望んでいる。","反意語 injustice。",2,"社会・政治"],
+["crisis","名","危機","The country is facing a food *crisis*.","その国は食料危機に直面している。","複数形 crises。",2,"社会・政治"],
+["global","形","地球規模の","Plastic waste is a *global* problem.","プラスチックごみは地球規模の問題だ。","",1,"社会・政治"],
+["budget","名","予算","We planned the trip on a tight *budget*.","少ない予算で旅行を計画した。","on a budget「節約して」。",1,"経済・仕事"],
+["consume","動","〜を消費する","This fridge *consumes* little power.","この冷蔵庫は消費電力が少ない。","名詞 consumption、consumer。",2,"経済・仕事"],
+["demand","名","需要、要求","*Demand* for bikes rose sharply.","自転車の需要が急増した。","supply and demand「需要と供給」。",1,"経済・仕事"],
+["economy","名","経済、節約","Tourism supports the local *economy*.","観光業が地域経済を支えている。","economic「経済の」/ economical「節約になる」。",1,"経済・仕事"],
+["employ","動","〜を雇う","The store *employs* twenty students.","その店は学生を20人雇っている。","employer 雇う側 / employee 雇われる側。",2,"経済・仕事"],
+["income","名","収入","Half of his *income* goes to rent.","彼の収入の半分は家賃に消える。","多い／少ないは high / low。",1,"経済・仕事"],
+["invest","動","投資する、（時間など）をつぎ込む","She *invested* time in learning Chinese.","彼女は中国語の習得に時間をつぎ込んだ。","invest A in B。名詞 investment。",2,"経済・仕事"],
+["profit","名","利益","The bakery makes a small *profit*.","そのパン屋は少し利益を出している。","形容詞 profitable。",2,"経済・仕事"],
+["purchase","動","〜を購入する","Tickets can be *purchased* at the door.","チケットは入口で購入できる。","buy の硬い言い方。",2,"経済・仕事"],
+["revenue","名","収益、歳入","Ads are the site's main *revenue*.","広告がそのサイトの主な収入源だ。","グラフ問題で頻出。",3,"経済・仕事"],
+["supply","名","供給","The *supply* of rice was limited.","米の供給は限られていた。","動詞 supply A with B。",1,"経済・仕事"],
+["wage","名","賃金","Part-time *wages* went up.","パートの時給が上がった。","salary は月給・年俸。",2,"経済・仕事"],
+["colleague","名","同僚","My *colleagues* threw me a party.","同僚たちがパーティーを開いてくれた。","coworker とほぼ同じ。",2,"経済・仕事"],
+["candidate","名","候補者","Five *candidates* applied for the job.","その職に5人の候補者が応募した。","",2,"経済・仕事"],
+["efficient","形","効率的な","Trains are an *efficient* way to travel.","鉄道は効率的な移動手段だ。","effective「効果的な」と区別。",2,"経済・仕事"],
+["negotiate","動","交渉する","They *negotiated* a lower price.","彼らは値下げを交渉した。","名詞 negotiation。",3,"経済・仕事"],
+["industry","名","産業、勤勉","The fishing *industry* is important here.","ここでは漁業が重要だ。","industrial「産業の」/ industrious「勤勉な」。",1,"経済・仕事"],
+["recession","名","不景気","Many shops closed during the *recession*.","不況の間に多くの店が閉店した。","",3,"経済・仕事"],
+["resign","動","辞職する","The coach *resigned* after the loss.","監督は敗戦後に辞任した。","名詞 resignation。",3,"経済・仕事"],
+["benefit","名","利益、恩恵","Sleep has many *benefits*.","睡眠には多くの利点がある。","benefit from 〜。形容詞 beneficial。",2,"経済・仕事"],
+["compete","動","競争する","Two shops *compete* for customers.","2つの店が客を奪い合っている。","名詞 competition、形容詞 competitive。",2,"経済・仕事"],
+["contract","名","契約（書）","Read the *contract* carefully.","契約書をよく読みなさい。","",2,"経済・仕事"],
+["debt","名","借金","He is still paying off his *debt*.","彼はまだ借金を返済中だ。","b は発音しない。",2,"経済・仕事"],
+["earn","動","〜を稼ぐ、得る","She *earns* money by teaching piano.","彼女はピアノを教えてお金を稼いでいる。","earn a living「生計を立てる」。",1,"経済・仕事"],
+["export","動","〜を輸出する","The country *exports* coffee.","その国はコーヒーを輸出している。","反意語 import。",1,"経済・仕事"],
+["manufacture","動","〜を製造する","The factory *manufactures* toys.","その工場はおもちゃを製造している。","manufacturer「メーカー」。",2,"経済・仕事"],
+["owe","動","〜に借りがある、〜のおかげである","I *owe* you ten dollars.","君に10ドル借りている。","owe A to B「AはBのおかげ」。",2,"経済・仕事"],
+["retire","動","引退する、退職する","My grandmother *retired* at sixty.","祖母は60歳で退職した。","名詞 retirement。",1,"経済・仕事"],
+["shortage","名","不足","There is a *shortage* of nurses.","看護師が不足している。","",2,"経済・仕事"],
+["wealth","名","富","*Wealth* doesn't always bring happiness.","富は必ずしも幸せをもたらさない。","形容詞 wealthy。",2,"経済・仕事"],
+["artificial","形","人工の","The pond has an *artificial* island.","その池には人工の島がある。","AI = artificial intelligence。",1,"科学・技術"],
+["device","名","装置、機器","This *device* measures your heart rate.","この装置は心拍数を測る。","動詞 devise「考案する」と区別。",1,"科学・技術"],
+["experiment","名","実験","The *experiment* failed three times.","実験は3回失敗した。","do / conduct an experiment。",1,"科学・技術"],
+["invent","動","〜を発明する","Who *invented* the light bulb?","電球を発明したのは誰？","discover は「すでにあるものを発見する」。",1,"科学・技術"],
+["innovation","名","革新","The company is known for *innovation*.","その会社は革新で知られている。","形容詞 innovative。",2,"科学・技術"],
+["phenomenon","名","現象","The northern lights are an amazing *phenomenon*.","オーロラは驚くべき現象だ。","複数形 phenomena。",3,"科学・技術"],
+["theory","名","理論、学説","His *theory* was proved later.","彼の理論は後に証明された。","in theory「理論上は」。",1,"科学・技術"],
+["data","名","データ","We collected *data* from 500 people.","500人からデータを集めた。","本来は datum の複数形。",1,"科学・技術"],
+["advance","名","進歩","*Advances* in technology change our lives.","技術の進歩は私たちの生活を変える。","in advance「前もって」。",2,"科学・技術"],
+["genetic","形","遺伝の、遺伝子の","Eye color is *genetic*.","目の色は遺伝による。","gene「遺伝子」。",3,"科学・技術"],
+["observe","動","〜を観察する、（規則）を守る","We *observed* birds in the park.","公園で鳥を観察した。","observation「観察」/ observance「遵守」。",2,"科学・技術"],
+["precise","形","正確な、精密な","I need the *precise* time.","正確な時刻が必要だ。","名詞 precision。",3,"科学・技術"],
+["virtual","形","仮想の、事実上の","We took a *virtual* tour of the museum.","美術館のバーチャルツアーをした。","virtually「事実上、ほぼ」が難関校で頻出。",2,"科学・技術"],
+["vital","形","極めて重要な","Water is *vital* to all living things.","水はすべての生き物に不可欠だ。","essential とほぼ同じ。",2,"科学・技術"],
+["discover","動","〜を発見する","They *discovered* a new species of frog.","新種のカエルが発見された。","名詞 discovery。",1,"科学・技術"],
+["element","名","要素、元素","Humor is a key *element* of his speeches.","ユーモアは彼のスピーチの重要な要素だ。","形容詞 elementary「初歩の」。",2,"科学・技術"],
+["explore","動","〜を探検する、調査する","Robots *explore* the surface of Mars.","ロボットが火星の表面を探査している。","名詞 exploration。",2,"科学・技術"],
+["research","名","研究、調査","She does *research* on sleep.","彼女は睡眠の研究をしている。","不可算名詞。",1,"科学・技術"],
+["substance","名","物質","This *substance* is toxic.","この物質は有毒だ。","形容詞 substantial「かなりの」。",2,"科学・技術"],
+["satellite","名","人工衛星","The weather *satellite* sends pictures every hour.","気象衛星は1時間ごとに画像を送ってくる。","",2,"科学・技術"],
+["gravity","名","重力","There is less *gravity* on the moon.","月では重力が小さい。","「重大さ」の意味もある。",3,"科学・技術"],
+["cell","名","細胞","Your body makes new *cells* every day.","体は毎日新しい細胞を作る。","cell phone「携帯電話」。",2,"科学・技術"],
+["microscope","名","顕微鏡","We looked at a leaf under a *microscope*.","顕微鏡で葉を見た。","telescope「望遠鏡」。",2,"科学・技術"],
+["automatic","形","自動の","The lights are *automatic*.","照明は自動だ。","副詞 automatically。",1,"科学・技術"],
+["transmit","動","〜を伝える、送信する","Some insects *transmit* diseases.","病気を媒介する虫もいる。","名詞 transmission。",3,"科学・技術"],
+["mechanism","名","仕組み","Scientists still study the *mechanism* of sleep.","科学者は今も睡眠の仕組みを研究している。","",3,"科学・技術"],
+["digital","形","デジタルの","*Digital* books are easy to carry.","電子書籍は持ち運びやすい。","",1,"科学・技術"],
+["laboratory","名","研究所、実験室","The *laboratory* is on the third floor.","実験室は3階にある。","略して lab。",2,"科学・技術"],
+["nuclear","形","核の、原子力の","*Nuclear* energy is a hot topic.","原子力は議論の的だ。","",2,"科学・技術"],
+["breakthrough","名","大発見、突破口","The vaccine was a major *breakthrough*.","そのワクチンは大きな飛躍だった。","",3,"科学・技術"],
+["climate","名","気候","The *climate* here is mild.","ここの気候は温暖だ。","weather は日々の天気。",1,"自然・環境"],
+["environment","名","環境","Kids learn best in a safe *environment*.","子どもは安全な環境で一番よく学ぶ。","形容詞 environmental。",1,"自然・環境"],
+["pollution","名","汚染","Noise *pollution* is a problem near airports.","空港の近くでは騒音公害が問題だ。","動詞 pollute。",1,"自然・環境"],
+["species","名","（生物の）種","This *species* lives only on the island.","この種はその島にしか生息しない。","単数も複数も species。",2,"自然・環境"],
+["extinct","形","絶滅した","The bird became *extinct* in 1900.","その鳥は1900年に絶滅した。","名詞 extinction。",2,"自然・環境"],
+["resource","名","資源","Time is a limited *resource*.","時間は限られた資源だ。","",1,"自然・環境"],
+["disaster","名","災害","Keep food and water ready for a *disaster*.","災害に備えて食料と水を用意しておきなさい。","形容詞 disastrous。",1,"自然・環境"],
+["emission","名","排出（物）","Electric buses have zero *emissions*.","電気バスは排出ゼロだ。","動詞 emit。",3,"自然・環境"],
+["habitat","名","生息地","The frogs lost their *habitat*.","カエルたちは生息地を失った。","",2,"自然・環境"],
+["ecosystem","名","生態系","Bees are important to the *ecosystem*.","ハチは生態系にとって重要だ。","",2,"自然・環境"],
+["drought","名","干ばつ","The long *drought* dried up the lake.","長い干ばつで湖が干上がった。","発音 [draʊt]。",3,"自然・環境"],
+["renewable","形","再生可能な","Wind is a *renewable* source of energy.","風力は再生可能なエネルギー源だ。","",2,"自然・環境"],
+["preserve","動","〜を保護する、保存する","We must *preserve* this forest.","この森を守らなければならない。","名詞 preservation。",2,"自然・環境"],
+["agriculture","名","農業","*Agriculture* depends on the weather.","農業は天候に左右される。","形容詞 agricultural。",2,"自然・環境"],
+["crop","名","作物","Frost damaged the *crops*.","霜で作物が被害を受けた。","",2,"自然・環境"],
+["evolve","動","進化する、発展する","Birds *evolved* from dinosaurs.","鳥は恐竜から進化した。","名詞 evolution。",2,"自然・環境"],
+["landscape","名","景観、風景","The *landscape* changes with the seasons.","景色は季節とともに変わる。","",2,"自然・環境"],
+["vast","形","広大な、莫大な","A *vast* ocean lay before us.","目の前に広大な海が広がっていた。","",2,"自然・環境"],
+["atmosphere","名","大気、雰囲気","The café has a warm *atmosphere*.","そのカフェには温かい雰囲気がある。","",2,"自然・環境"],
+["absorb","動","〜を吸収する","Sponges *absorb* water.","スポンジは水を吸収する。","be absorbed in 〜「〜に夢中だ」。",2,"自然・環境"],
+["endangered","形","絶滅の危機にある","Wild tigers are *endangered*.","野生のトラは絶滅の危機にある。","",2,"自然・環境"],
+["flood","名","洪水","The *flood* washed away the bridge.","洪水で橋が流された。","発音 [flʌd]。",1,"自然・環境"],
+["fuel","名","燃料","The plane landed to take on *fuel*.","飛行機は給油のために着陸した。","fossil fuel「化石燃料」。",2,"自然・環境"],
+["harvest","名","収穫","Farmers are busy at *harvest* time.","収穫期の農家は忙しい。","",2,"自然・環境"],
+["marine","形","海の","She studies *marine* life.","彼女は海洋生物を研究している。","",2,"自然・環境"],
+["predator","名","捕食者","Sharks are top *predators*.","サメは頂点の捕食者だ。","prey「獲物」。",3,"自然・環境"],
+["soil","名","土、土壌","Rice grows in wet *soil*.","稲は湿った土で育つ。","",2,"自然・環境"],
+["recycle","動","〜を再利用する","Paper can be *recycled* many times.","紙は何度もリサイクルできる。","",1,"自然・環境"],
+["migrate","動","（鳥などが）渡る、移住する","Swallows *migrate* in autumn.","ツバメは秋に渡りをする。","名詞 migration。",3,"自然・環境"],
+["contaminate","動","〜を汚染する","Oil *contaminated* the beach.","石油が海岸を汚染した。","有害物質が混ざること。",3,"自然・環境"],
+["disease","名","病気","Clean water prevents many *diseases*.","きれいな水は多くの病気を防ぐ。","",1,"健康・医療"],
+["symptom","名","症状、兆候","A sore throat is an early *symptom* of a cold.","のどの痛みは風邪の初期症状だ。","",2,"健康・医療"],
+["treatment","名","治療、扱い","She is receiving *treatment* for a back injury.","彼女は背中のけがの治療を受けている。","動詞 treat。",1,"健康・医療"],
+["diet","名","（普段の）食事","Fish is a big part of the Japanese *diet*.","魚は日本人の食生活の大きな部分を占める。","「ダイエット」より「普段の食事」が基本。",1,"健康・医療"],
+["infection","名","感染","Clean the cut to avoid *infection*.","感染を防ぐため傷口を清潔にしなさい。","形容詞 infectious。",2,"健康・医療"],
+["patient","名","患者","The *patient* is resting now.","患者は今休んでいる。","形容詞では「我慢強い」。",1,"健康・医療"],
+["prescribe","動","〜を処方する","The doctor *prescribed* eye drops.","医者は目薬を処方した。","名詞 prescription。",3,"健康・医療"],
+["recover","動","回復する","She *recovered* from the flu in a week.","彼女は1週間でインフルエンザから回復した。","recover from 〜。名詞 recovery。",1,"健康・医療"],
+["mental","形","精神の、心の","Walking is good for *mental* health.","散歩は心の健康に良い。","反意語 physical。",1,"健康・医療"],
+["physical","形","身体の、物理的な","The job requires *physical* strength.","その仕事には体力が必要だ。","physics「物理学」。",1,"健康・医療"],
+["chronic","形","慢性の","He has *chronic* headaches.","彼は慢性的な頭痛を抱えている。","反意語 acute「急性の」。",3,"健康・医療"],
+["immune","形","免疫の","Sleep helps the *immune* system.","睡眠は免疫系を助ける。","be immune to 〜。",3,"健康・医療"],
+["injury","名","けが","The player is out with a knee *injury*.","その選手はひざのけがで欠場中だ。","be injured「けがをする」。",1,"健康・医療"],
+["nutrition","名","栄養","Good *nutrition* matters for athletes.","運動選手にとって栄養は大切だ。","nutrient「栄養素」。",2,"健康・医療"],
+["surgery","名","手術","He needs *surgery* on his shoulder.","彼は肩の手術が必要だ。","surgeon「外科医」。",2,"健康・医療"],
+["cure","動","〜を治す","Rest alone won't *cure* the problem.","休むだけではその問題は治らない。","treat は治療行為、cure は完治。",2,"健康・医療"],
+["fatal","形","致命的な","Speeding can cause *fatal* accidents.","スピードの出しすぎは死亡事故を招きうる。","",3,"健康・医療"],
+["breathe","動","呼吸する","*Breathe* in slowly through your nose.","鼻からゆっくり息を吸いなさい。","名詞 breath（つづりと発音に注意）。",1,"健康・医療"],
+["exhausted","形","疲れ果てた","After the hike, I was *exhausted*.","ハイキングの後、へとへとだった。","",2,"健康・医療"],
+["heal","動","治る、〜を治す","The cut *healed* in a few days.","切り傷は数日で治った。","",2,"健康・医療"],
+["suffer","動","苦しむ","Many people *suffer* from hay fever.","多くの人が花粉症に苦しんでいる。","suffer from 〜。",1,"健康・医療"],
+["vaccine","名","ワクチン","The *vaccine* is free for children.","子どもはワクチンが無料だ。","",2,"健康・医療"],
+["emergency","名","緊急事態","Keep this number for *emergencies*.","緊急時のためにこの番号を控えておきなさい。","",1,"健康・医療"],
+["elderly","形","年配の","She takes care of her *elderly* parents.","彼女は年老いた両親の世話をしている。","the elderly「高齢者」。",2,"健康・医療"],
+["wound","名","傷、けが","The *wound* needed five stitches.","その傷は5針縫う必要があった。","発音 [wuːnd]。",2,"健康・医療"],
+["curriculum","名","教育課程","Music was removed from the *curriculum*.","音楽は教育課程から外された。","",3,"教育・文化"],
+["literature","名","文学","She majors in English *literature*.","彼女は英文学を専攻している。","literary / literal / literate の区別。",2,"教育・文化"],
+["vocabulary","名","語彙","Reading widely builds your *vocabulary*.","幅広く読むと語彙が増える。","多い／少ないは large / small。",1,"教育・文化"],
+["fluent","形","流ちょうな","He became *fluent* in Spanish in two years.","彼は2年でスペイン語が流ちょうになった。","名詞 fluency。",2,"教育・文化"],
+["heritage","名","遺産","The temple is part of our cultural *heritage*.","その寺は私たちの文化遺産の一部だ。","",2,"教育・文化"],
+["custom","名","慣習、風習","Taking off shoes indoors is a Japanese *custom*.","室内で靴を脱ぐのは日本の慣習だ。","habit は個人の習慣。customs「税関」。",1,"教育・文化"],
+["identity","名","アイデンティティ、身元","Music is part of his *identity*.","音楽は彼のアイデンティティの一部だ。","動詞 identify。",2,"教育・文化"],
+["philosophy","名","哲学、信条","Her *philosophy* is to enjoy every day.","毎日を楽しむのが彼女の信条だ。","",2,"教育・文化"],
+["scholar","名","学者","He is a *scholar* of ancient Greek.","彼は古代ギリシア語の学者だ。","scholarship「奨学金」。",2,"教育・文化"],
+["translate","動","〜を翻訳する","She *translated* the letter into Japanese.","彼女はその手紙を日本語に翻訳した。","translate A into B。",1,"教育・文化"],
+["context","名","文脈、状況","The meaning of a word depends on *context*.","語の意味は文脈によって変わる。","",2,"教育・文化"],
+["dialect","名","方言","My grandmother speaks a strong *dialect*.","祖母は強い方言を話す。","",3,"教育・文化"],
+["ancient","形","古代の","*Ancient* coins were found here.","ここで古代の硬貨が見つかった。","",1,"教育・文化"],
+["academic","形","学問の、学業の","The *academic* year starts in April.","学年度は4月に始まる。","",2,"教育・文化"],
+["intellectual","形","知的な","Chess is an *intellectual* challenge.","チェスは知的な挑戦だ。","",3,"教育・文化"],
+["universal","形","普遍的な、万国共通の","A smile is a *universal* sign.","笑顔は万国共通のしるしだ。","",2,"教育・文化"],
+["religion","名","宗教","The book explains several *religions*.","その本はいくつかの宗教を解説している。","形容詞 religious。",2,"教育・文化"],
+["contemporary","形","現代の、同時代の","The museum shows *contemporary* art.","その美術館は現代美術を展示している。","「同時代の」の意味にも注意。",3,"教育・文化"],
+["memorize","動","〜を暗記する","Try to *memorize* ten words a day.","1日10語覚えるようにしなさい。","",1,"教育・文化"],
+["graduate","動","卒業する","She *graduated* from high school last year.","彼女は昨年高校を卒業した。","graduate from 〜。",1,"教育・文化"],
+["attend","動","〜に出席する","Over 100 people *attended* the meeting.","100人以上が会議に出席した。","他動詞なので to は不要。",1,"教育・文化"],
+["concentrate","動","集中する","I can't *concentrate* with the TV on.","テレビがついていると集中できない。","concentrate on 〜。",1,"教育・文化"],
+["knowledge","名","知識","Her *knowledge* of plants is amazing.","彼女の植物の知識は驚くべきものだ。","不可算名詞。",1,"教育・文化"],
+["lecture","名","講義","The *lecture* lasted ninety minutes.","講義は90分続いた。","",1,"教育・文化"],
+["publish","動","〜を出版する","He *published* his first novel at twenty.","彼は20歳で最初の小説を出版した。","",1,"教育・文化"],
+["civilization","名","文明","The Nile gave birth to a great *civilization*.","ナイル川は偉大な文明を生んだ。","",2,"教育・文化"],
+["myth","名","神話、俗説","It's a *myth* that goldfish forget everything in seconds.","金魚が数秒で何でも忘れるというのは俗説だ。","",3,"教育・文化"],
+["inherit","動","〜を受け継ぐ","He *inherited* his father's watch.","彼は父の腕時計を受け継いだ。","名詞 inheritance。",3,"教育・文化"],
+["ritual","名","儀式、決まった習慣","Morning coffee is my daily *ritual*.","朝のコーヒーは私の毎日の習慣だ。","",3,"教育・文化"],
+["talent","名","才能","She has a *talent* for drawing.","彼女には絵の才能がある。","形容詞 talented。",1,"教育・文化"],
+["available","形","手に入る、利用できる、手が空いている","Is this seat *available*?","この席は空いていますか。","人が主語なら「手が空いている」。",1,"形容詞・副詞"],
+["essential","形","不可欠な","Sleep is *essential* for memory.","睡眠は記憶に不可欠だ。","",1,"形容詞・副詞"],
+["obvious","形","明らかな","The answer seemed *obvious*.","答えは明らかに思えた。","副詞 obviously。",1,"形容詞・副詞"],
+["significant","形","重要な、かなりの","There was a *significant* drop in prices.","価格がかなり下がった。","名詞 significance。",2,"形容詞・副詞"],
+["appropriate","形","適切な","Is this dress *appropriate* for the party?","この服はパーティーにふさわしいかな。","反意語 inappropriate。",2,"形容詞・副詞"],
+["considerable","形","かなりの","He spent a *considerable* amount on books.","彼はかなりの額を本に使った。","considerate「思いやりのある」と区別。",2,"形容詞・副詞"],
+["considerate","形","思いやりのある","It was *considerate* of her to wait.","待っていてくれるとは彼女は思いやりがある。","considerable とのひっかけに注意。",3,"形容詞・副詞"],
+["inevitable","形","避けられない","Some mistakes are *inevitable*.","避けられない失敗もある。","",3,"形容詞・副詞"],
+["particular","形","特定の、好みがうるさい","He is *particular* about coffee.","彼はコーヒーにうるさい。","in particular「特に」。",1,"形容詞・副詞"],
+["potential","形","潜在的な、可能性のある","This plan has *potential* risks.","この計画には潜在的なリスクがある。","名詞「可能性、潜在能力」。",2,"形容詞・副詞"],
+["relevant","形","関係のある","Keep only *relevant* information.","関係のある情報だけ残しなさい。","反意語 irrelevant。",3,"形容詞・副詞"],
+["sufficient","形","十分な","Two hours should be *sufficient*.","2時間あれば十分なはずだ。","enough の硬い言い方。",2,"形容詞・副詞"],
+["typical","形","典型的な","Rain is *typical* of June in Japan.","雨は日本の6月の典型だ。","be typical of 〜「〜らしい」。",1,"形容詞・副詞"],
+["eventually","副","最終的に、結局","We *eventually* found the hotel.","最終的にホテルを見つけた。","finally / in the end と同じ。",2,"形容詞・副詞"],
+["gradually","副","徐々に","My English *gradually* improved.","英語が徐々に上達した。","",1,"形容詞・副詞"],
+["nevertheless","副","それにもかかわらず","It was cold. *Nevertheless*, we swam.","寒かった。それでも私たちは泳いだ。","however より逆接が強い。",3,"形容詞・副詞"],
+["hardly","副","ほとんど〜ない","I could *hardly* hear him.","彼の声はほとんど聞こえなかった。","それ自体が否定語。not と一緒に使わない。",2,"形容詞・副詞"],
+["moreover","副","さらに、そのうえ","The room is small. *Moreover*, it's dark.","部屋は狭い。そのうえ暗い。","",2,"形容詞・副詞"],
+["accurate","形","正確な","Is this map *accurate*?","この地図は正確ですか。","名詞 accuracy。",2,"形容詞・副詞"],
+["apparent","形","明らかな、見かけの","He left for no *apparent* reason.","これといった理由もなく彼は去った。","副詞 apparently「どうやら〜らしい」。",2,"形容詞・副詞"],
+["aware","形","気づいている","Are you *aware* of the time?","時間に気づいていますか。","be aware of 〜。名詞 awareness。",2,"形容詞・副詞"],
+["brief","形","短い、簡潔な","Let me give a *brief* explanation.","簡単に説明させてください。","in brief「要するに」。",2,"形容詞・副詞"],
+["crucial","形","極めて重要な","The next game is *crucial*.","次の試合は極めて重要だ。","",3,"形容詞・副詞"],
+["enormous","形","莫大な、巨大な","The project cost an *enormous* sum.","その計画には莫大な費用がかかった。","",2,"形容詞・副詞"],
+["familiar","形","よく知っている、見覚えのある","His face looks *familiar*.","彼の顔には見覚えがある。","be familiar with 物 / be familiar to 人。",2,"形容詞・副詞"],
+["frequent","形","頻繁な","There are *frequent* trains to the airport.","空港行きの電車は頻繁に出ている。","副詞 frequently。",2,"形容詞・副詞"],
+["immediate","形","即座の","We need an *immediate* decision.","すぐに決定が必要だ。","副詞 immediately。",2,"形容詞・副詞"],
+["permanent","形","永続的な、常勤の","Is this job *permanent*?","この仕事は正社員ですか。","反意語 temporary。",3,"形容詞・副詞"],
+["rare","形","まれな","It's *rare* to see snow here.","ここで雪を見るのは珍しい。","副詞 rarely「めったに〜ない」。",1,"形容詞・副詞"],
+["severe","形","厳しい、深刻な","The storm caused *severe* damage.","嵐は深刻な被害をもたらした。","",2,"形容詞・副詞"],
+["specific","形","具体的な、特定の","Can you give a *specific* example?","具体例を挙げてくれますか。","",2,"形容詞・副詞"],
+["temporary","形","一時的な","This is a *temporary* office.","ここは仮の事務所だ。","",2,"形容詞・副詞"],
+["various","形","さまざまな","People came for *various* reasons.","人々はさまざまな理由で来た。","名詞 variety。",1,"形容詞・副詞"],
+["worth","形","〜の価値がある","The movie is *worth* seeing.","その映画は見る価値がある。","be worth -ing。",2,"形容詞・副詞"],
+["otherwise","副","さもないと、それ以外は","Leave now; *otherwise* you'll miss the bus.","今出なさい、さもないとバスに乗り遅れるよ。","",2,"形容詞・副詞"],
+["look forward to","熟","〜を楽しみに待つ","I'm *looking forward to* the trip.","旅行を楽しみにしている。","to の後は名詞か -ing。",1,"熟語"],
+["take part in","熟","〜に参加する","Ten schools *took part in* the contest.","10校がそのコンテストに参加した。","participate in と同じ。",1,"熟語"],
+["make use of","熟","〜を利用する","*Make use of* your free time.","空き時間を活用しなさい。","make good use of 〜「〜を有効に使う」。",1,"熟語"],
+["put off","熟","〜を延期する","Don't *put off* your homework.","宿題を先延ばしにするな。","postpone と同じ。",1,"熟語"],
+["carry out","熟","〜を実行する","The team *carried out* the plan.","チームは計画を実行した。","conduct と同じ。",2,"熟語"],
+["come up with","熟","〜を思いつく","He *came up with* a clever solution.","彼は賢い解決策を思いついた。","",2,"熟語"],
+["get rid of","熟","〜を取り除く","I want to *get rid of* this bad habit.","この悪い癖をなくしたい。","",2,"熟語"],
+["deal with","熟","〜に対処する、扱う","How do you *deal with* stress?","ストレスにどう対処していますか。","cope with と同じ。",1,"熟語"],
+["result in","熟","〜という結果になる","The mistake *resulted in* a big loss.","その誤りは大損失につながった。","result from「〜から生じる」と向きが逆。",2,"熟語"],
+["account for","熟","〜を説明する、（割合）を占める","Students *account for* 30% of the users.","利用者の30%を学生が占める。","「占める」はグラフ問題の定番。",3,"熟語"],
+["be likely to","熟","〜しそうだ","Prices *are likely to* rise.","物価は上がりそうだ。","",1,"熟語"],
+["in terms of","熟","〜の点で","*In terms of* taste, this is the best.","味の点ではこれが一番だ。","",2,"熟語"],
+["on the other hand","熟","他方では","*On the other hand*, it's expensive.","一方で、それは値段が高い。","",1,"熟語"],
+["regardless of","熟","〜に関係なく","The price is the same *regardless of* size.","サイズに関係なく値段は同じだ。","",3,"熟語"],
+["due to","熟","〜が原因で","The delay was *due to* heavy snow.","遅れは大雪が原因だった。","because of と同じ。",1,"熟語"],
+["take advantage of","熟","〜を利用する、つけこむ","*Take advantage of* the sale.","セールを利用しなさい。","",2,"熟語"],
+["rather than","熟","〜よりむしろ","Let's walk *rather than* take a taxi.","タクシーより歩こう。","",1,"熟語"],
+["by no means","熟","決して〜ない","It is *by no means* easy.","それは決して簡単ではない。","文頭に出ると倒置。",3,"熟語"],
+["get along with","熟","〜とうまくやる","Do you *get along with* your roommate?","ルームメイトとうまくやっていますか。","",1,"熟語"],
+["give up","熟","〜をあきらめる、やめる","Never *give up* on your goals.","目標を決してあきらめるな。","",1,"熟語"],
+["put up with","熟","〜を我慢する","I can't *put up with* his jokes anymore.","もう彼の冗談には我慢できない。","tolerate / stand と同じ。",2,"熟語"],
+["run out of","熟","〜を使い果たす","The printer *ran out of* ink.","プリンターのインクが切れた。","",2,"熟語"],
+["turn out","熟","〜だとわかる","The story *turned out* to be false.","その話はうそだとわかった。","",2,"熟語"],
+["look after","熟","〜の世話をする","Can you *look after* my cat this weekend?","今週末うちの猫の世話をしてくれる？","take care of と同じ。",1,"熟語"],
+["figure out","熟","〜を理解する、解決する","I can't *figure out* how this works.","これがどう動くのかわからない。","",2,"熟語"],
+["bring about","熟","〜を引き起こす","The internet *brought about* huge changes.","インターネットは大きな変化をもたらした。","cause と同じ。",2,"熟語"],
+["make sense","熟","意味をなす、理にかなう","Does this sentence *make sense*?","この文は意味が通りますか。","",2,"熟語"],
+["in spite of","熟","〜にもかかわらず","*In spite of* the pain, he kept running.","痛みにもかかわらず彼は走り続けた。","despite と同じ（despite of は誤り）。",2,"熟語"],
+["instead of","熟","〜の代わりに","Drink water *instead of* soda.","炭酸飲料の代わりに水を飲みなさい。","",1,"熟語"],
+["pay attention to","熟","〜に注意を払う","*Pay attention to* the signs.","標識に注意しなさい。","",1,"熟語"],
+["take place","熟","行われる、起こる","The wedding will *take place* in May.","結婚式は5月に行われる。","",1,"熟語"],
+["look up to","熟","〜を尊敬する","Young players *look up to* him.","若い選手たちは彼を尊敬している。","反対は look down on。",2,"熟語"],
+["make up for","熟","〜の埋め合わせをする","I'll *make up for* being late.","遅れた埋め合わせはするよ。","",2,"熟語"],
+["keep up with","熟","〜についていく","It's hard to *keep up with* the class.","授業についていくのが大変だ。","",2,"熟語"],
+["as long as","熟","〜しさえすれば","You can borrow it *as long as* you return it.","返してくれるなら借りていいよ。","as far as は範囲。",1,"熟語"]
+];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=(window.WORDS||[]).map((a,i)=>({i,w:a[0],pos:a[1],ja:a[2],ex:a[3],exja:a[4],note:a[5],lv:a[6],cat:a[7]}));
+const CATS=[...new Set(W.map(x=>x.cat))];
+const IV=[0,1,3,7,14,30,60];
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let today=dayNum();
+const DEF={w:{},xp:0,days:{},goal:20,streak:0,last:-1,t:0};
+let S=JSON.parse(JSON.stringify(DEF));
+const LK='wt-v2';
+try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j)S={...DEF,...j}}catch(e){}
+
+/* ---- 保存 ---- */
+let doc=null,timer=null,saving=false,again=false;
+function save(){S.t=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,900)}
+async function push(){if(!doc)return;if(saving){again=true;return}saving=true;
+  try{await doc.set({t:S.t,j:JSON.stringify(S)});$('sync').textContent='保存済み'}catch(e){$('sync').textContent='端末に保存'}
+  saving=false;if(again){again=false;push()}}
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;
+  const id=await u.id();if(!id)return;
+  const d=db.collection('data/users/'+id).doc('progress');const snap=await d.get();doc=d;
+  if(snap.exists){const v=snap.data();if((v.t||0)>(S.t||0)){try{S={...DEF,...JSON.parse(v.j)};localStorage.setItem(LK,JSON.stringify(S))}catch(e){}renderAll();maybeIntro()}else if((S.t||0)>(v.t||0))push()}
+  else if(!(snap.metadata&&snap.metadata.fromCache)&&S.t)push();
+  $('sync').textContent='同期中';
+}catch(e){}})();
+
+/* ---- 学習データ ---- */
+const rec=w=>S.w[w];
+function st(w){const r=rec(w);if(!r)return'new';if((r.wk&&r.b<3)||(r.wk===undefined&&r.b===0&&r.x>0))return'weak';if(!r.c&&!r.x&&r.b<3)return'new';if(r.b>=3)return'ok';return'learn'}
+const due=()=>W.filter(x=>{const r=rec(x.w);return r&&(r.c||r.x||r.b)&&r.d<=today}).sort((a,b)=>rec(a.w).d-rec(b.w).d);
+const weak=()=>W.filter(x=>st(x.w)==='weak');
+const checked=()=>W.filter(x=>rec(x.w)&&rec(x.w).s);
+const dayRec=()=>S.days[today]||(S.days[today]={a:0,c:0});
+function touchStreak(){if(S.last!==today){S.streak=S.last===today-1?S.streak+1:1;S.last=today}
+  Object.keys(S.days).map(Number).sort((a,b)=>b-a).slice(60).forEach(k=>delete S.days[k])}
+function answer(w,ok){const r=S.w[w]||(S.w[w]={b:0,d:today,c:0,x:0,s:0});
+  if(ok){const ww=st(w)==='weak';r.c++;r.b=Math.min(r.b+1,IV.length-1);r.d=today+IV[r.b];S.xp+=10;if(ww&&r.b>=3)S.beaten=(S.beaten||0)+1}
+  else{r.x++;r.b=0;r.d=today+1;r.wk=1;S.xp+=2}
+  const dr=dayRec();dr.a++;if(ok)dr.c++;S.total=(S.total||0)+1;touchStreak();save()}
+function mark(w,kind){const r=S.w[w]||(S.w[w]={b:0,d:today,c:0,x:0,s:0});
+  if(kind==='ok'){r.b=Math.max(r.b,3);r.d=today+IV[r.b];r.wk=0}else{r.b=0;r.x=Math.max(r.x,1);r.d=today;r.wk=1}S.xp+=3;touchStreak();save()}
+function toggleChk(w){const r=S.w[w]||(S.w[w]={b:0,d:today+9999,c:0,x:0,s:0});r.s=r.s?0:1;save()}
+
+/* ---- 階級 ---- */
+const lvOf=xp=>Math.floor(Math.sqrt(xp/40))+1,lvBase=l=>40*(l-1)**2;
+// [必要Lv, 階級名, 種別, 数]
+const RANKS=[[1,'二等兵','c',0],[2,'一等兵','c',1],[3,'上等兵','c',2],[4,'兵長','c',3],[6,'伍長','s',1],[8,'軍曹','s',2],[10,'曹長','s',3],[13,'少尉','o',1],[16,'中尉','o',2],[19,'大尉','o',3],[22,'少佐','f',1],[25,'中佐','f',2],[28,'大佐','f',3],[32,'少将','g',1],[36,'中将','g',2],[40,'大将','g',3],[45,'元帥','m',4]];
+const rankOf=l=>{let r=RANKS[0];RANKS.forEach(x=>{if(l>=x[0])r=x});return r};
+function insignia(r){const [,,k,n]=r;const bg={c:'#4a5a28',s:'#4a5a28',o:'#3a3f2c',f:'#5a3d1c',g:'#7a1f18',m:'#1c1c1c'}[k];
+  let inner='';
+  if(k==='c'||k==='s'){for(let i=0;i<Math.max(n,0);i++)inner+=`<path d="M16 ${30+i*9} 30 ${21+i*9} 44 ${30+i*9}" fill="none" stroke="#f0c24a" stroke-width="4.5" stroke-linejoin="round"/>`;
+    if(k==='s')inner+=`<path d="M17 ${36+n*9} Q30 ${46+n*9} 43 ${36+n*9}" fill="none" stroke="#f0c24a" stroke-width="4.5"/>`;
+    if(n===0)inner+=`<rect x="20" y="30" width="20" height="6" rx="2" fill="#c9c3a8"/>`}
+  else{const xs=n===1?[30]:n===2?[21,39]:n===3?[15,30,45]:[12,24,36,48];const col=k==='o'?'#d8d8d0':'#f0c24a';
+    xs.forEach(x=>inner+=`<path transform="translate(${x} 36)" d="M0-8 2.4-2.5 8.5-2.5 3.6 1.2 5.4 7.2 0 3.6-5.4 7.2-3.6 1.2-8.5-2.5-2.4-2.5z" fill="${col}"/>`);
+    if(k!=='o')inner+=`<rect x="10" y="52" width="40" height="4" rx="2" fill="#f0c24a"/>`}
+  return `<path d="M4 6h52v38c0 10-12 18-26 22C16 62 4 54 4 44z" fill="${bg}" stroke="#f0c24a" stroke-opacity=".7" stroke-width="2.5"/>${inner}`}
+function medal(i,on){const c=on?['#c63d25','#3b7a34','#b98a12','#4a5a28','#2f5f8a','#7a3a8a'][i%6]:'#9b9886';
+  return `<svg viewBox="0 0 44 54"><path d="M10 0h8l4 12 4-12h8l-7 18H17z" fill="${c}"/><circle cx="22" cy="34" r="15" fill="${on?'#f0c24a':'#c9c6b4'}" stroke="${on?'#b98a12':'#9b9886'}" stroke-width="2.5"/><path transform="translate(22 34)" d="M0-8 2.4-2.5 8.5-2.5 3.6 1.2 5.4 7.2 0 3.6-5.4 7.2-3.6 1.2-8.5-2.5-2.4-2.5z" fill="${on?'#8a5f00':'#8e8b7a'}"/></svg>`}
+const MEDALS=[
+ ['first','初陣','初めて問題に答える',s=>s.tot>=1],
+ ['q100','百発','累計100問',s=>s.tot>=100],
+ ['q500','五百発','累計500問',s=>s.tot>=500],
+ ['q1000','千本ノック','累計1000問',s=>s.tot>=1000],
+ ['c5','連続命中','5問連続正解',s=>(S.maxCombo||0)>=5],
+ ['c15','精密射撃','15問連続正解',s=>(S.maxCombo||0)>=15],
+ ['c30','狙撃手','30問連続正解',s=>(S.maxCombo||0)>=30],
+ ['perfect','全弾命中','10問以上で全問正解',s=>(S.perfect||0)>=1],
+ ['d3','三日連続出撃','3日続けて学習',s=>S.streak>=3],
+ ['d7','一週間の行軍','7日続けて学習',s=>S.streak>=7],
+ ['d30','鉄の規律','30日続けて学習',s=>S.streak>=30],
+ ['ok50','50語制圧','覚えた語が50',s=>s.ok>=50],
+ ['ok150','150語制圧','覚えた語が150',s=>s.ok>=150],
+ ['okall','全域制圧','全部の語を覚えた',s=>s.ok>=W.length],
+ ['ta10','速射手','速射訓練で10問',s=>(S.best||0)>=10],
+ ['ta20','電光石火','速射訓練で20問',s=>(S.best||0)>=20],
+ ['beat','弱点撃破','弱点を5語克服',s=>(S.beaten||0)>=5],
+ ['goal','任務完遂','1日の目標を達成',s=>s.goal]];
+function bstats(){let tot=0;Object.values(S.days).forEach(d=>tot+=d.a);tot=Math.max(tot,S.total||0);return{tot,ok:W.filter(x=>st(x.w)==='ok').length,goal:(S.days[today]||{a:0}).a>=S.goal||!!S.goalHit}}
+let toastT=null;
+function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function checkMedals(){S.bd=S.bd||{};const s=bstats();if(s.goal)S.goalHit=1;const got=[];
+  MEDALS.forEach((m,i)=>{if(!S.bd[m[0]]&&m[3](s)){S.bd[m[0]]=today;got.push([m,i])}});
+  got.forEach(([m,i],k)=>setTimeout(()=>toast(`${medal(i,1)}<span>勲章を獲得：${esc(m[1])}</span>`),k*2800));if(got.length)save()}
+function confetti(el){const cols=['#f0c24a','#8ea35a','#c63d25','#ecebe3','#4a5a28'];for(let i=0;i<42;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDuration=(1.4+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.4+'s';el.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function showOv(html,conf){$('ovBox').innerHTML=html;$('ov').classList.add('on');if(conf)confetti($('ov'))}
+const hideOv=()=>$('ov').classList.remove('on');
+function celebrate(big,h,p,svg){showOv(`<div style="text-align:center">${svg?`<svg viewBox="0 0 60 68" width="96" height="108">${svg}</svg>`:''}<div class="ops" style="font-size:58px;line-height:1;color:var(--ol)">${big}</div><h3 style="margin:8px 0 4px;font-size:22px">${h}</h3><p style="margin:0 0 16px;color:var(--mut)">${p}</p><button class="btn go" id="ovOk" style="width:100%">了解！</button></div>`,1);$('ovOk').onclick=hideOv}
+function checkLevel(){const l=lvOf(S.xp);if(!S.lvSeen){S.lvSeen=l;return}if(l>S.lvSeen){const before=rankOf(S.lvSeen),r=rankOf(l);S.lvSeen=l;save();
+  if(r!==before)celebrate('昇進','「'+r[1]+'」に昇進！',`Lv ${l} に到達。次は「${(RANKS.find(x=>x[0]>l)||['','最高位'])[1]}」を目指せ。`,insignia(r));
+  else celebrate('Lv '+l,'レベルアップ',`次の昇進「${(RANKS.find(x=>x[0]>l)||['','—'])[1]}」まであと少し。`)}}
+
+/* ---- 使い方 ---- */
+function intro(){showOv(`<div class="ops" style="font-size:15px;color:var(--ol)">BRIEFING</div><h3 style="margin:2px 0 0;font-size:23px">ようこそ、新兵。</h3><p style="margin:6px 0 0;color:var(--mut);font-size:14px">ここは英単語の訓練基地。やることは3つだけ。</p>
+  <div class="steps"><div class="step"><i>1</i><div><b>「出撃する」を押す</b><span>今日やるべき10問が自動で決まる。</span></div></div>
+  <div class="step"><i>2</i><div><b>4択で答える</b><span>正解でXP獲得。連続命中でボーナス。経験を積むと階級が上がる。</span></div></div>
+  <div class="step"><i>3</i><div><b>間違えた語は弱点ファイルへ</b><span>自動で集まる。叩いて克服しろ。単語帳の赤シートでも確認できる。</span></div></div></div>
+  <button class="btn go" id="ovGo" style="width:100%;min-height:54px;font-size:17px">最初の訓練を始める（10問）</button><button class="btn line" id="ovLater" style="width:100%;margin-top:8px">先に基地を見る</button>`);
+  $('ovGo').onclick=()=>{S.onb=1;save();hideOv();launch()};$('ovLater').onclick=()=>{S.onb=1;save();hideOv()}}
+function maybeIntro(){if(!S.onb&&!S.total)intro()}
+$('helpBtn').onclick=intro;
+
+/* ---- 音声 ---- */
+const canSay='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+function say(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="発音を聞く"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`:'';
+const hl=(s,hide)=>esc(s).replace(/\*(.+?)\*/g,hide?'<b class="ja">$1</b>':'<b>$1</b>');
+const chkSvg='<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.5 3 3 5.5-6"/></svg>';
+
+/* ---- 基地 ---- */
+function stack(list){const L=list.length||1,c={ok:0,learn:0,weak:0};list.forEach(x=>{const s=st(x.w);if(c[s]!==undefined)c[s]++});
+  return {c,html:`<i style="width:${c.ok/L*100}%;background:var(--ok)"></i><i style="width:${c.learn/L*100}%;background:var(--gold)"></i><i style="width:${c.weak/L*100}%;background:var(--red)"></i>`}}
+function todayPlan(){const d=due().slice(0,10);const need=10-d.length;const nw=W.filter(x=>st(x.w)==='new').slice(0,need);let list=[...d,...nw];
+  if(list.length<10)list=list.concat(shuffle(W.filter(x=>!list.includes(x))).slice(0,10-list.length));return {list,d:d.length,n:nw.length}}
+function renderHome(){
+  const l=lvOf(S.xp),r=rankOf(l),nx=RANKS.find(x=>x[0]>l);
+  $('ins').innerHTML=insignia(r);$('hRank').textContent=r[1];$('hLv').textContent=`Lv ${l} ・ ${S.xp} XP`;
+  $('hXpBar').style.width=((S.xp-lvBase(l))/(lvBase(l+1)-lvBase(l))*100)+'%';
+  $('hStreak').textContent=S.last>=today-1?S.streak:0;
+  $('hNext').textContent=nx?`「${nx[1]}」まであと ${lvBase(nx[0])-S.xp} XP`:'最高位に到達';
+  const p=todayPlan();$('goSub').textContent=`今日の訓練 10問（${p.d?`復習${p.d}語`:''}${p.d&&p.n?'＋':''}${p.n?`新しい語${p.n}語`:''}${!p.d&&!p.n?'総復習':''}）`;
+  $('taBest').textContent=S.best?`ベスト ${S.best}問`:'60秒勝負';
+  const wk=weak().length,ck=checked().length;$('qWeakN').textContent=wk?`${wk}語`:'なし';$('qChkN').textContent=ck?`${ck}語`:'印なし';
+  const g=S.goal,dr=S.days[today]||{a:0,c:0,mc:0},dn=due().length;
+  const ms=[[`${g}問に答える`,`${Math.min(dr.a,g)}/${g}`,dr.a>=g],['5問連続で命中させる',`最高 ${dr.mc||0}`,(dr.mc||0)>=5],['期限の復習をゼロにする',dn?`残り ${dn}語`:dr.a?'クリア':'1問解けば達成',!dn&&dr.a>0]];
+  const all=ms.every(m=>m[2]);
+  $('missions').innerHTML=ms.map(m=>`<div class="mis ${m[2]?'done':''}"><i>${m[2]?'✓':''}</i><b>${m[0]}</b><span class="en">${m[1]}</span></div>`).join('')+`<p class="listInfo" style="margin:8px 0 0;${all?'color:var(--ok);font-weight:700':''}">${all?'全任務完了。ボーナス +30 XP 獲得済み。':'3つすべて達成でボーナス +30 XP。'}</p>`;
+  if(all&&!dr.bonus){dr.bonus=1;S.days[today]=dr;S.xp+=30;save();setTimeout(()=>{celebrate('+30','本日の任務、完了','よくやった。明日も出撃だ。');setTimeout(checkLevel,50)},300)}
+  $('homeCats').innerHTML=CATS.map(c=>{const list=W.filter(x=>x.cat===c),s=stack(list);return `<button class="cat" data-cat="${esc(c)}"><b>${esc(c)}</b><span class="en">${s.c.ok} / ${list.length}</span><span class="stk">${s.html}</span></button>`}).join('');
+}
+$('homeCats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;curCat=b.dataset.cat;location.hash='words'};
+function launch(){const p=todayPlan();setup.type='mix';Q=mkSet(p.list);location.hash='quiz';renderQuiz()}
+$('qGo').onclick=launch;
+$('qTA').onclick=()=>startTA();
+$('qWeak').onclick=()=>{const l=weak();if(!l.length){toast('<span>弱点はまだない。まずは出撃だ。</span>');return}Q=mkSet(shuffle(l.slice()).slice(0,10));location.hash='quiz';renderQuiz()};
+$('qChk').onclick=()=>{if(!checked().length){curCat='チェック';location.hash='words';return}Q=mkSet(shuffle(checked()).slice(0,10));location.hash='quiz';renderQuiz()};
+
+/* ---- 単語帳 ---- */
+let curCat='すべて',query='',listCache=[];
+function filtered(){let l=W;if(curCat==='チェック')l=checked();else if(curCat==='弱点')l=weak();else if(curCat!=='すべて')l=l.filter(x=>x.cat===curCat);
+  const q=query.trim().toLowerCase();if(q)l=l.filter(x=>x.w.toLowerCase().includes(q)||x.ja.includes(q));return l}
+function renderWords(){
+  $('catChips').innerHTML=['すべて','チェック','弱点',...CATS].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}</button>`).join('');
+  listCache=filtered();const s=stack(listCache).c;$('listInfo').textContent=`${listCache.length}語 ・ 覚えた ${s.ok} ・ 訓練中 ${s.learn} ・ 弱点 ${s.weak}`;
+  $('rows').innerHTML=listCache.length?listCache.map(x=>`<div class="row" data-i="${x.i}" role="button" tabindex="0"><span class="dot ${st(x.w)}"></span><span><span class="w en">${esc(x.w)}<small>${esc(x.pos)}</small></span><br><span class="m ja">${esc(x.ja)}</span></span><button class="chk" data-chk="${x.i}" aria-label="あとで復習にチェック" aria-pressed="${!!(rec(x.w)&&rec(x.w).s)}">${chkSvg}</button></div>`).join(''):`<div class="empty">${curCat==='チェック'?'チェックした単語はまだない。<br>単語の右の□を押すと、あとでまとめて復習できる。':curCat==='弱点'?'弱点はまだない。':'見つからなかった。'}</div>`;
+}
+$('catChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;renderWords()};
+$('search').oninput=e=>{query=e.target.value;renderWords()};
+$('rows').onclick=e=>{const cb=e.target.closest('[data-chk]');if(cb){e.stopPropagation();const w=W[+cb.dataset.chk].w;toggleChk(w);cb.setAttribute('aria-pressed',!!rec(w).s);return}
+  if(e.target.closest('.ja')&&document.body.classList.contains('sheet')){e.target.closest('.ja').classList.toggle('peek');return}
+  const r=e.target.closest('[data-i]');if(r)openWord(+r.dataset.i)};
+$('rows').onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('[data-i]');if(r)openWord(+r.dataset.i)}};
+
+/* ---- 詳細 ---- */
+let openIdx=-1;
+function openWord(i){openIdx=i;const x=W[i],r=rec(x.w),pos=listCache.findIndex(y=>y.i===i);
+  $('sheetBox').innerHTML=`<div class="dh"><span class="en">${esc(x.w)}</span>${sayBtn(x.w)}<button class="chk" id="dChk" aria-label="あとで復習にチェック" aria-pressed="${!!(r&&r.s)}">${chkSvg}</button></div>
+  <div><span class="pos">${esc(x.pos)}</span><span class="lvtag">${['','基本','標準','発展'][x.lv]} ・ ${esc(x.cat)}</span></div>
+  <span class="dm ja">${esc(x.ja)}</span>
+  <div class="ex"><div class="e1">${hl(x.ex,1)} ${sayBtn(x.ex.replace(/\*/g,''))}</div><div class="e2 ja">${esc(x.exja)}</div></div>
+  ${x.note?`<div class="note">${esc(x.note)}</div>`:''}
+  <p class="drec">${r&&(r.c||r.x)?`命中 ${r.c} 回 ・ 被弾 ${r.x} 回 ・ 次の復習 ${r.d<=today?'今日':(r.d-today)+'日後'}`:'まだ訓練していない語。'}</p>
+  <div class="dact"><button class="btn line" id="dNg" style="color:var(--red)">弱点に入れる</button><button class="btn go" id="dOk">覚えた</button><button class="btn line" id="dClose">閉じる</button></div>
+  ${pos>=0?`<div class="dnav"><button class="btn line" id="dPrev" ${pos>0?'':'disabled'}>← 前</button><span class="listInfo" style="align-self:center">${pos+1} / ${listCache.length}</span><button class="btn line" id="dNext" ${pos<listCache.length-1?'':'disabled'}>次 →</button></div>`:''}`;
+  $('sheet').classList.add('on');$('fab').classList.add('show');
+  $('dChk').onclick=()=>{toggleChk(x.w);$('dChk').setAttribute('aria-pressed',!!rec(x.w).s)};
+  $('dOk').onclick=()=>{mark(x.w,'ok');openWord(i)};$('dNg').onclick=()=>{mark(x.w,'ng');openWord(i)};$('dClose').onclick=closeWord;
+  if($('dPrev'))$('dPrev').onclick=()=>openWord(listCache[pos-1].i);if($('dNext'))$('dNext').onclick=()=>openWord(listCache[pos+1].i)}
+function closeWord(){$('sheet').classList.remove('on');openIdx=-1;renderCur()}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeWord();const j=e.target.closest('.ja');if(j&&document.body.classList.contains('sheet'))j.classList.toggle('peek')};
+
+/* ---- 出撃（問題） ---- */
+let Q=null,setup={range:'all',lv:[1,2,3],type:'mix',n:10};
+const TYPES=[['mix','おまかせ'],['ej','英→日'],['je','日→英'],['fill','例文穴埋め']];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(r){let l=W.filter(x=>setup.lv.includes(x.lv));
+  if(r==='due')l=due().filter(x=>setup.lv.includes(x.lv));else if(r==='weak')l=l.filter(x=>st(x.w)==='weak');else if(r==='star')l=l.filter(x=>rec(x.w)&&rec(x.w).s);else if(r==='new')l=l.filter(x=>st(x.w)==='new');else if(r!=='all')l=l.filter(x=>x.cat===r);return l}
+function mkQ(x,t){let same=W.filter(y=>y.i!==x.i&&y.pos===x.pos);if(same.length<3)same=W.filter(y=>y.i!==x.i);
+  const seen=new Set([t==='ej'?x.ja:x.w]),d=[];for(const y of shuffle(same.slice())){const v=t==='ej'?y.ja:y.w;if(!seen.has(v)){seen.add(v);d.push(y)}if(d.length===3)break}return {x,t,opts:shuffle([x,...d])}}
+const pickT=()=>setup.type==='mix'?['ej','ej','je','fill'][Math.floor(Math.random()*4)]:setup.type;
+const mkSet=list=>({items:list.map(x=>mkQ(x,pickT())),k:0,ans:[],xp0:S.xp,combo:0});
+function renderQuiz(){const A=$('quizArea');if(TA){renderTA();return}
+  if(!Q){const ranges=[['all','すべての単語'],['due',`期限の復習（${due().length}）`],['new','まだ訓練していない語'],['weak',`弱点（${weak().length}）`],['star',`チェックした語（${checked().length}）`],...CATS.map(c=>[c,'分野：'+c])];
+    const n=pool(setup.range).length;
+    A.innerHTML=`<button class="launch" id="go2" style="margin-top:0"><span class="pulse"></span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M10 5h9v9"/></svg><span><b>今日の訓練</b><small>迷ったらこれ。おまかせで10問。</small></span></button>
+    <button class="ta" id="goTA"><span><b>速射訓練 60秒</b><small>${S.best?`自己ベスト ${S.best}問。更新を狙え。`:'60秒で何問当てられるか'}</small></span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></button>
+    <h2>自分で作戦を組む</h2>
+    <div class="card setup"><div class="fld"><label class="t" for="rangeSel">出題範囲</label><select class="sel" id="rangeSel">${ranges.map(([v,l])=>`<option value="${esc(v)}" ${v===setup.range?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
+    <div class="fld"><span class="t">レベル</span><div class="chips">${[[1,'基本'],[2,'標準'],[3,'発展']].map(([v,l])=>`<button class="chip" data-lv="${v}" aria-pressed="${setup.lv.includes(v)}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><span class="t">形式</span><div class="chips">${TYPES.map(([v,l])=>`<button class="chip" data-ty="${v}" aria-pressed="${v===setup.type}">${l}</button>`).join('')}</div></div>
+    <div class="fld"><span class="t">問題数</span><div class="chips">${[10,20,30].map(v=>`<button class="chip en" data-n="${v}" aria-pressed="${v===setup.n}">${v}問</button>`).join('')}</div></div>
+    <p class="avail">${n?`この条件で出せる語は ${n} 語。`:'この条件に合う語がない。'}</p>
+    <button class="btn go" id="go" style="width:100%" ${n?'':'disabled'}>この作戦で出撃</button></div>`;
+    $('go2').onclick=launch;$('goTA').onclick=()=>startTA();
+    $('rangeSel').onchange=e=>{setup.range=e.target.value;renderQuiz()};
+    A.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;setup.lv=setup.lv.includes(v)?setup.lv.filter(z=>z!==v):[...setup.lv,v];if(!setup.lv.length)setup.lv=[v];renderQuiz()});
+    A.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{setup.type=b.dataset.ty;renderQuiz()});
+    A.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{setup.n=+b.dataset.n;renderQuiz()});
+    $('go').onclick=()=>{const l=pool(setup.range);Q=mkSet((setup.range==='due'||setup.range==='new'?l:shuffle(l.slice())).slice(0,setup.n));renderQuiz()};return}
+  if(Q.k>=Q.items.length){const ok=Q.ans.filter(Boolean).length,tot=Q.items.length,pc=Math.round(ok/tot*100);
+    if(pc===100&&tot>=10&&!Q.pf){Q.pf=1;S.perfect=(S.perfect||0)+1;save();setTimeout(()=>{checkMedals();celebrate('100%','全弾命中',`${tot}問すべて正解。見事だ。`)},200)}
+    A.innerHTML=`<div class="card score"><div class="kind">作戦終了</div><div class="pt">${ok}<small> / ${tot}</small></div><p style="font-weight:700;color:var(--ink);font-size:17px">${pc===100?'全弾命中。文句なし。':pc>=80?'見事な戦果だ。':pc>=50?'あと一押し。被弾した語を叩け。':'ここからが勝負。被弾した語をもう一度。'}</p><p class="ops" style="color:var(--gold)">+${S.xp-Q.xp0} XP</p></div>
+    <h2>戦果</h2><div class="rows res">${Q.items.map((q,i)=>`<div class="row" data-i="${q.x.i}" role="button" tabindex="0"><span class="mk ${Q.ans[i]?'o':'x'}">${Q.ans[i]?'○':'×'}</span><span><span class="w en">${esc(q.x.w)}</span><br><span class="m ja">${esc(q.x.ja)}</span></span></div>`).join('')}</div>
+    <div class="bar2">${Q.ans.some(a=>!a)?'<button class="btn red" id="retry">被弾した語だけ再出撃</button>':''}<button class="btn go" id="next10">次の10問へ</button><button class="btn line" id="back">基地に戻る</button></div>`;
+    A.querySelector('.res').onclick=e=>{const r=e.target.closest('[data-i]');if(r){listCache=Q.items.map(q=>q.x);openWord(+r.dataset.i)}};
+    if($('retry'))$('retry').onclick=()=>{Q=mkSet(Q.items.filter((q,i)=>!Q.ans[i]).map(q=>q.x));renderQuiz()};
+    $('next10').onclick=launch;$('back').onclick=()=>{Q=null;location.hash='home'};return}
+  const q=Q.items[Q.k],x=q.x,done=Q.ans.length>Q.k;let head='';
+  if(q.t==='ej')head=`<div class="kind">この単語の意味は？</div><div class="qw"><span class="en">${esc(x.w)}</span>${sayBtn(x.w)}</div><div class="qsub">${esc(x.pos)}</div>`;
+  else if(q.t==='je')head=`<div class="kind">この意味の英語は？</div><div class="qja">${esc(x.ja)}</div><div class="qsub">${esc(x.pos)}</div>`;
+  else head=`<div class="kind">空所に入る語は？（形が変わることあり）</div><div class="qsent en">${esc(x.ex).replace(/\*(.+?)\*/,done?'<b style="color:var(--red)">$1</b>':'<span class="blank"></span>')}</div><div class="qsub">${esc(x.exja)}</div>`;
+  A.innerHTML=`<div class="qhead"><span class="ops" style="font-size:16px;color:var(--ink)">${Q.k+1}/${Q.items.length}</span><span class="pbar"><i style="width:${Q.k/Q.items.length*100}%"></i></span>${Q.combo>=2?`<span class="combo">${Q.combo} HIT</span>`:''}<button class="chip" id="quit">撤退</button></div>
+  <div class="qbox">${head}</div>
+  <div class="choices">${q.opts.map((o,j)=>`<button class="choice" data-j="${j}"><span class="k en">${j+1}</span><span class="${q.t==='ej'?'':'en'}">${esc(q.t==='ej'?o.ja:o.w)}</span></button>`).join('')}</div><div id="fb"></div>`;
+  $('quit').onclick=()=>{Q=null;renderQuiz()};
+  A.querySelectorAll('.choice').forEach(b=>b.onclick=()=>choose(+b.dataset.j));
+  if(done)showFb()}
+function choose(j){const q=Q.items[Q.k];if(Q.ans.length>Q.k)return;const ok=q.opts[j].i===q.x.i;Q.ans.push(ok);q.pick=j;const x0=S.xp;answer(q.x.w,ok);
+  Q.combo=ok?Q.combo+1:0;if(Q.combo>=2)S.xp+=Math.min(Q.combo-1,5)*2;
+  const dr=dayRec();dr.mc=Math.max(dr.mc||0,Q.combo);S.maxCombo=Math.max(S.maxCombo||0,Q.combo);q.gain=S.xp-x0;q.combo=Q.combo;save();
+  renderQuiz();if(ok&&q.t!=='je')say(q.x.w);checkMedals();checkLevel()}
+function showFb(){const q=Q.items[Q.k],x=q.x,ok=Q.ans[Q.k];
+  $('quizArea').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;if(q.opts[j].i===x.i)b.classList.add('right');else if(j===q.pick)b.classList.add('wrong')});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><div class="r">${ok?['命中！','ナイスショット','その調子','見事だ'][Q.k%4]:'被弾…'}${q.gain?`<span class="xpg">+${q.gain} XP</span>`:''}${q.combo>=2?`<span class="combo">${q.combo} HIT</span>`:''}</div>${ok?'':'<div class="listInfo" style="margin:2px 0 0">弱点ファイルに記録した。ここで覚えれば次は当たる。</div>'}
+  <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><b class="en" style="font-size:20px">${esc(x.w)}</b>${sayBtn(x.w)}<span style="flex:1">${esc(x.ja)}</span><button class="chk" id="fbChk" aria-label="あとで復習にチェック" aria-pressed="${!!(rec(x.w)&&rec(x.w).s)}">${chkSvg}</button></div>
+  <div class="ex"><div class="e1">${hl(x.ex)}</div><div class="e2">${esc(x.exja)}</div></div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>
+  <button class="btn go" id="next" style="width:100%;min-height:54px">${Q.k+1<Q.items.length?'次へ':'戦果を見る'}</button>`;
+  $('fbChk').onclick=()=>{toggleChk(x.w);$('fbChk').setAttribute('aria-pressed',!!rec(x.w).s)};
+  $('next').onclick=()=>{Q.k++;renderQuiz();window.scrollTo(0,0)};$('next').focus({preventScroll:true})}
+
+/* ---- 速射訓練 ---- */
+let TA=null,taTimer=null;
+function startTA(){Q=null;TA={end:Date.now()+60000,sc:0,miss:[],q:null,lock:false,combo:0,x0:S.xp};nextTA();clearInterval(taTimer);taTimer=setInterval(tickTA,200);if(location.hash!=='#quiz')location.hash='quiz';else renderTA()}
+function nextTA(){const pl=W.filter(x=>setup.lv.includes(x.lv));TA.q=mkQ(pl[Math.floor(Math.random()*pl.length)],Math.random()<.5?'ej':'je');TA.lock=false}
+function tickTA(){if(!TA)return clearInterval(taTimer);const left=TA.end-Date.now();const b=$('taBar');if(b)b.style.width=Math.max(0,left/600)+'%';const n=$('taLeft');if(n)n.textContent=Math.max(0,Math.ceil(left/1000));if(left<=0&&!TA.lock)endTA()}
+function renderTA(){if(!TA||cur()!=='quiz')return;const q=TA.q,x=q.x;
+  $('quizArea').innerHTML=`<div class="qhead"><span class="tascore" style="color:var(--ink)">${TA.sc}<small style="font-family:'Zen Kaku Gothic New';font-size:13px;color:var(--mut)"> 命中</small></span><span style="flex:1"></span>${TA.combo>=2?`<span class="combo">${TA.combo} HIT</span>`:''}<span class="tascore" style="color:var(--red)"><span id="taLeft">60</span>s</span></div>
+  <div class="tabar"><i id="taBar" style="width:100%"></i></div>
+  <div class="qbox">${q.t==='ej'?`<div class="kind">意味は？</div><div class="qw"><span class="en">${esc(x.w)}</span></div>`:`<div class="kind">英語は？</div><div class="qja">${esc(x.ja)}</div>`}</div>
+  <div class="choices">${q.opts.map((o,j)=>`<button class="choice" data-j="${j}"><span class="k en">${j+1}</span><span class="${q.t==='ej'?'':'en'}">${esc(q.t==='ej'?o.ja:o.w)}</span></button>`).join('')}</div>`;
+  $('quizArea').querySelectorAll('.choice').forEach(b=>b.onclick=()=>chooseTA(+b.dataset.j));tickTA()}
+function chooseTA(j){if(!TA||TA.lock)return;TA.lock=true;const q=TA.q,ok=q.opts[j].i===q.x.i;answer(q.x.w,ok);
+  if(ok){TA.sc++;TA.combo++}else{TA.combo=0;TA.miss.push(q.x)}const dr=dayRec();dr.mc=Math.max(dr.mc||0,TA.combo);S.maxCombo=Math.max(S.maxCombo||0,TA.combo);
+  $('quizArea').querySelectorAll('.choice').forEach((b,k)=>{if(q.opts[k].i===q.x.i)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+  setTimeout(()=>{if(!TA)return;if(Date.now()>=TA.end)return endTA();nextTA();renderTA()},ok?250:700)}
+function endTA(){clearInterval(taTimer);if(!TA)return;const t=TA;TA=null;const r0=S.best||0,nr=t.sc>r0;if(nr)S.best=t.sc;S.xp+=t.sc*2;save();
+  $('quizArea').innerHTML=`<div class="card score"><div class="kind">速射訓練 60秒 終了</div><div class="pt">${t.sc}<small> 命中</small></div><p style="font-weight:700;color:var(--ink);font-size:17px">${nr?(r0?`自己ベスト更新。前回 ${r0} から +${t.sc-r0}`:'初記録。ここから伸ばせ。'):`自己ベストは ${r0}。あと ${r0-t.sc+1} で更新。`}</p><p class="ops" style="color:var(--gold)">+${S.xp-t.x0} XP</p></div>
+  ${t.miss.length?`<h2>被弾した語（弱点ファイルに記録済み）</h2><div class="rows" id="taMiss">${t.miss.map(x=>`<div class="row" data-i="${x.i}" role="button" tabindex="0" style="grid-template-columns:minmax(0,1fr)"><span><span class="w en">${esc(x.w)}</span><br><span class="m ja">${esc(x.ja)}</span></span></div>`).join('')}</div>`:''}
+  <div class="bar2"><button class="btn red" id="taAgain">もう一回</button><button class="btn line" id="taBack">基地に戻る</button></div>`;
+  $('taAgain').onclick=()=>startTA();$('taBack').onclick=()=>{location.hash='home'};
+  if($('taMiss'))$('taMiss').onclick=e=>{const r=e.target.closest('[data-i]');if(r){listCache=t.miss;openWord(+r.dataset.i)}};
+  if(nr&&r0)setTimeout(()=>celebrate(t.sc,'自己ベスト更新','60秒の壁を越えた。'),200);checkMedals();checkLevel()}
+
+/* ---- 弱点ファイル ---- */
+let nSort='miss',memoT=null;
+function noteList(){let l=W.filter(x=>st(x.w)==='weak'||(rec(x.w)&&rec(x.w).wk));
+  if(nSort==='miss')l.sort((a,b)=>rec(b.w).x-rec(a.w).x||a.i-b.i);else if(nSort==='cat')l.sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||a.i-b.i);else l.sort((a,b)=>a.w.localeCompare(b.w));return l}
+function renderNotes(){const l=noteList();
+  $('nInfo').textContent=l.length?`弱点 ${l.length}語。被弾した語と「弱点に入れる」を押した語がここに集まる。3回続けて命中させると克服。気づいたことはメモに残そう。`:'';
+  $('nSort').innerHTML=[['miss','被弾が多い順'],['cat','分野ごと'],['abc','ABC順']].map(([v,t])=>`<button class="chip" data-s="${v}" aria-pressed="${v===nSort}">${t}</button>`).join('');
+  ['nQuiz','nCopy','nClean'].forEach(id=>$(id).disabled=!l.length);
+  if(!l.length){$('nList').innerHTML='<div class="empty card">弱点はまだない。<br>出撃して被弾した語が、ここに自動でまとまる。</div>';return}
+  let lastCat='';
+  $('nList').innerHTML=l.map(x=>{const r=rec(x.w),over=r.b>=3;let h='';if(nSort==='cat'&&x.cat!==lastCat){lastCat=x.cat;h=`<h2>${esc(x.cat)}</h2>`}
+    return h+`<div class="ncard ${over?'done':''}"><div class="nh"><span class="en">${esc(x.w)}</span>${sayBtn(x.w)}<span class="miss ${over?'done':''}">${over?'克服':'被弾 '+r.x}</span></div>
+    <span class="nm ja">${esc(x.ja)}</span>
+    <div class="ex" style="margin:6px 0"><div class="e1">${hl(x.ex,1)}</div><div class="e2 ja">${esc(x.exja)}</div></div>
+    ${x.note?`<div class="note">${esc(x.note)}</div>`:''}
+    <textarea class="memo" data-memo="${x.i}" placeholder="自分用メモ（覚え方、まちがえやすい点など）">${esc(r.memo||'')}</textarea>
+    <div class="nact"><button class="chip" data-open="${x.i}">詳しく見る</button><button class="chip" data-off="${x.i}">弱点から外す</button></div></div>`}).join('')}
+$('nSort').onclick=e=>{const b=e.target.closest('[data-s]');if(b){nSort=b.dataset.s;renderNotes()}};
+$('nList').onclick=e=>{const o=e.target.closest('[data-open]');if(o){listCache=noteList();openWord(+o.dataset.open);return}
+  const f=e.target.closest('[data-off]');if(f){const x=W[+f.dataset.off],r=rec(x.w);r.wk=0;if(r.b===0)r.b=1;save();renderNotes();$('nMsg').textContent=`${x.w} を弱点から外した。`;return}
+  const j=e.target.closest('.ja');if(j&&document.body.classList.contains('sheet'))j.classList.toggle('peek')};
+$('nList').oninput=e=>{const t=e.target.closest('[data-memo]');if(!t)return;rec(W[+t.dataset.memo].w).memo=t.value.slice(0,500);clearTimeout(memoT);memoT=setTimeout(save,600)};
+$('nQuiz').onclick=()=>{const l=weak();if(!l.length)return;Q=mkSet(shuffle(l.slice()).slice(0,10));location.hash='quiz';renderQuiz()};
+$('nCopy').onclick=async()=>{const t=noteList().map(x=>{const r=rec(x.w);return `${x.w}（${x.pos}）${x.ja}　被弾${r.x}${r.memo?'　メモ：'+r.memo.replace(/\n/g,' '):''}`}).join('\n');
+  $('nOut').style.display='block';$('nOut').value=t;try{await navigator.clipboard.writeText(t);$('nMsg').textContent='弱点一覧をコピーした。'}catch(e){$('nOut').select();$('nMsg').textContent='下の欄を選択した。手動でコピーしてください。'}};
+$('nClean').onclick=()=>{let n=0;noteList().forEach(x=>{const r=rec(x.w);if(r.b>=3){r.wk=0;n++}});save();renderNotes();$('nMsg').textContent=n?`克服した ${n}語を外した。`:'まだ克服した語はない。3回続けて命中させよう。'};
+
+/* ---- 戦績 ---- */
+function renderStats(){const c={ok:0,learn:0,weak:0,new:0};W.forEach(x=>c[st(x.w)]++);const L=W.length;
+  $('kpis').innerHTML=[['ok','覚えた','var(--ok)'],['learn','訓練中','var(--gold)'],['weak','弱点','var(--red)'],['new','未訓練','var(--mut)']].map(([k,l,col])=>`<div><b style="color:${col}">${c[k]}</b><span>${l}</span></div>`).join('');
+  $('allStk').innerHTML=stack(W).html;let a=0,cc=0;Object.values(S.days).forEach(d=>{a+=d.a;cc+=d.c});
+  $('accLine').textContent=`全${L}語中 ${c.ok}語を制圧（${Math.round(c.ok/L*100)}%）。命中率 ${a?Math.round(cc/a*100):0}%（${a}問）。速射訓練ベスト ${S.best||0}。`;
+  S.bd=S.bd||{};$('bdN').textContent=`${MEDALS.filter(m=>S.bd[m[0]]).length} / ${MEDALS.length}`;
+  $('medals').innerHTML=MEDALS.map((m,i)=>{const on=!!S.bd[m[0]];return `<div class="medal ${on?'':'no'}">${medal(i,on)}<b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>`}).join('');
+  const l=lvOf(S.xp),cr=rankOf(l);
+  $('rankList').innerHTML=RANKS.map(r=>`<div class="rk ${l>=r[0]?'':'no'} ${r===cr?'cur':''}"><svg viewBox="0 0 60 68">${insignia(r)}</svg><b>${r[1]}${r===cr?'（いまここ）':''}</b><span class="en listInfo" style="margin:0">Lv ${r[0]}</span></div>`).join('');
+  const ds=[];for(let k=today-13;k<=today;k++)ds.push({k,a:(S.days[k]||{a:0}).a});const mx=Math.max(S.goal,...ds.map(d=>d.a));
+  $('days').innerHTML=ds.map(d=>`<div><small class="en">${d.a||''}</small><i class="${d.a?'':'z'}" style="height:${Math.max(2,d.a/mx*100)}%"></i><em class="en">${new Date(d.k*864e5).getUTCDate()}</em></div>`).join('');
+  $('goalIn').value=S.goal}
+$('goalSave').onclick=()=>{S.goal=Math.max(5,Math.min(200,parseInt($('goalIn').value)||20));save();$('goalMsg').textContent=`1日の目標を ${S.goal} 問にした。`;renderStats()};
+$('bkCopy').onclick=async()=>{const t=JSON.stringify(S);$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーした。'}catch(e){$('bk').select();$('bkMsg').textContent='上の欄を選択した。手動でコピーしてください。'}};
+$('bkLoad').onclick=()=>{try{const j=JSON.parse($('bk').value);if(!j||typeof j.w!=='object')throw 0;S={...DEF,...j};save();renderAll();$('bkMsg').textContent='記録を読み込んだ。'}catch(e){$('bkMsg').textContent='読み込めなかった。コピーした文字をそのまま貼り付けてください。'}};
+let armed=0;$('reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('reset').textContent='もう一度押すと消えます';return}
+  S={...JSON.parse(JSON.stringify(DEF)),goal:S.goal,onb:1};save();renderAll();$('reset').textContent='記録を消す';$('bkMsg').textContent='記録を消した。'};
+
+/* ---- 共通 ---- */
+function setSheet(on){document.body.classList.toggle('sheet',on);$('sheetBtn').setAttribute('aria-pressed',on);$('fab').setAttribute('aria-pressed',on);$('fabT').textContent=on?'赤字を見せる':'赤字を隠す';
+  $('fabIc').innerHTML=on?'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>':'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.3-.5 4.6-1.2"/>';
+  document.querySelectorAll('.peek').forEach(e=>e.classList.remove('peek'));try{localStorage.setItem('wt-sheet',on?'1':'')}catch(e){}}
+const flip=()=>setSheet(!document.body.classList.contains('sheet'));
+$('sheetBtn').onclick=flip;$('fab').onclick=flip;
+let sv=false;try{sv=!!localStorage.getItem('wt-sheet')}catch(e){}setSheet(sv);
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say)}},true);
+const VIEWS=['home','words','quiz','notes','stats'];
+function cur(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:'home'}
+function renderCur(){const v=cur();if(v==='home')renderHome();if(v==='words')renderWords();if(v==='quiz')renderQuiz();if(v==='notes')renderNotes();if(v==='stats')renderStats();
+  $('fab').classList.toggle('show',v==='words'||v==='notes'||openIdx>=0)}
+function route(){const v=cur();if(TA&&v!=='quiz'){clearInterval(taTimer);TA=null}$('sheet').classList.remove('on');openIdx=-1;
+  VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v);const t=$('t-'+x);if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});renderCur();window.scrollTo(0,0)}
+function renderAll(){today=dayNum();renderCur()}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;
+  if(e.key==='Escape'){if($('ov').classList.contains('on')){hideOv();return}if(openIdx>=0){closeWord();return}}
+  if((e.key==='h'||e.key==='H')&&(cur()!=='quiz'||openIdx>=0)){flip();return}
+  if(cur()==='quiz'&&TA&&/^[1-4]$/.test(e.key)){chooseTA(+e.key-1);return}
+  if(cur()==='quiz'&&Q&&Q.k<Q.items.length){if(Q.ans.length>Q.k){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('next').click()}}else if(/^[1-4]$/.test(e.key))choose(+e.key-1)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayNum()!==today)renderAll()});
+if(!W.length)$('v-home').innerHTML='<div class="empty">単語データを読み込めなかった。ページを開き直してください。</div>';
+route();if(!S.lvSeen)S.lvSeen=lvOf(S.xp);checkMedals();maybeIntro();
+}
+</script>
+</body>
+</html>
