@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドローン学科 二等対策</title>
+<meta name="claude:search" content="ドローンの国家資格（二等無人航空機操縦士）の学科試験対策アプリ。本番と同じ50問・30分・3択の模擬試験2回と、4分野の練習ドリルを1問ずつ解き、正誤と解説を確認できる。間違えた問題だけの復習や★印の見直しができる。問題はすべてオリジナル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 試験前の静かな集中。紙の問題用紙とマークシートの手触り。
+   IDEA: 答案用紙（マークシート）。選択肢は塗りつぶすマーク、進み具合は解答欄の列。
+   PICTURE: 問題用紙のカードを大きく、その下にマーク欄。
+   COLOUR: 白い紙・墨色の文字。模擬試験=朱、ドリル=藍。正解=緑、不正解=赤。
+   TYPE: Zen Kaku Gothic New 900/700/500。 LAYOUT: 1カラム、最大760px、スマホ優先。 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#151515);--paper:light-dark(#fff,#1f1f1f);--ink:light-dark(#1b1b1b,#ececec);--mute:light-dark(#6b6862,#a3a09a);--line:light-dark(#e3e0d9,#333);--ok:light-dark(#1f8a4c,#4cc27e);--ng:light-dark(#d6362a,#ff6b5e);--acc:light-dark(#d9481c,#ff7a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2{font-weight:900;line-height:1.15;text-wrap:balance;margin:0}
+.mute{color:var(--mute);font-size:14px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 8px}
+.top h1{font-size:clamp(26px,6vw,36px)}
+.top p{margin:6px 0 0}
+.books{display:grid;gap:14px;padding:16px 0 20px}
+.book{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cover{height:112px;border-radius:4px 8px 8px 4px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px 7px;font-weight:900;font-size:13px;line-height:1.25;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.15)}
+.cover small{font-weight:700;font-size:10px;opacity:.9}
+.book .pub{font-size:13px;color:var(--mute)}
+.book .tt{font-weight:900;font-size:19px;line-height:1.3;margin:2px 0 8px}
+.meter{height:8px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.stat{font-size:13px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:14px 0 40px;margin:0}
+.note a{color:inherit}
+</style>
+<section id="home">
+  <div class="wrap top">
+    <h1>ドローン学科<br>二等対策</h1>
+    <p class="mute">二等無人航空機操縦士の学科試験に向けた練習アプリです。答えた結果はこの端末のブラウザに保存されます。</p>
+  </div>
+  <div class="wrap books" id="books"></div>
+  <div class="wrap"><p class="note">問題・解説はすべてこのアプリのオリジナルです。国土交通省「無人航空機の飛行の安全に関する教則（第5版）」などの公開資料をもとに作成しています。制度は改正されることがあるため、最新の内容は<a href="https://www.mlit.go.jp/koku/license.html" rel="noopener">国土交通省のページ</a>で確認してください。</p></div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:52px}
+.back{border:0;background:none;font-weight:700;padding:10px 8px 10px 0;min-height:44px;white-space:nowrap}
+.bar .ttl{font-weight:700;font-size:14px;line-height:1.3;flex:1;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bhead{padding:18px 0 6px}
+.bhead h2{font-size:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.units{display:grid;gap:10px;padding:12px 0 18px}
+.ch{font-weight:900;font-size:15px;margin:14px 0 0;color:var(--acc)}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px;width:100%}
+.unit b{font-size:16px}
+.unit .rng{font-size:13px;color:var(--mute)}
+.unit .sc{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);text-align:right;white-space:nowrap}
+.unit .meter{grid-column:1/-1;height:6px}
+.exam{font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);background:none;border-radius:12px;padding:6px 10px;min-height:44px}
+.urow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.allbtn{width:100%;border:0;background:var(--acc);color:#fff;font-weight:900;border-radius:12px;padding:14px;min-height:52px;margin-top:6px}
+.reset{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:12px 0 40px;min-height:44px}
+</style>
+<section id="bookv" class="hidden">
+  <div class="bar"><div class="wrap"><button class="back" data-go="home">‹ メニュー</button><span class="ttl" id="bTitle"></span></div></div>
+  <div class="wrap">
+    <div class="bhead"><div class="mute" id="bPub"></div><h2 id="bName"></h2><div class="stat" id="bStat"></div></div>
+    <div class="filters" id="filters"></div>
+    <button class="allbtn" id="allBtn">この条件で全体から解く</button>
+    <div class="units" id="units"></div>
+    <button class="reset" id="resetBtn">この記録をリセット</button>
+  </div>
+</section>
+
+<style>
+.qhead{display:flex;align-items:center;gap:10px;padding:12px 0 8px;font-variant-numeric:tabular-nums}
+.qno{font-weight:900;font-size:18px}
+.qhead .mute{flex:1}
+.timer{font-weight:700;font-size:15px;color:var(--acc);white-space:nowrap}
+.flag{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-width:44px;min-height:44px;font-size:18px;line-height:1}
+.flag[aria-pressed=true]{color:#e0a000;border-color:#e0a000}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;box-shadow:0 1px 0 var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid currentColor;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.stem{font-size:17px;font-weight:700;margin:0 0 12px;line-height:1.7}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opts li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding:8px 10px;border-radius:8px;background:light-dark(#f6f4ef,#262626)}
+.opts li b{font-weight:900}
+.opts li.o-ok{background:light-dark(#e3f4ea,#173826);outline:2px solid var(--ok)}
+.opts li.o-ng{background:light-dark(#fbe5e2,#3a1b18)}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 0 6px}
+.mk{border:2px solid var(--ink);background:var(--paper);border-radius:999px;min-height:56px;font-weight:900;font-size:22px;transition:transform .12s}
+.mk:active{transform:scale(.96)}
+.mk.sel{background:var(--ink);color:var(--bg)}
+.mk.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.ng{background:var(--ng);border-color:var(--ng);color:#fff}
+.mk.right{border-color:var(--ok);color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok)}
+.verdict{font-weight:900;font-size:20px;padding:10px 0 2px}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--ng)}
+.expl{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin-top:8px}
+.expl h3{font-size:14px;margin:0 0 4px;font-weight:900;color:var(--acc)}
+.expl p{margin:0}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin-top:18px}
+.nav .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.nav button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:700}
+.nav button:disabled{opacity:.45}
+.nav .nx{background:var(--acc);border-color:var(--acc);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:4px;padding:14px 0 6px}
+.dots button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:11px;padding:0;font-variant-numeric:tabular-nums}
+.dots .cur{border:2px solid var(--ink)}
+.dots .d-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots .d-ng{background:var(--ng);color:#fff;border-color:var(--ng)}
+.dots .d-a{background:var(--ink);color:var(--bg)}
+</style>
+<section id="quiz" class="hidden">
+  <div class="bar"><div class="wrap"><button class="back" id="qBack">‹ 戻る</button><span class="ttl" id="qTitle"></span></div></div>
+  <div class="wrap">
+    <div class="qhead"><span class="qno" id="qNo"></span><span class="mute" id="qPos"></span><span class="timer hidden" id="timer"></span><button class="flag" id="flagBtn" aria-pressed="false" title="あとで見直す">★</button></div>
+    <div class="sheet"><span class="tag" id="qTag"></span><p class="stem" id="qStem"></p><ol class="opts" id="qOpts"></ol></div>
+    <div class="marks" id="marks"></div>
+    <div id="result" class="hidden">
+      <div class="verdict" id="verdict"></div>
+      <div class="expl"><h3>解説</h3><p id="qExpl"></p></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="nav"><div class="wrap"><button id="prevBtn">‹ 前の問題</button><button class="nx" id="nextBtn">次の問題 ›</button></div></div>
+</section>
+
+<style>
+.res{padding:20px 0 40px}
+.big{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.pass{display:inline-block;margin-top:10px;font-weight:900;font-size:18px;padding:6px 14px;border-radius:8px;color:#fff}
+.byf{display:grid;gap:6px;margin:16px 0 0;font-size:14px}
+.byf div{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:8px;align-items:center}
+.byf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin:18px 0}
+.rlist button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-variant-numeric:tabular-nums}
+.rlist .ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.rlist .ng{background:var(--ng);border-color:var(--ng);color:#fff;font-weight:700}
+</style>
+<section id="resv" class="hidden">
+  <div class="bar"><div class="wrap"><button class="back" id="rBack">‹ 戻る</button><span class="ttl" id="rTitle"></span></div></div>
+  <div class="wrap res">
+    <div class="mute">正答数</div>
+    <div class="big" id="rScore"></div>
+    <div id="rPass"></div>
+    <div class="byf" id="rByF"></div>
+    <p class="mute" id="rNote"></p>
+    <div class="rlist" id="rList"></div>
+    <button class="allbtn" id="rWrong">間違えた問題を解説つきで見直す</button>
+  </div>
+</section>
+
+<script src="questions.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='drone-gakka-v1';
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){ST={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const FIELD={R:'無人航空機に関する規則',S:'無人航空機のシステム',P:'操縦者及び運航体制',K:'運航上のリスク管理'};
+
+/* 問題を作る（選択肢の順番は問題ごとに固定の並べ替え） */
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const DB={};
+for(const set in QUESTIONS)QUESTIONS[set].forEach((q,i)=>{
+  const id=`${set}-${i+1}`;const r=rng(id);const ord=[0,1,2];
+  for(let k=2;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+  DB[id]={id,set,n:i+1,f:q[0],stem:q[1],opts:ord.map(o=>q[2][o]),ans:ord.indexOf(q[3]),expl:q[4]};
+});
+const idsOf=(set,f)=>Object.values(DB).filter(q=>q.set===set&&(!f||q.f===f)).map(q=>q.id);
+
+const BOOKS={
+ e:{color:'light-dark(#d9481c,#ff7a4d)',coverBg:'#d9481c',pub:'本番形式・3択（a／b／c）',name:'二等学科 模擬試験',cover:['二等学科','模擬試験','50問×2回'],marks:['a','b','c'],
+    chapters:[{t:'模擬試験（各50問・試験時間30分）',units:[1,2].map(r=>({key:'r'+r,name:`第${r}回 模擬試験`,rng:'4分野から50問',ids:idsOf('exam'+r),exam:true}))}]},
+ d:{color:'light-dark(#22508f,#7fa8e8)',coverBg:'#22508f',pub:'分野別・3択（1／2／3）',name:'分野別 練習ドリル',cover:['分野別','練習ドリル',`全${idsOf('drill').length}問`],marks:['1','2','3'],
+    chapters:[{t:'学科試験の4分野',units:Object.entries(FIELD).map(([f,t],k)=>({key:'f'+f,name:`${k+1}. ${t}`,rng:`${idsOf('drill',f).length}問`,ids:idsOf('drill',f)}))}]}
+};
+const allIds=b=>BOOKS[b].chapters.flatMap(c=>c.units.flatMap(u=>u.ids));
+const bookOf=id=>DB[id].set==='drill'?'d':'e';
+const label=(b,i)=>b==='e'?'abc'[i]:String(i+1);
+const qLabel=id=>{const q=DB[id];return q.set==='drill'?`問題${q.n}`:`第${q.set.slice(-1)}回 問${q.n}`};
+
+/* ---------- views ---------- */
+function show(v){for(const s of ['home','bookv','quiz','resv'])$('#'+s).classList.toggle('hidden',s!==v);window.scrollTo(0,0)}
+function setAcc(b){document.documentElement.style.setProperty('--acc',BOOKS[b].color)}
+function tally(ids){let ok=0,ng=0;for(const id of ids){const r=ST[id]?.r;if(r==='ok')ok++;else if(r==='ng')ng++}return{ok,ng,n:ids.length}}
+const meter=t=>`<div class="meter"><i style="width:${t.ok/t.n*100}%;background:var(--ok)"></i><i style="width:${t.ng/t.n*100}%;background:var(--ng)"></i></div>`;
+
+function renderHome(){
+  $('#books').innerHTML=Object.entries(BOOKS).map(([k,b])=>{const t=tally(allIds(k));
+    return `<button class="book" data-book="${k}"><div class="cover" style="background:${b.coverBg}"><span>${b.cover.join('<br>')}</span><small>オリジナル問題</small></div>
+    <div><div class="pub">${b.pub}</div><div class="tt">${b.name}</div>${meter(t)}<div class="stat">全${t.n}問・正解 ${t.ok}・不正解 ${t.ng}・未回答 ${t.n-t.ok-t.ng}</div></div></button>`}).join('');
+}
+let curBook='e',filt='all',shuffle=false;
+const FILTERS=[['all','全問'],['todo','未回答'],['ng','間違えた問題'],['flag','★をつけた問題']];
+function pick(ids){
+  let r=ids.filter(id=>{const s=ST[id]||{};
+    if(filt==='todo')return !s.r; if(filt==='ng')return s.r==='ng'; if(filt==='flag')return !!s.f; return true});
+  if(shuffle){r=r.slice();for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}}
+  return r;
+}
+function renderBook(){
+  const b=BOOKS[curBook];setAcc(curBook);
+  $('#bTitle').textContent=b.name;$('#bPub').textContent=b.pub;$('#bName').textContent=b.name;
+  const t=tally(allIds(curBook));$('#bStat').textContent=`全${t.n}問　正解 ${t.ok}　不正解 ${t.ng}　未回答 ${t.n-t.ok-t.ng}`;
+  $('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')
+    +`<button class="chip" data-t="shuffle" aria-pressed="${shuffle}">ランダム順</button>`;
+  $('#units').innerHTML=b.chapters.map(c=>`<div class="ch">${c.t}</div>`+c.units.map(u=>{const tt=tally(u.ids);const n=pick(u.ids).length;
+    const main=`<button class="unit" data-u="${u.key}"><div><b>${u.name}</b><div class="rng">${u.rng}${filt==='all'?'':`・対象 ${n}問`}</div></div><div class="sc">${tt.ok}/${tt.n} 正解</div>${meter(tt)}</button>`;
+    return u.exam?`<div class="urow">${main}<button class="exam" data-x="${u.key}">本番形式<br>30分</button></div>`:main}).join('')).join('');
+}
+const findUnit=k=>BOOKS[curBook].chapters.flatMap(c=>c.units).find(u=>u.key===k);
+
+/* ---------- quiz ---------- */
+let Q={ids:[],i:0,title:'',exam:false,ans:{},end:0,review:false};
+let tick=null;
+function start(ids,title,exam=false){
+  if(!ids.length){toast('条件に合う問題がありません');return}
+  Q={ids,i:0,title,exam,ans:{},end:exam?Date.now()+30*60e3:0,review:false};
+  $('#qTitle').textContent=title;clearInterval(tick);
+  $('#timer').classList.toggle('hidden',!exam);
+  if(exam){const up=()=>{const s=Math.max(0,Math.round((Q.end-Date.now())/1e3));$('#timer').textContent=`残り ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(s<=0)finish()};up();tick=setInterval(up,500)}
+  show('quiz');renderQ();
+}
+function renderQ(){
+  const id=Q.ids[Q.i],q=DB[id],b=bookOf(id),s=ST[id]||{};
+  $('#qNo').textContent=qLabel(id);
+  $('#qPos').textContent=`${Q.i+1} / ${Q.ids.length}`;
+  $('#flagBtn').setAttribute('aria-pressed',!!s.f);
+  $('#qTag').textContent=FIELD[q.f];
+  $('#qStem').textContent=q.stem;
+  const chosen=Q.ans[id];const reveal=(!Q.exam&&chosen!=null)||Q.review;
+  $('#qOpts').innerHTML=q.opts.map((o,i)=>{let c='';if(reveal){if(i===q.ans)c='o-ok';else if(i===chosen)c='o-ng'}
+    return `<li class="${c}"><b>${b==='e'?label(b,i)+'.':label(b,i)+')'}</b><span>${esc(o)}</span></li>`}).join('');
+  $('#marks').innerHTML=q.opts.map((_,i)=>{let c='mk';
+    if(reveal){if(i===chosen)c+=i===q.ans?' ok':' ng';else if(i===q.ans)c+=' right'}else if(i===chosen)c+=' sel';
+    return `<button class="${c}" data-m="${i}" ${reveal?'disabled':''} aria-label="${label(b,i)}を選ぶ">${b==='e'?label(b,i):label(b,i)+')'}</button>`}).join('');
+  $('#result').classList.toggle('hidden',!reveal);
+  if(reveal){const ok=chosen===q.ans;const v=$('#verdict');const al=b==='e'?label(b,q.ans):label(b,q.ans)+')';
+    v.className='verdict '+(ok?'ok':'ng');
+    v.textContent=chosen==null?`正解は ${al}（未回答）`:ok?'正解！':`不正解　正解は ${al}`;
+    $('#qExpl').textContent=q.expl}
+  $('#prevBtn').disabled=Q.i===0;
+  $('#nextBtn').textContent=Q.i===Q.ids.length-1?(Q.exam&&!Q.review?'採点する':'おわる'):'次の問題 ›';
+  delete $('#nextBtn').dataset.c;
+  renderDots();
+}
+function renderDots(){
+  if(Q.ids.length>60){$('#dots').innerHTML='';return}
+  $('#dots').innerHTML=Q.ids.map((id,k)=>{const a=Q.ans[id];let c=k===Q.i?'cur ':'';
+    if(a!=null)c+=(Q.exam&&!Q.review)?'d-a':(a===DB[id].ans?'d-ok':'d-ng');
+    return `<button class="${c}" data-j="${k}" aria-label="${k+1}問目へ">${k+1}</button>`}).join('');
+}
+function answer(m){
+  const id=Q.ids[Q.i];if(Q.review)return;
+  if(!Q.exam&&Q.ans[id]!=null)return;
+  Q.ans[id]=m;
+  if(!Q.exam)record(id,m);
+  renderQ();
+  if(!Q.exam)$('#result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function record(id,m){const s=ST[id]||(ST[id]={});const ok=m===DB[id].ans;s.r=ok?'ok':'ng';s.t=(s.t||0)+1;if(!ok)s.w=(s.w||0)+1;save()}
+function finish(){
+  clearInterval(tick);
+  if(Q.exam&&!Q.review)for(const id of Q.ids)if(Q.ans[id]!=null)record(id,Q.ans[id]);
+  const ok=Q.ids.filter(id=>Q.ans[id]===DB[id].ans).length;const n=Q.ids.length;
+  $('#rTitle').textContent=Q.title;$('#rScore').textContent=`${ok} / ${n}`;
+  const need=Math.ceil(n*0.8),pass=ok>=need;
+  $('#rPass').innerHTML=Q.exam?`<span class="pass" style="background:${pass?'var(--ok)':'var(--ng)'}">${pass?'合格の目安に到達':'合格の目安に届かず'}</span>`:'';
+  const by={};for(const id of Q.ids){const f=DB[id].f;by[f]=by[f]||[0,0];by[f][1]++;if(Q.ans[id]===DB[id].ans)by[f][0]++}
+  $('#rByF').innerHTML=Object.keys(FIELD).filter(f=>by[f]).map(f=>`<div><span>${FIELD[f]}</span><span>${by[f][0]} / ${by[f][1]}</span></div>`).join('');
+  $('#rNote').textContent=(Q.exam?`二等学科試験の合格の目安は正答率80%程度（50問中${need}問）とされています。`:'')+'番号をタップすると、その問題の解説を見られます。';
+  $('#rList').innerHTML=Q.ids.map((id,k)=>{const a=Q.ans[id];const c=a==null?'':(a===DB[id].ans?'ok':'ng');return `<button class="${c}" data-k="${k}">${k+1}${a==null?'<br>未':''}</button>`}).join('');
+  $('#rWrong').classList.toggle('hidden',ok===n);
+  Q.review=true;show('resv');
+}
+let toastT;function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:9';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.book){curBook=t.dataset.book;filt='all';shuffle=false;renderBook();show('bookv');history.replaceState(null,'','#'+(curBook==='e'?'mogi':'drill'));return}
+  if(t.dataset.go==='home'){renderHome();show('home');document.documentElement.style.removeProperty('--acc');history.replaceState(null,'',location.pathname);return}
+  if(t.dataset.f){filt=t.dataset.f;renderBook();return}
+  if(t.dataset.t==='shuffle'){shuffle=!shuffle;renderBook();return}
+  if(t.dataset.u){const u=findUnit(t.dataset.u);start(pick(u.ids),`${BOOKS[curBook].name}｜${u.name}`);return}
+  if(t.dataset.x){const u=findUnit(t.dataset.x);start(u.ids,`${u.name}（本番形式）`,true);return}
+  if(t.dataset.m){answer(+t.dataset.m);return}
+  if(t.dataset.j!=null){Q.i=+t.dataset.j;renderQ();return}
+  if(t.dataset.k!=null){Q.i=+t.dataset.k;show('quiz');$('#timer').classList.add('hidden');renderQ();return}
+});
+$('#allBtn').onclick=()=>start(pick(allIds(curBook)),`${BOOKS[curBook].name}｜${FILTERS.find(f=>f[0]===filt)[1]}`);
+$('#resetBtn').onclick=()=>{const el=$('#resetBtn');if(el.dataset.c){for(const id of allIds(curBook))delete ST[id];save();delete el.dataset.c;el.textContent='この記録をリセット';renderBook();toast('リセットしました')}else{el.dataset.c=1;el.textContent='もう一度押すとリセットします'}};
+$('#prevBtn').onclick=()=>{if(Q.i>0){Q.i--;renderQ();window.scrollTo(0,0)}};
+$('#nextBtn').onclick=()=>{const b=$('#nextBtn');
+  if(Q.i<Q.ids.length-1){Q.i++;renderQ();window.scrollTo(0,0)}
+  else if(Q.exam&&!Q.review){const un=Q.ids.filter(id=>Q.ans[id]==null).length;if(un&&!b.dataset.c){b.dataset.c=1;b.textContent=`未回答${un}問。もう一度押すと採点`;return}finish()}
+  else finish()};
+$('#flagBtn').onclick=()=>{const id=Q.ids[Q.i];const s=ST[id]||(ST[id]={});s.f=!s.f;save();$('#flagBtn').setAttribute('aria-pressed',!!s.f)};
+$('#qBack').onclick=()=>{if(Q.exam&&!Q.review){const b=$('#qBack');if(!b.dataset.c){b.dataset.c=1;b.textContent='中断する？';setTimeout(()=>{delete b.dataset.c;b.textContent='‹ 戻る'},2500);return}delete b.dataset.c;b.textContent='‹ 戻る'}
+  clearInterval(tick);if(Q.review&&Q.exam){show('resv')}else{renderBook();show('bookv')}};
+$('#rBack').onclick=()=>{renderBook();show('bookv')};
+$('#rWrong').onclick=()=>{const w=Q.ids.filter(id=>Q.ans[id]!==DB[id].ans);Q={ids:w,i:0,title:Q.title+'｜見直し',exam:false,ans:Object.fromEntries(w.map(id=>[id,Q.ans[id]])),review:true};$('#timer').classList.add('hidden');$('#qTitle').textContent=Q.title;show('quiz');renderQ()};
+document.addEventListener('keydown',e=>{if($('#quiz').classList.contains('hidden'))return;
+  if(e.key==='ArrowRight')$('#nextBtn').click();else if(e.key==='ArrowLeft')$('#prevBtn').click();
+  else{const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key];if(m!=null)answer(m)}});
+
+renderHome();
+const h=location.hash.slice(1);if(h==='mogi'||h==='drill'){curBook=h==='mogi'?'e':'d';renderBook();show('bookv')}
+}
+</script>
+</body>
+</html>
