@@ -30,4 +30,4 @@ function viewRoad(root,id){const lk=liked(),w=WF(id)||WF(Object.entries(lk).sort
  const s=el(`<section class="find" style="--f:${w.color}"><h2>これからの道</h2><p>これは、たくさんある道の一つのれいです。とちゅうで別の道へ行っても、もどってもいいよ。成績だけで、なれる・なれないは決まりません。</p><label>見てみたい世界 <select>${opts(WORLD.map(x=>[x.id,plain(x.name)]),w.id)}</select></label><ol class="road">${st.map(([a,b],i)=>`<li class="${i?'':'now'}"><b>${a}</b><p>${i&&i<4?'つながる学習：':''}${ruby(b)}</p></li>`).join('')}</ol><p class="mute">学校や入試のしくみは、かわることがあります。進む前に、おうちの人や先生と公式の案内を見てください。</p></section>`);$('select',s).onchange=e=>go('road',e.target.value);root.append(s)}
 
 Mod.group('world','せかい発見',{order:3})
-;[['world','きょうの発見',viewWorld],['jobs','しごと図かん',viewJobs],['people','人ものがたり',viewPeople],['inquiry','たんきゅう',viewInquiry],['dream','夢ノート',viewDream],['road','これからの道',viewRoad]].forEach(([id,t,f],i)=>Mod.view(id,f,{group:'world',t,order:i+1}))
+;[['world','きょうの発見',viewWorld],['jobs','しごと図かん',viewJobs],['people','人ものがたり',viewPeople],['inquiry','たんきゅう',viewInquiry],['dream','夢ノート',viewDream],['road','これからの道',viewRoad]].forEach(([id,t,f],i)=>Mod.view(id,f,{group:'world',t,order:i?i+2:1}))

@@ -23,4 +23,4 @@ function viewFuture(root){
  const live=eventsAll().filter(e=>!expired(e)&&!S.plans.some(p=>p.id===e.id)),gr=S.settings.grade,ok=e=>gr>=(e.minGrade||1)&&gr<=(e.maxGrade||99)
  const ev=el(`<section><h2>体験をさがす</h2><p class="mute">日がすぎたものは、自動でかくれます。「要確認」は公式ページで見てね。</p></section>`);live.filter(ok).forEach(e=>ev.append(eventCard(e)));const later=live.filter(e=>(e.minGrade||1)>gr);if(later.length){const d=el('<details><summary>もう少し大きくなったら</summary></details>');later.forEach(e=>d.append(eventCard(e)));ev.append(d)}root.append(ev)}
 
-Mod.view('future',viewFuture,{group:'world',t:'体験',order:7})
+Mod.view('future',viewFuture,{group:'world',t:'体験',order:9})

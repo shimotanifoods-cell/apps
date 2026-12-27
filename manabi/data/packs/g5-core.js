@@ -614,7 +614,7 @@ PACKS.add({
    "ability": "基礎",
    "format": "choice",
    "use": "practice",
-   "prompt": "{底|そこ}{辺|へん}8cm、高さ9cmの三角形の{面積|めんせき}は？",
+   "prompt": "{底辺|ていへん}8cm、高さ9cmの三角形の{面積|めんせき}は？",
    "choices": [
     "36cm²",
     "72cm²",
@@ -636,7 +636,7 @@ PACKS.add({
    "ability": "基礎",
    "format": "choice",
    "use": "test",
-   "prompt": "{底|そこ}{辺|へん}14cm、高さ11cmの三角形の{面積|めんせき}は？",
+   "prompt": "{底辺|ていへん}14cm、高さ11cmの三角形の{面積|めんせき}は？",
    "choices": [
     "77cm²",
     "154cm²",
@@ -658,7 +658,7 @@ PACKS.add({
    "ability": "基礎",
    "format": "choice",
    "use": "practice",
-   "prompt": "{底|そこ}{辺|へん}10cm、高さ9cmの三角形の{面積|めんせき}は？",
+   "prompt": "{底辺|ていへん}10cm、高さ9cmの三角形の{面積|めんせき}は？",
    "choices": [
     "45cm²",
     "90cm²",
@@ -680,7 +680,7 @@ PACKS.add({
    "ability": "基礎",
    "format": "choice",
    "use": "practice",
-   "prompt": "{底|そこ}{辺|へん}10cm、高さ6cmの三角形の{面積|めんせき}は？",
+   "prompt": "{底辺|ていへん}10cm、高さ6cmの三角形の{面積|めんせき}は？",
    "choices": [
     "60cm²",
     "16cm²",

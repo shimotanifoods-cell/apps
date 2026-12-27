@@ -7,7 +7,7 @@ let DAYS=[] // 今えらんでいるコースの日
 // 教材パック。1ファイル=1パックで、学年や教科をいくつでも足せる
 const PACKS={list:[],errors:[],
  add(p){try{const bad=!/^[a-z0-9-]+$/.test(p?.id||'')?'idが正しくありません':this.list.some(x=>x.id===p.id)?'同じidのパックがあります':!/^\d+\.\d+\.\d+$/.test(p.version||'')?'versionが正しくありません':(p.items||[]).some(i=>ITEMS.some(j=>j.id===i.id))?'問題のidがほかのパックと重なっています':'';if(bad)throw Error(bad)
-   const g=x=>({grade:p.grade,...x,pack:p.id});this.list.push({id:p.id,name:p.name,version:p.version,grade:p.grade,count:(p.items||[]).length});(p.subjects||[]).forEach(addSubject);ITEMS.push(...(p.items||[]).map(g));STEPS.push(...(p.steps||[]).map(g));MEASURE.push(...(p.measure||[]).map(g));MISSIONS.push(...(p.missions||[]).map(g));COURSES.push(...(p.courses||[]).map(g))}
+   const g=x=>({grade:p.grade,...x,pack:p.id});this.list.push({id:p.id,name:p.name,version:p.version,grade:p.grade,count:(p.items||[]).length});(p.subjects||[]).forEach(addSubject);ITEMS.push(...(p.items||[]).map(g));STEPS.push(...(p.steps||[]).map(g));MEASURE.push(...(p.measure||[]).map(g));MISSIONS.push(...(p.missions||[]).map(g));for(const x of p.courses||[]){const b=x.extend&&COURSES.find(c=>c.id===x.extend);if(b){b.days.push(...x.days);b.name=x.name||b.name}else if(!x.extend)COURSES.push(g({...x,days:[...x.days]}))}}
   catch(e){this.errors.push((p?.name||p?.id||'教材')+'：'+e.message)}},
  useCourse(id){const c=COURSES.find(x=>x.id===id)||COURSES.filter(x=>x.grade<=S.settings.grade).at(-1)||COURSES[0];DAYS=c?.days||[];return c}}
 const addSubject=s=>{if(typeof s==='string'&&s.trim()&&s.length<=12&&!SUBJECTS.includes(s))SUBJECTS.push(s)}
