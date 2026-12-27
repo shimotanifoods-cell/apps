@@ -35,5 +35,5 @@ const Mat={
  lastSeen(id){let d='';for(const l of S.log)if(l.qid===id&&l.date>d)d=l.date;return d},
  // まちがえた問題と同じ力の「べつの問題」。まだ見ていないものを先に。
  another(r){const used=new Set(S.reviews.map(x=>x.qid).filter(Boolean));const c=this.live().filter(i=>i.use!=='test'&&i.id!==r.from&&i.subject===r.subject&&i.skills.includes(r.skill))
-  const g=this.item(r.from)?.grade||3,key=i=>[(i.grade||3)===g?0:1,this.lastSeen(i.id),used.has(i.id)?1:0,i.use==='day'?1:0,i.use==='day'?String(99-(+i.id.slice(1,3)||0)).padStart(2,'0'):i.id].join('|');return c.sort((a,b)=>key(a)<key(b)?-1:1)[0]}
+  const g=this.item(r.from)?.grade||3,lv=Adapt.target(r.subject,r.skill,g),key=i=>[(i.grade||3)===g?0:1,this.lastSeen(i.id),used.has(i.id)?1:0,Math.round(Math.abs((i.level||1)-lv)),i.use==='day'?1:0,i.use==='day'?String(99-(+i.id.slice(1,3)||0)).padStart(2,'0'):i.id].join('|');return c.sort((a,b)=>key(a)<key(b)?-1:1)[0]}
 }

@@ -12,17 +12,18 @@ function qcard(q,{mode,n,rephrase,onDone}={}){
  const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n?n+'　':''}${esc(q.subject)}・${esc(q.skills[0])}</div><p class="prompt">${ruby(q.prompt)}</p>
  ${rephrase?'<div class="say"><label>先に、何を聞かれているか、自分のことばで書こう。声に出すだけでもいいよ。<textarea class="re"></textarea></label></div>':''}
  <div class="choices">${q.choices.map((t,i)=>`<button data-i="${i}">${ruby(t)}</button>`).join('')}</div>
- <div class="row" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.voice?'<button class="small vo">声で聞く</button>':''}</div><div class="out" role="status"></div></div>`)
+ <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.voice?'<button class="small vo">声で聞く</button>':''}</div><div class="out" role="status"></div></div>`)
  const out=$('.out',c);let log=null,hint=false
- $('.hintb',c).onclick=()=>{hint=true;if(!log?.ok&&!c.dataset.done)out.innerHTML=Teach.say(q,ruby(q.hint))}
+ $('.hintb',c).onclick=()=>{hint=true;if(!log?.ok&&!c.dataset.done)out.innerHTML=Teach.say(q,ruby(q.hint),'ask')}
+ $('.hintb',c).after(Tutor.button(q,c,()=>hint=true))
  $('.vo',c)?.addEventListener('click',()=>speakJa(q.prompt+'。'+(c.dataset.done?q.why:q.choices.join('。'))))
  $('.talk',c)?.addEventListener('click',()=>speak(q.en,out))
  $$('.choices button',c).forEach(b=>b.onclick=()=>{
   const i=+b.dataset.i,ok=i===q.answer
   if(!log)log=record(q,i,ok,mode,{hint,note:$('.re',c)?.value||''});else log.tries++
   if(!ok){b.disabled=true;b.classList.add('wrong');out.innerHTML=Teach.say(q,'もう一度考えよう。'+ruby(q.hint))}
-  else{c.dataset.done=1;log.solved=true;b.classList.add('right');$$('.choices button',c).forEach(x=>x.disabled=true);$('.hintb',c).disabled=true
-   out.innerHTML=Teach.say(q,'○ '+(log.tries>1?'あきらめずに見つけたね。':'')+ruby(q.why),true)+(log.ok?'':causeSelect(log));bindCauses(out);const re=$('.re',c)?.value;if(re)log.note=re;onDone?.(log);const rw=Game.question(q,log,mode);FX.show(rw,b,out);FX.ok();FX.burst(b);const dd=allDays().find(x=>x.items.includes(q.id));if(dd)FX.show(Game.day(dd),null,out)}
+  else{c.dataset.done=1;log.solved=true;b.classList.add('right');$$('.choices button',c).forEach(x=>x.disabled=true);$('.hintb',c).disabled=$('.ask',c).disabled=true
+   out.innerHTML=Teach.say(q,'○ '+(log.tries>1?'あきらめずに見つけたね。':'')+ruby(q.why),true)+(log.ok?'':causeSelect(log));bindCauses(out);const re=$('.re',c)?.value;if(re)log.note=re;onDone?.(log);const rw=Game.question(q,log,mode);FX.show(rw,b,out);Adapt.answered(log,out);FX.ok();FX.burst(b);const dd=allDays().find(x=>x.items.includes(q.id));if(dd)FX.show(Game.day(dd),null,out)}
   Store.save('log')})
  return c}
 
@@ -55,7 +56,7 @@ function quick(root,d,due){const s=el('<section><h2>5分コース</h2><p class="
 function longCourse(root){const L=STEPS.filter(x=>Study.in(x));if(!L.length)return;const n=L.find(x=>!stepDone(x.id))||[...L].sort((a,b)=>stepDone(a.id).date<stepDone(b.id).date?-1:1)[0],s=el('<section><h2>ここで、ひと休み</h2><p>立って、遠くを20秒見よう。水も飲んでね。つかれていたら、今日はここまででいいよ。</p><button class="main">つづける：文章題を五つに分ける</button></section>');$('button',s).onclick=()=>{const b=el('<div></div>');runStep(b,n);s.replaceWith(b)};root.append(s)}
 function viewSubjects(root,sub){Study.bar(root,()=>go('subjects'));const have=SUBJECTS.filter(x=>Mat.live().some(q=>q.subject===x&&q.use==='practice'&&Study.in(q)));sub=have.includes(sub)?sub:have[0]||SUBJECTS[0]
  root.append(el(`<div class="row" style="margin-bottom:14px">${have.map(x=>`<button class="${x===sub?'on':''}" data-s="${x}">${x}</button>`).join('')}</div>`));$$('[data-s]',root).forEach(b=>b.onclick=()=>go('subjects',b.dataset.s))
- const list=Mat.live().filter(q=>q.use==='practice'&&q.subject===sub&&Study.in(q)).map(q=>[q,Mat.lastSeen(q.id)]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)
+ const list=Adapt.sort(Mat.live().filter(q=>q.use==='practice'&&q.subject===sub&&Study.in(q)).map(q=>[q,Mat.lastSeen(q.id)]));
  const s=el(`<section><h2>${sub}</h2><p class="mute">答えをえらんだら、理由を声に出してみよう。まだやっていない問題が先に出るよ。</p></section>`)
  if(!list.length)s.append(el('<p>この教科の問題は、今はお休み中です。おうちの人の画面でえらべます。</p>'))
  let shown=0;const more=el('<button class="full">もっと見る</button>'),add=()=>{list.slice(shown,shown+5).forEach(([q],i)=>s.insertBefore(qcard(q,{mode:'practice',n:shown+i+1}),more));shown+=5;more.hidden=shown>=list.length};s.append(more);more.onclick=add;add();root.append(s)}
@@ -96,7 +97,7 @@ const phead=(t,id)=>`<div class="phead"><h1>${t}</h1><span>${esc(id)}　　　�
 const paperMission=i=>{const w=MISSIONS[i];return phead(ruby(w.title),'ミッション '+w.id)+[['読む','read','聞かれたこと・答え',56],['ためす','try','よそうと、けっか',64],['つたえる','tell','絵やことばで',70]].map(([a,k,b,h])=>`<h2>${a}</h2><p>${ruby(w[k])}</p>${box(b,h)}`).join('')}
 const paperDay=i=>{const d=DAYS[i];return phead('第'+(i+1)+'日',d.id)+d.items.map(Mat.item,Mat).filter(q=>q&&!S.off[q.id]).map((q,n)=>{const story=q.skills[0]==='文章題';return`<div class="pq"><p><b>${n+1}</b>　${ruby(q.prompt)}</p>${q.subject==='算数'?'':`<p class="ch">${q.choices.map((c,i)=>'アイウエオカ'[i]+'　'+ruby(c)).join('<br>')}</p>`}${story?`<div class="grid">${box('だれが・何を・どれだけ・何を聞かれた？',32)}${box('図',32)}${box('しき',18)}${box('答え（単位も）',18)}</div>`:q.skills[0]==='読解'?box('答えと、手がかりになったことば',24):q.skills[0]==='単位'?`<div class="grid">${box('しき・図',26)}${box('答え（単位も）',26)}</div>`:box('答えと、このことばを使った文',20)}</div>`}).join('')+`<h2>画面をはなれて　${ruby(d.title)}</h2><p>${ruby(d.task)}</p>${box('やってみて、分かったこと（絵でもいいよ）',44)}<p class="self">見直し　□ 聞かれたことに答えた　□ 単位を書いた　□ 理由を話した</p>`}
 function setPaper(html){$('#paper').innerHTML=html}
-function printPaper(html){setPaper(html);window.print()}
+function printPaper(html){setPaper(html);if(isIOS()&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))tell('印刷の画面が出ない時は、Safariで同じページを開いて印刷してください。').then(()=>window.print());else window.print()}
 
 Mod.group('today','きょう',{order:1});Mod.group('learn','まなぶ',{order:2})
 Mod.view('today',viewToday,{group:'today'});Mod.view('subjects',viewSubjects,{group:'learn',t:'教科別',order:1});Mod.view('mission',viewMission,{group:'learn',t:'ミッション',order:4});Mod.view('test',viewTest,{group:'learn',t:'テスト',order:5})

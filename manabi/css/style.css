@@ -105,3 +105,9 @@ td:first-child{min-width:6em}
 /* 落ち着いた画面 */
 .mono{--ink:#1d2733;--green:#234a72;--soft:#e8eef5;--line:#c6d0db;--bg:#f5f7f9;--sakura:#8a4560;--sakura-soft:#eef3f8;--sun:#f1f4f7;--mute:#55636f;font-family:"Hiragino Sans","Yu Gothic UI","BIZ UDPGothic",system-ui,sans-serif;font-size:16px;line-height:1.8}
 .mono section{border-radius:8px;border:1px solid var(--line)}.mono button,.mono select,.mono input,.mono textarea,.mono .say{border-radius:6px}.mono h1{font-size:20px}.mono .q .prompt,.mono .story{font-size:17px}
+/* iPhone */
+#app{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.toast{top:calc(10px + env(safe-area-inset-top))}
+select,input,textarea{font-size:max(16px,1em)}button,label,summary,a{touch-action:manipulation}button{-webkit-tap-highlight-color:transparent}
+canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#fresh:not([hidden]),#rest:not([hidden]){display:block;margin-bottom:14px}

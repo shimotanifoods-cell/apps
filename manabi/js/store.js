@@ -1,7 +1,7 @@
 // 保存（IndexedDB）。1項目=1キー。学習の記録(log)だけは月ごとに分け、何年分でも軽く保存する。
 'use strict'
 const APP_ID='manabi-note',SCHEMA=2
-const DEFAULTS={settings:{name:'',ruby:true,wide:false,grade:3,study:0,courseId:'',subjects:[],style:'rpg',sound:true,voice:false,motion:true,course:15,ai:{provider:'',consent:''}},log:[],reviews:[],tests:[],days:{},notes:{},goals:[],plans:[],events:[],custom:{},off:{},undo:[],books:[],ability:[],game:{},world:{},interest:[],dreams:[],can:[],steplog:[],measure:[],sources:[],profile:{grades:[]},meta:{}}
+const DEFAULTS={settings:{name:'',ruby:true,wide:false,grade:3,study:0,courseId:'',subjects:[],style:'rpg',sound:true,voice:false,motion:true,course:15,adapt:'auto',ai:{provider:'',consent:''}},log:[],reviews:[],tests:[],days:{},notes:{},goals:[],plans:[],events:[],custom:{},off:{},undo:[],books:[],ability:[],game:{},world:{},interest:[],dreams:[],can:[],steplog:[],measure:[],sources:[],profile:{grades:[]},meta:{}}
 const clone=o=>JSON.parse(JSON.stringify(o))
 // 記録の形を変える時は、ここに足す。前の形の記録（端末内・書き出したファイル）は必ずここを通る
 const MIGRATIONS=[

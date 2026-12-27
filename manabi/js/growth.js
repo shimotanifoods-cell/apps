@@ -1,9 +1,9 @@
 // あゆみ：進級しても続く記録を、学年ごとに見る
 'use strict'
 function periods(){const g=S.profile.grades.map((x,i,a)=>({...x,to:a[i+1]?.date||'9999'})),f=g[0];if(f)f.date='';return g}
-function advance(to){if(to===S.settings.grade)return;const g=S.profile.grades,t=today();if(g.at(-1)?.date===t)g.at(-1).grade=to;else g.push({grade:to,date:t});S.settings.grade=to;S.settings.study=0;return Store.save('settings','profile')}
+function advance(to){if(to===S.settings.grade)return;const g=S.profile.grades,t=today();if(g.at(-1)?.date===t)g.at(-1).grade=to;else g.push({grade:to,date:t});if(to>S.settings.grade)GAME.items.filter(i=>i.how==='grade').forEach(i=>Game.give(i.id));S.settings.grade=to;S.settings.study=0;return Store.save('settings','profile','game')}
 function viewGrowth(root){const P=periods(),inP=p=>x=>(x.date||'')>=p.date&&(x.date||'')<p.to
  const s=el('<section><h2>学年ごとのあゆみ</h2><p class="mute">学年がかわっても、前の記録はずっとのこります。くらべる相手は、昔の自分です。</p></section>');[...P].reverse().forEach((p,i)=>{const f=inP(p),L=S.log.filter(f),n=new Set(L.filter(l=>l.ok||l.solved||l.tries>1).map(l=>l.qid)).size,j=(S.game.journal||[]).filter(x=>x.ok&&f({date:x.ok})),c=S.can.filter(x=>x.ok&&f({date:x.ok})),d=S.dreams.filter(f),it=[...new Set(S.interest.filter(f).filter(x=>x.feel==='もっと知りたい').map(x=>WORLD.find(w=>w.id===x.field)).filter(Boolean))]
   s.append(el(`<details class="item" ${i?'':'open'}><summary>${gradeName(p.grade)}　<span class="mute">${p.date?jd(p.date)+'から':'はじめから'}</span></summary><dl class="facts big"><dt>といた問題</dt><dd>${n}問（学習した日 ${new Set(L.map(l=>l.date)).size}日）</dd><dt>やったこと</dt><dd>${j.length}こ</dd><dt>できるようになった</dt><dd>${c.length?c.slice(-8).map(x=>esc(x.text)).join('、'):'まだ書いていないよ'}</dd><dt>もっと知りたい世界</dt><dd>${it.map(w=>ruby(w.name)).join('、')||'まだ書いていないよ'}</dd><dt>夢や気持ち</dt><dd>${d.slice(-5).map(x=>esc(x.text)).join('<br>')||'まだ書いていないよ'}</dd></dl></details>`))});root.append(s)
  Media.all().then(a=>{a=a.filter(o=>o.kind!=='source');if(!a.length)return;const x=el(`<section><h2>作品の足あと</h2><p>${a.length}この作品があるよ。一番はじめは ${jd(a.map(o=>o.date).sort()[0])}。</p><button>作品だなを見る</button></section>`);$('button',x).onclick=()=>go('works');root.append(x)}).catch(()=>{})}
-Mod.view('growth',viewGrowth,{group:'note',t:'あゆみ',order:4})
+Mod.view('growth',viewGrowth,{group:'note',t:'あゆみ',order:5})

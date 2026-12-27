@@ -2,7 +2,7 @@
 'use strict'
 const ABIL={基礎:'短い計算や、ことばを一問。',思考:'「どうしてそう思った？」と理由を聞く問題を一問。',応用:'習ったことを、家の物で使う一問（例：コップの水を分ける）。',適応:'前にできた問題の、数や条件を一つかえて。',創造:'自分で問題を一つ作ってもらう。',伝達:'絵を使わず、ことばだけで説明してもらう。'},STAGES=['支援あり','自力','条件変更','説明','独自案']
 function viewParent(root,arg='log'){const[tab,sub]=Array.isArray(arg)?arg:[arg],T=[...Mod.tabs].sort((a,b)=>a.order-b.order),t=T.find(x=>x.id===tab)||T[0];root.append(el(`<div class="row" style="margin-bottom:14px">${T.map(x=>`<button class="small ${x===t?'on':''}" data-t="${x.id}">${x.t}</button>`).join('')}</div>`));$$('[data-t]',root).forEach(b=>b.onclick=()=>go('parent',b.dataset.t));Mod.run(t.fn,root,sub,t.id)}
-function pLog(root){
+function pLog(root){Adapt.panel(root)
  const by={};S.log.forEach(l=>{const k=l.subject+'・'+l.skill,b=by[k]??={n:0,self:0,help:0,no:0,last:''};b.n++;l.ok?l.hint?b.help++:b.self++:b.no++;if(l.date>b.last)b.last=l.date})
  const cc={};S.log.filter(l=>l.cause).forEach(l=>cc[l.cause]=(cc[l.cause]||0)+1);const top=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0]
  root.append(el(`<section><h2>単元ごとのようす</h2>${S.log.length?`<div class="scroll"><table><tr><th>単元</th><th>自力で正解</th><th>ヒントあり</th><th>まよった</th><th>最後の日</th></tr>${Object.entries(by).map(([k,b])=>`<tr><td>${esc(k)}</td><td>${b.self}</td><td>${b.help}</td><td>${b.no}</td><td>${jd(b.last)}</td></tr>`).join('')}</table></div>`:'<p>まだ記録はありません。「きょう」の問題をとくと、ここにたまります。</p>'}${top?`<p class="say">まよった理由で多いのは「${esc(top[0])}」（${top[1]}回）です。${top[0]==='読みちがい'?'次の復習では、条件を自分の言葉で言いかえる欄を先に出します。':'次の復習で、別の問題を出します。'}</p>`:''}<p class="mute">これから出る復習：${S.reviews.filter(r=>!r.done).length}問</p></section>`))

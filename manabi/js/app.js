@@ -10,7 +10,8 @@ Store.onReload=()=>{begin();go(page)} // べつのタブで記録が変わった
 ;(async()=>{
  $('#parent').onclick=()=>go('parent')
  await Store.open();await Store.migrate();begin();go('today')
- if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})
+ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#fresh').hidden=false});$('#fresh button').onclick=()=>location.reload()}
+ navigator.storage?.persist?.().catch(()=>{})
  // 長く使いすぎないための声かけ（画面を見ている時間だけ数える）
  let min=0;setInterval(()=>{if(document.hidden)return;if(++min%GAME.rules.restMinutes===0)$('#rest').hidden=false},60000);$('#rest button').onclick=()=>$('#rest').hidden=true
  document.body.dataset.ready=1

@@ -59,5 +59,5 @@ const FX={ac:null,
 }
 // 先生のふきだし
 const Teach={who:q=>GAME.teachers[GAME.bySubject[q.subject]]||GAME.teachers.haka,
- say(q,html,good,t=this.who(q)){if(!Game.on())return`<div class="say ${good?'good':''}">${html}</div>`;return`<div class="teach">${Art.teacher(t.art)}<div class="say ${good?'good':''}"><b>${esc(t.name)}「${esc(good?t.ok:t.ng)}」</b><br>${html}</div></div>`}}
+ say(q,html,good,t=this.who(q)){if(!Game.on())return`<div class="say ${good===true?'good':''}">${html}</div>`;return`<div class="teach">${Art.teacher(t.art)}<div class="say ${good===true?'good':''}"><b>${esc(t.name)}「${esc(good==='ask'?'いっしょに考えよう。':good?t.ok:t.ng)}」</b><br>${html}</div></div>`}}
 function speakJa(text){try{const u=new SpeechSynthesisUtterance(plain(text));u.lang='ja-JP';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
