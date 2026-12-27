@@ -1,0 +1,67 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>まなび帖　練習帖</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#223f40;font:17px/1.8 sans-serif}main{max-width:700px;margin:auto;padding:18px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}header{font-weight:bold;letter-spacing:2px}article{background:white;border-radius:22px;padding:22px;margin:14px 0}button,select,summary,input{font:inherit;cursor:pointer;max-width:100%}button,select{padding:10px 14px;border:none;border-radius:14px;background:#e3efeb;color:#194f49;font-weight:bold;margin:3px 0}button.primary{background:#14665d;color:white}h1{font-size:25px;line-height:1.45;margin:8px 0}h2{font-size:19px}small{color:#596f6b}p{white-space:pre-line}#options button{display:block;width:100%;text-align:left;margin:8px auto}#result,#feedback{color:#ae3445;font-weight:bold}aside{padding:14px;background:#fff1e9;border-radius:14px}canvas,img,textarea,audio{width:100%}canvas{touch-action:none;background:repeating-linear-gradient(white 0 31px,#dae4e3 31px 32px);border:1px solid #bed1cc}textarea{font:inherit}#paper{display:none}summary{padding:10px 0;font-weight:bold}#progress{height:5px;background:#e4dcd3;margin-top:14px}#bar{height:100%;background:#cb7486}
+@page{size:A4;margin:16mm}@media print{main{display:none}#paper{display:block}body{background:white;color:black;font-size:13pt}section{border-bottom:1px solid;height:46mm;break-inside:avoid}}
+</style>
+<main><header><a href="index.html" style="color:#14665d">← まなび帖へもどる</a><button onclick="print()">A4で印刷</button></header>
+<nav><select id="menu" aria-label="学習の単元"></select><small id="count"></small></nav><div id="progress"><div id="bar"></div></div>
+<article><small id="tag"></small><h1 id="heading"></h1><p id="story"></p><b id="query"></b><div id="options"></div>
+<details id="help"><summary>ヒントをもらう</summary><span id="hint"></span></details>
+<p id="result" aria-live="polite"></p><aside><b>紙とえんぴつで やってみよう</b><p id="task"></p></aside>
+<details><summary>画面に字や絵をかく</summary><canvas width=900 height=480></canvas><button onclick="clearPad()">消す</button> <button onclick="savePad()">絵を保存</button></details>
+<details><summary>写真を見ながら答え合わせ・質問</summary>
+<input type=file id="photo" accept="image/*"><img id="preview" alt="" hidden>
+<button onclick="removePhoto()">写真を外す</button><button onclick="showAnswer()">お手本を見る</button>
+<p id="model"></p><textarea id="ask" placeholder="どこがわからなかった？"></textarea>
+<small>AIは保護者用サーバーの設定が必要です。名前や顔を写さないでね。</small><br><button onclick="consult()">保護者とAIに聞く</button><p id="feedback"></p></details>
+<details><summary>英語で話す・体を動かす</summary><p id="phrase"></p><button onclick="listen()">英語を聞く</button> <button id="mic" onclick="recordVoice()">録音する</button><audio controls hidden></audio><p id="msg"></p>家の人とその場で足ぶみ。まずは英語で１から10まで数えよう。つかれたら休もう。</details></article>
+<nav><button onclick="go(-1)">前へ</button><button onclick="review()">まちがい直し</button><button class=primary onclick="go(1)">次の問題 →</button></nav>
+<small>ここでの正解数は、画面を閉じると消えます。絵は問題を変える前に保存してね。</small></main><div id="paper"></div>
+<script>
+const lessons=[
+['文章題','何を聞かれたかな？','赤いリボンは18cm。青いリボンは赤いリボンより6cm短いです。青いリボンは何cmですか。','答えにするのは？',['赤の長さ','青の長さ','２本の合計'],1,'最後の一文を読もう。','青の長さだね。赤より短いので、18−6＝12cm。','赤と青を線でかこう。短い分はどこ？','Blue is shorter.'],
+['定規','はしが欠けた定規','線の左は定規の3cm、右は11cmの目もりにあります。','線の長さは？',['11cm','14cm','8cm'],2,'3から4までで1cm。すき間を数えよう。','11−3＝8cm。右の数字は終わりの場所だよ。','定規の2cmから8cm分の線を引こう。終わりは何cm？','It is eight centimeters long.','10cmの目もりで終わるよ。'],
+['かさ','水はあとどれだけ？','1Lのボトルに水が600mL入っています。','いっぱいにするにはあと何mL？',['400mL','600mL','1600mL'],0,'1Lは1000mL。','1000−600＝400mL。「あと」は空いている分だよ。','ボトルを絵にして水の部分に色をぬろう。計量カップがあれば家の人と確かめよう。','I need more water.'],
+['ことわざ','急がば回れ','近道は水たまりで通りにくい。少し遠い道は歩きやすい。','「急がば回れ」に合うのは？',['歩きやすい道を選ぶ','水たまりに走りこむ'],0,'確実に着くにはどうする？','急ぐときほど、安全で確実な方法がよいという意味だよ。','ことわざを一度書き、２つの道を絵で説明しよう。','Take the safe path.'],
+['四字熟語','一石二鳥（いっせきにちょう）','歩きながら英語で数えたら、運動と英語の練習ができました。','どんな意味？',['同じことを２回する','１つのことで２つのよいことがある'],1,'よかったことはいくつ？','歩くことと英語の練習。２つのよいことがあったね。','一石二鳥と書き、空手のけいこでの例を考えよう。','I can count in English.'],
+['読解','小さな目じるし','さきは、空手のけいこのあと、同じ白いくつが二足ならんでいて、まよいました。次の日、さきは自分のくつに赤い糸をつけました。','糸をつけたのはなぜ？',['くつを小さくするため','自分のくつを見分けるため'],1,'前の日に何にこまった？','同じ白いくつでまよったからだね。前の日のできごとが手がかりだよ。','糸がないときはどうする？ 絵か文で家の人に伝えよう。','These are my shoes.'],
+['単位','どちらが長い？','ひもは1m、リボンは95cmです。','ひもは何cm長い？',['5cm','94cm','195cm'],0,'1mをcmにしよう。','100−95＝5cm。単位をそろえるとくらべられるよ。','身近な物の長さを予想し、定規で確かめよう。','One meter is longer.'],
+['ことわざ','ちりも積もれば山となる','毎日２ページずつ読み、10日で20ページ読みました。','どんな教え？',['小さなことも重なると大きくなる','山では本が読めない'],0,'１日と10日をくらべよう。','少しずつでも続けると大きな結果になるよ。','ことわざを書き、１週間で読めるページ数を計算しよう。','I read every day.','２×７＝14ページ。'],
+['四字熟語','試行錯誤（しこうさくご）','紙の塔がたおれたので、折り方を変えて何度もためしました。','何をしたのかな？',['すぐにあきらめた','ためして直すことをくり返した'],1,'たおれたあとに何を変えたかな？','やってみて、うまくいかないところを直しながら方法を探すことだよ。','四字熟語を書こう。紙を立てる方法を２つためして絵にしよう。','Let’s try again.'],
+['文章題','同じ数字でも？','青いリボンは18cm。青は赤より6cm短いです。','赤は何cm？',['12cm','24cm','6cm'],1,'長いのは何色？','赤の方が長いので18＋6＝24cm。「短い」だけで引き算と決めないでね。','２本を線でかいて、最初の問題とのちがいを話そう。','Red is longer.']
+]
+const $=s=>document.querySelector(s),el=s=>$('#'+s),marks=new Map(),pad=$('canvas'),ctx=pad.getContext('2d')
+let i=0,rec,url
+lessons.forEach((l,n)=>el('menu').add(new Option((n+1)+'　'+l[0],n)))
+el('menu').onchange=e=>{i=+e.target.value;render()}
+function stats(){el('count').textContent=marks.size+' / '+lessons.length+' 問に正解';el('bar').style.width=marks.size*10+'%'}
+function render(){
+const [tag,title,text,q,opts,a,h,why,t,en]=lessons[i]
+el('menu').value=i
+for(const [key,val] of Object.entries({tag,heading:title,story:text,query:q,hint:h,task:t,phrase:en,result:'',model:'',msg:''}))el(key).textContent=val
+document.querySelectorAll('details').forEach(d=>d.open=false)
+el('ask').value='';removePhoto();clearPad();el('options').replaceChildren()
+opts.forEach((o,k)=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(k===a){marks.set(i,true);wrong.delete(i);el('result').textContent='○ 正解！ '+why}else{marks.delete(i);wrong.add(i);el('result').textContent='もう一度。'+h}stats()};el('options').append(b)})
+el('paper').innerHTML='<h2>まなび帖　'+(i+1)+'　'+title+'　　　月　　日</h2><p>'+text+' '+q+'</p><section>答えと考え方</section><section>'+t+'</section><section>絵や図でかいてみよう</section><section>家の人にどう説明する？</section>'+en
+stats();scrollTo(0,0)}
+const wrong=new Set()
+function review(){if(!wrong.size)return alert('まだまちがえた問題はないよ。');i=wrong.values().next().value;wrong.delete(i);wrong.add(i);render()}
+function go(n){i=(i+n+lessons.length)%lessons.length;render()}
+function showAnswer(){let l=lessons[i];el('model').textContent=l[4][l[5]]+'　'+l[7]+' '+(l[10]||'')}
+function clearPad(){ctx.clearRect(0,0,900,480)}
+function draw(e,start){let r=pad.getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*480/r.height;if(start){pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(x,y)}ctx.lineWidth=5;ctx.lineCap='round';ctx.lineTo(x,y);ctx.stroke()}
+pad.onpointerdown=e=>draw(e,true);pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))draw(e,false)}
+function savePad(){let a=document.createElement('a');a.href=pad.toDataURL();a.download='art.png';a.click()}
+function removePhoto(){URL.revokeObjectURL(url);el('photo').value='';el('preview').hidden=true;el('preview').removeAttribute('src');el('feedback').textContent=''}
+el('photo').onchange=e=>{if(e.target.files.length){URL.revokeObjectURL(url);el('preview').src=url=URL.createObjectURL(e.target.files[0]);el('preview').hidden=false}}
+function listen(){try{let u=new SpeechSynthesisUtterance(lessons[i][9]);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch{el('msg').textContent='読み上げに対応していません'}}
+async function recordVoice(){if(rec?.state==='recording'){rec.stop();return}try{let s=await navigator.mediaDevices.getUserMedia({audio:true}),r=rec=new MediaRecorder(s),chunks=[];r.ondataavailable=e=>chunks.push(e.data);r.onstop=()=>{s.getTracks().forEach(t=>t.stop());let a=$('audio');a.src=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.hidden=false;el('mic').textContent='録音する'};r.start();el('mic').textContent='止めて聞く';setTimeout(()=>{if(r.state==='recording')r.stop()},15000)}catch{el('msg').textContent='マイクの許可と対応ブラウザが必要です。'}}
+async function consult(){
+let out=el('feedback'),img=el('preview'),n=i
+if(location.protocol==='file:'){out.textContent='AI未接続です。お手本を見るボタンで確認してね。';return}
+if(!confirm('保護者の方へ。問題・質問と選択中の写真をAnthropic APIに送信します。利用料がかかる場合があります。送りますか？'))return
+try{let photo='';if(!img.hidden){await img.decode();let c=document.createElement('canvas'),f=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=img.naturalWidth*f;c.height=img.naturalHeight*f;c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.85).split(',')[1]}
+out.textContent='確認中…';let res=await fetch('/teacher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lesson:lessons[n],question:el('ask').value,photo})});if(!res.ok)throw Error();let v=await res.text();if(n===i)out.textContent=v}catch{if(n===i)out.textContent='AIにつながりません。保護者に設定を確認してもらってね。'}}
+if(location.port==='8765')document.querySelector('header a').hidden=true
+render()
+</script></html>
