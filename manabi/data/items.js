@@ -16,7 +16,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「ので」の前を読もう。",
   "why": "「雨がやんだので」が理由だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-002",
@@ -35,7 +38,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "ころんでも、また起きるんだね。",
   "why": "「七転八起」は、何度しっぱいしても立ち上がることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-003",
@@ -54,7 +60,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "短いのは青。たす？ ひく？",
   "why": "18−5＝13cmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-004",
@@ -73,7 +82,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "1Lは何mL？",
   "why": "1000−250＝750mLだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-005",
@@ -92,7 +104,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "くらべたいのは、朝と昼だね。",
   "why": "かえるのは見る時こくだけ。ぼうと場所は同じにするよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-006",
@@ -111,7 +126,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "ねん土をとったり、足したりしたかな？",
   "why": "ねん土はへっていないから、重さは同じだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-007",
@@ -130,7 +148,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "北を向いて、右手をのばしてみよう。",
   "why": "北を向くと、右手が東だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-008",
@@ -149,7 +170,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "買う人の立場で考えよう。",
   "why": "しゅるいごとなら、ほしい物が見つけやすいね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-009",
@@ -169,7 +193,10 @@ window.ITEMS = [
   "hint": "long の意味は？",
   "why": "long は長さ、How long で長さを聞くよ。",
   "en": "How long is it?",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v02-010",
@@ -189,7 +216,10 @@ window.ITEMS = [
   "hint": "left と right、どちらが左？",
   "why": "left は左だよ。",
   "en": "Turn left.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-001",
@@ -209,7 +239,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "{最後|さいご}の一文を読もう。",
   "why": "青の長さだね。赤より短いので、18−6＝12cm。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-002",
@@ -229,7 +262,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "3から4までで1cm。すき間を数えよう。",
   "why": "11−3＝8cm。右の数字は終わりの場所だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-003",
@@ -249,7 +285,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "1Lは1000mL。",
   "why": "1000−600＝400mL。「あと」は空いている分だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-004",
@@ -268,7 +307,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "{確実|かくじつ}に着くにはどうする？",
   "why": "急ぐときほど、安全で{確実|かくじつ}な{方法|ほうほう}がよいという意味だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-005",
@@ -287,7 +329,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "よかったことはいくつ？",
   "why": "歩くことと{英語|えいご}の練習。２つのよいことがあったね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-006",
@@ -306,7 +351,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "前の日に何にこまった？",
   "why": "同じ白いくつでまよったからだね。前の日のできごとが手がかりだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-007",
@@ -326,7 +374,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "1mをcmにしよう。",
   "why": "100−95＝5cm。{単位|たんい}をそろえるとくらべられるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-008",
@@ -345,7 +396,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "１日と10日をくらべよう。",
   "why": "少しずつでも{続|つづ}けると大きな{結果|けっか}になるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-009",
@@ -364,7 +418,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "たおれたあとに何を{変|か}えたかな？",
   "why": "やってみて、うまくいかないところを直しながら{方法|ほうほう}を{探|さが}すことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "v01-010",
@@ -384,7 +441,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "長いのは何色？",
   "why": "赤の方が長いので18＋6＝24cm。「短い」だけで引き算と決めないでね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-001",
@@ -404,7 +464,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "電気は、ぐるっと回るよ。",
   "why": "電気の通り道が一つのわになると、明かりがつくよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-002",
@@ -424,7 +487,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "金ぞくの中でも、つくものは決まっているよ。",
   "why": "鉄はじしゃくにつくよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-003",
@@ -444,7 +510,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "光をさえぎると、どこが暗い？",
   "why": "光がさえぎられた、反対がわにできるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-004",
@@ -464,7 +533,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "バッタやアリを思い出そう。",
   "why": "こん虫のあしは6本で、むねについているよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-005",
@@ -484,7 +556,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "土の中にあるのは？",
   "why": "根から水をとり入れるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-006",
@@ -504,7 +579,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "たいこの上にすなをのせたら？",
   "why": "音が大きいほど、ふるえも大きいよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-007",
@@ -524,7 +602,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "元にもどろうとする力は、どちらが強い？",
   "why": "長くのばすほど、もどろうとする力が強いよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "sci-008",
@@ -544,7 +625,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "太陽の光は何をあたためる？",
   "why": "日光が当たると、地面があたたまるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-001",
@@ -564,7 +648,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "文字だけだと、どうなる？",
   "why": "記号なら、せまい場所でもすぐ分かるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-002",
@@ -584,7 +671,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "消ぼうしゃをよぶ番号だよ。",
   "why": "火事ときゅうきゅうは119。じけんやじこのけいさつは110だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-003",
@@ -604,7 +694,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "買う人は、何を知りたい？",
   "why": "{産地|さんち}は、買う人がえらぶときの手がかりになるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-004",
@@ -624,7 +717,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "使う人の立場で考えよう。",
   "why": "だれもが買い物しやすいようにする{工夫|くふう}だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-005",
@@ -644,7 +740,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "反対から見てみよう。",
   "why": "東の反対は西だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-006",
@@ -664,7 +763,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "たしかめる{方法|ほうほう}は、一つより二つ。",
   "why": "話と実物の両方で、くらしのかわり方がよく分かるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-007",
@@ -684,7 +786,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "寒いきせつを思いうかべよう。",
   "why": "寒いきせつでも、育てやすくする{工夫|くふう}だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "soc-008",
@@ -704,7 +809,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "紙やかんは、そのあとどうなる？",
   "why": "分けると、しげんとして使いやすくなるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-001",
@@ -725,7 +833,10 @@ window.ITEMS = [
   "hint": "what は「何」。",
   "why": "What is this? だよ。who は「だれ」。",
   "en": "What is this?",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-002",
@@ -746,7 +857,10 @@ window.ITEMS = [
   "hint": "like は「すき」。",
   "why": "「りんごがすき」とつたえる文だよ。",
   "en": "I like apples.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-003",
@@ -767,7 +881,10 @@ window.ITEMS = [
   "hint": "答えは three や five。",
   "why": "many は「たくさん」。How many? で数を聞くよ。",
   "en": "How many?",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-004",
@@ -788,7 +905,10 @@ window.ITEMS = [
   "hint": "hand は「手」。",
   "why": "raise は「上げる」だよ。",
   "en": "Raise your hand.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-005",
@@ -809,7 +929,10 @@ window.ITEMS = [
   "hint": "先に、道をまっすぐ思いうかべよう。",
   "why": "straight は「まっすぐ」だよ。",
   "en": "Go straight.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-006",
@@ -830,7 +953,10 @@ window.ITEMS = [
   "hint": "「どういたしまして」をえらぼう。",
   "why": "You are welcome. だよ。",
   "en": "You are welcome.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-007",
@@ -851,7 +977,10 @@ window.ITEMS = [
   "hint": "sun は太陽。",
   "why": "sunny は「晴れ」だよ。",
   "en": "It is sunny.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "eng-008",
@@ -872,7 +1001,10 @@ window.ITEMS = [
   "hint": "ていねいにたのむことばは？",
   "why": "please をつけると、ていねいだよ。",
   "en": "Water, please.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d01-word",
@@ -892,7 +1024,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "石の橋はじょうぶ。それでもたたくのは、なぜ？",
   "why": "とても用心深く、たしかめてから行うことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d01-unit",
@@ -912,7 +1047,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "1cmは10mm。まん中は何mm？",
   "why": "7cmと、半分の5mmで7cm5mmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d01-read",
@@ -932,7 +1070,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "まどを開けて、何が分かった？",
   "why": "「つめたい風」が手がかりだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d02-word",
@@ -952,7 +1093,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「色」を、考えやこのみに言いかえてみよう。",
   "why": "考えやこのみは、人によってちがうということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d02-unit",
@@ -972,7 +1116,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "1mは何cm？",
   "why": "1mは100cm。100−40＝60cmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d02-read",
@@ -992,7 +1139,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「同じ数ずつ分ける」は何算？",
   "why": "24÷6＝4まいだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d03-word",
@@ -1012,7 +1162,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "ころんだ数より、起きた数が一つ多いね。",
   "why": "何度しっぱいしても、また立ち上がることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d03-unit",
@@ -1032,7 +1185,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "1Lは1000mL。",
   "why": "1000−300＝700mLだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d03-read",
@@ -1052,7 +1208,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "手紙のことばと、はるのいる場所をくらべよう。",
   "why": "「駅前の図書館」と「学校の図書館」。ちがったのは場所だね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d04-word",
@@ -1072,7 +1231,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「{善|ぜん}」は、よいこと。",
   "why": "一日に一つ、よい行いをしようということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d04-unit",
@@ -1092,7 +1254,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "1kmは1000m。",
   "why": "1000mが2つで2000mだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d04-read",
@@ -1112,7 +1277,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "多いのはどちら？",
   "why": "35−8＝27まいだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d05-word",
@@ -1132,7 +1300,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "さいしょの一歩がないと、どうなる？",
   "why": "どんな大きなことも、手近なことから始まるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d05-unit",
@@ -1152,7 +1323,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "kgとgは、そのままたせないよ。",
   "why": "kgとgを分けて、3kg500gだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d05-read",
@@ -1172,7 +1346,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "落ちたあと、そらは何をした？",
   "why": "重さをかえ、つぎは形をかえようとしている。その行動が手がかりだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d06-word",
@@ -1191,8 +1368,11 @@ window.ITEMS = [
   ],
   "answer": 2,
   "hint": "「心」が二回出てくるね。",
-  "why": "ことばにしなくても、心が通じ合うことだよ。大切なことは、ことばでもつたえようね。",
-  "source": "自作"
+  "why": "ことばにしなくても、心が通じ合うことだよ。{大切|たいせつ}なことは、ことばでもつたえようね。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d06-unit",
@@ -1212,7 +1392,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "10時まで、あと何分？",
   "why": "20分で10時。のこり5分で10時5分だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d06-read",
@@ -1232,7 +1415,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "先に、ぜんぶの数を出そう。",
   "why": "5×7＝35。35−3＝32こだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d07-word",
@@ -1252,7 +1438,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "出かけたから、おきたことだね。",
   "why": "動くと思いがけないことに出会うという意味。わるいことに使う場合もあるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d07-unit",
@@ -1272,7 +1461,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "1分は60秒。",
   "why": "60＋20＝80秒だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d07-read",
@@ -1292,7 +1484,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「〜からです」の前を読もう。",
   "why": "さいごの文に理由が書いてあるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d08-word",
@@ -1312,7 +1507,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「一心」は、心が一つのことに向いているようす。",
   "why": "一つのことに心を集め、ほかのことに気をとられないことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d08-unit",
@@ -1332,7 +1530,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "はじまりは0ではないよ。",
   "why": "9−2＝7cm。目もりの数ではなく、間を数えるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d08-read",
@@ -1352,7 +1553,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「多い」のは赤。白は赤よりどうなる？",
   "why": "42−15＝27本。「多い」だけで、たし算と決めないでね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d09-word",
@@ -1372,7 +1576,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "さるは、木登りがとくいだよね。",
   "why": "とくいな人でも、しっぱいすることがあるということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d09-unit",
@@ -1392,7 +1599,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "200が5つ。",
   "why": "200×5＝1000mL。1Lと同じだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d09-read",
@@ -1412,7 +1622,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "こおった道は、どんな道？",
   "why": "「道がこおっていた」と「手をにぎって」をつなげると分かるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d10-word",
@@ -1432,7 +1645,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「進」と「歩」。前に行く字が二つあるね。",
   "why": "日ごと月ごとに、たえず進んでよくなることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d10-unit",
@@ -1452,7 +1668,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "1kmは何m？",
   "why": "1000−800＝200mだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d10-read",
@@ -1472,7 +1691,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "7つだと、何人すわれる？",
   "why": "30÷4＝7あまり2。のこりの2人もすわるから、8つだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d11-word",
@@ -1492,7 +1714,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "雨のあとの地面は、前よりどうなる？",
   "why": "もめごとのあと、かえってよい形に落ち着くことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d11-unit",
@@ -1512,7 +1737,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "700gには、入れ物も入っているね。",
   "why": "700−200＝500gだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d11-read",
@@ -1532,7 +1760,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「ので」をさがそう。",
   "why": "「下の方は水のままなので」が理由だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d12-word",
@@ -1552,7 +1783,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「長」はよい所、「短」は足りない所。",
   "why": "よい所もあれば、わるい所もあるということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d12-unit",
@@ -1572,7 +1806,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "10mmで1cm。",
   "why": "30mmが3cm、のこり5mmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d12-read",
@@ -1592,7 +1829,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "ガムだけでは何円？",
   "why": "80×3＝240。240＋100＝340円だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d13-word",
@@ -1612,7 +1852,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "聞かないと、ずっとどうなる？",
   "why": "知らないことは、はずかしがらずに聞いた方がよいということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d13-unit",
@@ -1632,7 +1875,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "3時から4時までで何分？",
   "why": "60分と15分で75分間だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d13-read",
@@ -1652,7 +1898,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "本をわたされたのは、だれ？",
   "why": "あおいがひょうしを見て言ったことばだね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d14-word",
@@ -1672,7 +1921,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "いなずまの光は、どのくらいつづく？",
   "why": "とてもすばやいことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d14-unit",
@@ -1692,7 +1944,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "250gが2つで何g？",
   "why": "250＋250＝500。その2つ分で1000g、4ふくろだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d14-read",
@@ -1712,7 +1967,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "4×7は？",
   "why": "30÷4＝7あまり2だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d15-word",
@@ -1732,7 +1990,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「とく」は、よいことや、ためになること。",
   "why": "早起きをすると、何かしらよいことがあるということだよ。「文」は昔のお金だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d15-unit",
@@ -1752,7 +2013,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "長い所をはかる道具は？",
   "why": "長い所や丸い物のまわりは、まきじゃくがべんりだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d15-read",
@@ -1772,7 +2036,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「わたしも」に気をつけよう。",
   "why": "同じ気持ちだったとつたえて、安心させようとしているね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d16-word",
@@ -1792,7 +2059,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「自」が二回。だれが、だれをほめている？",
   "why": "自分のしたことを、自分でほめることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d16-unit",
@@ -1812,7 +2082,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "8mmと7mmで何mm？",
   "why": "15mmは1cm5mm。4cmとあわせて5cm5mmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d16-read",
@@ -1832,7 +2105,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "おりたあとは何人？",
   "why": "28−9＝19。25−19＝6人だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d17-word",
@@ -1852,7 +2128,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「聞く」と「見る」、どちらが強いと言っている？",
   "why": "何度も聞くより、一度自分の目で見る方がたしかだということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d17-unit",
@@ -1872,7 +2151,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "まずmLのままたそう。",
   "why": "1300mLは、1000mLと300mLだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d17-read",
@@ -1892,7 +2174,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「つぎに」「それから」「さいごに」をならべよう。",
   "why": "こねる→待つ→形を作る→やく、のじゅんだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d18-word",
@@ -1912,7 +2197,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「言」うことが「有」る。そのあとは？",
   "why": "口に出したことを、本当に行うことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d18-unit",
@@ -1932,7 +2220,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "行きと帰りで2回。",
   "why": "600＋600＝1200m、1km200mだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d18-read",
@@ -1952,7 +2243,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "4日で何ページ読んだ？",
   "why": "15×4＝60。120−60＝60ページだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d19-word",
@@ -1967,12 +2261,15 @@ window.ITEMS = [
   "choices": [
    "かわいい服を買う",
    "子どもは旅行がきらい",
-   "大切な子だからこそ、いろいろなけいけんをさせる"
+   "{大切|たいせつ}な子だからこそ、いろいろなけいけんをさせる"
   ],
   "answer": 2,
   "hint": "外の世界で、どんな力がつくかな？",
-  "why": "大切な子には、あまやかすより、けいけんをさせるのがよいということだよ。",
-  "source": "自作"
+  "why": "{大切|たいせつ}な子には、あまやかすより、けいけんをさせるのがよいということだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d19-unit",
@@ -1992,7 +2289,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "1gが100こ。",
   "why": "100gだよ。10こずつまとめるとかぞえやすいね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d19-read",
@@ -2012,7 +2312,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「いつ」作ると書いてある？",
   "why": "「夏のうちに」と書いてあるね。思いこみより、文を手がかりにしよう。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d20-word",
@@ -2025,14 +2328,17 @@ window.ITEMS = [
   "use": "day",
   "prompt": "「{一期一会|いちごいちえ}」に合うのは？",
   "choices": [
-   "今日の出会いは一度きりと思って、大切にする",
+   "今日の出会いは一度きりと思って、{大切|たいせつ}にする",
    "毎年同じ場所へ行く",
    "いちごを一つ食べる"
   ],
   "answer": 0,
   "hint": "「会」は、会うこと。",
-  "why": "一生に一度かもしれない出会いを、大切にすることだよ。",
-  "source": "自作"
+  "why": "一生に一度かもしれない出会いを、{大切|たいせつ}にすることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d20-unit",
@@ -2052,7 +2358,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "60秒が何回とれる？",
   "why": "60×3＝180。のこり20秒だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d20-read",
@@ -2063,7 +2372,7 @@ window.ITEMS = [
    "文章題"
   ],
   "use": "day",
-  "prompt": "赤いテープは8cm。青いテープは赤の3倍です。青は赤より何cm長い？",
+  "prompt": "赤いテープは8cm。青いテープは赤の3{倍|ばい}です。青は赤より何cm長い？",
   "choices": [
    "11cm",
    "16cm",
@@ -2072,7 +2381,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "青の長さで終わりかな？",
   "why": "8×3＝24。24−8＝16cm。さいごに聞かれたことを読もうね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d21-word",
@@ -2092,7 +2404,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「郷」は、その土地のこと。",
   "why": "その場所に行ったら、そこのやり方に合わせるということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d21-unit",
@@ -2112,7 +2427,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "25cmを2本ならべると？",
   "why": "100cmの中に25cmが4つだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d21-read",
@@ -2132,7 +2450,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「一本は〜の」に気をつけよう。",
   "why": "今は晴れ。帰りの雨にそなえて、自分とおばあちゃんの分だね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d22-word",
@@ -2152,7 +2473,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「八方」は、すべての方向。",
   "why": "だれにでも、いい顔をしようとする人のこと。ほめことばではないことが多いよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d22-unit",
@@ -2172,7 +2496,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "1Lと5dLを、べつべつにmLへ。",
   "why": "1000＋500＝1500mLだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d22-read",
@@ -2192,7 +2519,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "先に3さつの代金。",
   "why": "140×3＝420。500−420＝80円だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d23-word",
@@ -2212,7 +2542,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「もんじゅ」は、ちえのすぐれたぼさつの名前。",
   "why": "ふつうの人でも、集まって考えると、よいちえが出るということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d23-unit",
@@ -2232,7 +2565,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "1kgは1000g。900との間は？",
   "why": "間は100g。半分の50gをたして950gだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d23-read",
@@ -2252,7 +2588,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「だから」の前を読もう。",
   "why": "においをたどるから、同じ道を通って行列になるんだね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d24-word",
@@ -2272,7 +2611,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「故」は昔のこと、「新」は新しいこと。",
   "why": "昔のことを調べて、そこから新しい考えを見つけることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d24-unit",
@@ -2292,7 +2634,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "まず10分もどると？",
   "why": "10分もどって1時。あと20分もどって0時40分だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d24-read",
@@ -2312,7 +2657,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "れん自分は、数に入った？",
   "why": "5＋7＋1＝13人。図にするとまちがえにくいよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d25-word",
@@ -2332,7 +2680,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「果報」は、よい知らせ。あせると来るかな？",
   "why": "{幸運|こううん}は人の力ではどうにもならないから、あせらず待とうということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d25-unit",
@@ -2351,8 +2702,11 @@ window.ITEMS = [
   ],
   "answer": 2,
   "hint": "{直径|ちょっけい}は、{半径|はんけい}がいくつ分？",
-  "why": "{直径|ちょっけい}は{半径|はんけい}の2倍。4×2＝8cmだよ。",
-  "source": "自作"
+  "why": "{直径|ちょっけい}は{半径|はんけい}の2{倍|ばい}。4×2＝8cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d25-read",
@@ -2372,7 +2726,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "何度も見る、わらう。どんなとき？",
   "why": "気持ちは書いてなくても、行動から分かるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d26-word",
@@ -2392,7 +2749,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "花、鳥、風、月。どこで見つかるもの？",
   "why": "{自然|しぜん}の美しいけしきのことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d26-unit",
@@ -2412,7 +2772,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "300と700で？",
   "why": "300＋700＝1000mで1km。あわせて2kmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d26-read",
@@ -2432,7 +2795,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「8こ入りの箱」だけをかぞえるよ。",
   "why": "50÷8＝6あまり2。あまりの2こでは箱ができないから、6箱だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d27-word",
@@ -2452,7 +2818,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "「福」は、しあわせ。",
   "why": "いつも明るくすごしていると、しあわせがやって来るということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d27-unit",
@@ -2472,7 +2841,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "正三角形の{辺|へん}は、みんな同じ。",
   "why": "6×3＝18cmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d27-read",
@@ -2492,7 +2864,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "さいごの文の「から」。",
   "why": "昔は長くもたせるため。今は、おいしさも理由なんだね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d28-word",
@@ -2512,7 +2887,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「進」と「{退|たい}」は、反対のことば。",
   "why": "進んだり、もどったりすることだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d28-unit",
@@ -2532,7 +2910,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "午前と午後をあわせよう。",
   "why": "午前12時間と午後12時間で24時間だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d28-read",
@@ -2552,7 +2933,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "木と木の間は、いくつ？",
   "why": "間は3つ。5×3＝15mだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d29-word",
@@ -2572,7 +2956,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「継続」は、つづけること。",
   "why": "つづけることが、力になっていくということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d29-unit",
@@ -2592,7 +2979,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "先にノート3さつ分を出そう。",
   "why": "120×3＝360。400−360＝40gだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d29-read",
@@ -2612,7 +3002,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "さいしょと、さいごでかわったことは？",
   "why": "0回から12回へ。毎日の小さなつみ重ねがつたわるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d30-word",
@@ -2632,7 +3025,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "「{初志|しょし}」は、さいしょに持った気持ち。",
   "why": "さいしょの思いを、さいごまでつらぬくことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d30-unit",
@@ -2652,7 +3048,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "15が6つ分。",
   "why": "15×6＝90cm。見つもったら、{定規|じょうぎ}でたしかめよう。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "d30-read",
@@ -2672,7 +3071,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "1こずつ買うと、いくら？",
   "why": "60＋90＝150。450は150の3つ分だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-jpn-001",
@@ -2692,7 +3094,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "つめたい石も、すわりつづけると？",
   "why": "しんぼう強くつづけると、よいけっかが出るということだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-jpn-002",
@@ -2712,7 +3117,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「口」はべつべつ、「音」は？",
   "why": "たくさんの人が、同じことを言うことだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-jpn-003",
@@ -2732,7 +3140,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "ポケットに手を入れて、気づいたことは？",
   "why": "ポケット、もどる、下を見る。三つの手がかりがつながるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-jpn-004",
@@ -2752,7 +3163,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "「からだ」の前を読もう。",
   "why": "「てきが近づきにくいから」と書いてあるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-math-001",
@@ -2772,7 +3186,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "長いのはどちら？",
   "why": "白の方が長いので、26＋9＝35cmだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-math-002",
@@ -2792,7 +3209,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "6まいだと、何このせられる？",
   "why": "40÷6＝6あまり4。のこりもいるので7まいだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
  },
  {
   "id": "test-math-003",
@@ -2812,7 +3232,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "2回分で何mL？",
   "why": "350×2＝700。2000−700＝1300mLだよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-math-004",
@@ -2832,7 +3255,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "11時まで、あと何分？",
   "why": "10分で11時。のこり25分で11時25分だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-sci-001",
@@ -2852,7 +3278,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "調べることだけを、かえるよ。",
   "why": "水だけをかえて、ほかは同じにするよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-sci-002",
@@ -2872,7 +3301,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "かげは太陽の反対。",
   "why": "かげの反対がわ、西にあるよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-sci-003",
@@ -2892,7 +3324,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "通り道が切れていないかな？",
   "why": "電気の通り道が、わになっているかを見よう。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-sci-004",
@@ -2912,7 +3347,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "あしは何本？",
   "why": "くもはあしが8本。こん虫は6本だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-soc-001",
@@ -2932,7 +3370,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "それぞれの反対の方角は？",
   "why": "東の反対は西、北の反対は南だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-soc-002",
@@ -2952,7 +3393,10 @@ window.ITEMS = [
   "answer": 1,
   "hint": "その時間、買う人は何がほしい？",
   "why": "買う人がふえる時間に合わせた{工夫|くふう}だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-soc-003",
@@ -2972,7 +3416,10 @@ window.ITEMS = [
   "answer": 2,
   "hint": "遠くからでも読めるかな？",
   "why": "大きな字と記号なら、多くの人につたわるね。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-soc-004",
@@ -2992,7 +3439,10 @@ window.ITEMS = [
   "answer": 0,
   "hint": "けいさつの番号だよ。",
   "why": "じけんやじこは110だよ。",
-  "source": "自作"
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-eng-001",
@@ -3013,7 +3463,10 @@ window.ITEMS = [
   "hint": "who は「だれ」。",
   "why": "Who is this? だよ。",
   "en": "Who is this?",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-eng-002",
@@ -3034,7 +3487,10 @@ window.ITEMS = [
   "hint": "left の反対だよ。",
   "why": "right は右だよ。",
   "en": "Turn right.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-eng-003",
@@ -3055,7 +3511,10 @@ window.ITEMS = [
   "hint": "old は年れいのこと。",
   "why": "年れいを聞いているので I am nine. だよ。",
   "en": "How old are you?",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
  },
  {
   "id": "test-eng-004",
@@ -3076,6 +3535,4045 @@ window.ITEMS = [
   "hint": "rain は雨。",
   "why": "rainy は「雨ふり」だよ。",
   "en": "It is rainy.",
-  "source": "自作"
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "d31-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「目が高い」に合うのは？",
+  "choices": [
+   "よい物を見分ける力がある",
+   "せが高い",
+   "上ばかり見る"
+  ],
+  "answer": 0,
+  "hint": "目の「高さ」ではなく、見る力のこと。",
+  "why": "よい物を見分けられることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d31-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1まい65円の切手を4まい買います。いくら？",
+  "choices": [
+   "260円",
+   "69円",
+   "240円"
+  ],
+  "answer": 0,
+  "hint": "65を4回たすのと同じ。",
+  "why": "65×4＝260円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d31-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "しおりは、図書館で古い町の写真を見つけました。今の駅の場所に、大きな池があります。しおりはおどろいて、{祖父|そふ}に電話しました。「ああ、あの池でよく魚をとったよ」と{祖父|そふ}は言いました。\n写真から分かることは？",
+  "choices": [
+   "駅の場所に、昔は池があった",
+   "池は今もある",
+   "{祖父|そふ}は駅で{働|はたら}いていた"
+  ],
+  "answer": 0,
+  "hint": "写真と今をくらべよう。",
+  "why": "今の駅の場所に、写真では池があったね。{祖父|そふ}のことばも、うらづけになるよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d32-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「手をかす」に合うのは？",
+  "choices": [
+   "手つだう",
+   "手をあらう",
+   "手ぶくろをかす"
+  ],
+  "answer": 0,
+  "hint": "こまっている人に、どうする？",
+  "why": "力をかして手つだうことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d32-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "500円玉1まいと100円玉3まい、50円玉1まい。ぜんぶで？",
+  "choices": [
+   "805円",
+   "650円",
+   "850円"
+  ],
+  "answer": 2,
+  "hint": "大きいお金から数えよう。",
+  "why": "500＋300＋50＝850円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d32-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "図書室に、本が3だんあります。1だんに28さつずつ。ぜんぶで何さつ？",
+  "choices": [
+   "64さつ",
+   "84さつ",
+   "31さつ"
+  ],
+  "answer": 1,
+  "hint": "同じ数が3つ分。",
+  "why": "28×3＝84さつだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d33-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「耳をかたむける」に合うのは？",
+  "choices": [
+   "耳をふさぐ",
+   "首をまげて遊ぶ",
+   "よく聞こうとする"
+  ],
+  "answer": 2,
+  "hint": "話している人の方へ、体が向くようす。",
+  "why": "{熱心|ねっしん}に聞くことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d33-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1000円で680円の本を買いました。おつりは？",
+  "choices": [
+   "380円",
+   "420円",
+   "320円"
+  ],
+  "answer": 2,
+  "hint": "680に、いくらたすと1000？",
+  "why": "1000−680＝320円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d33-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "ミツバチは、花のみつを見つけると、すにもどって「ダンス」をします。8の字にしりをふって動き、その向きや長さで、花の方角ときょりをなかまに知らせます。\nミツバチのダンスは、何のため？",
+  "choices": [
+   "体をあたためるため",
+   "花の場所を知らせるため",
+   "てきをおどかすため"
+  ],
+  "answer": 1,
+  "hint": "「知らせます」の前に何がある？",
+  "why": "方角ときょりを、なかまに知らせるためだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d34-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「急がば回れ」と、反対の考えに近いのは？",
+  "choices": [
+   "{善|ぜん}は急げ",
+   "石橋をたたいてわたる",
+   "{継続|けいぞく}は力なり"
+  ],
+  "answer": 0,
+  "hint": "「早く行う方がよい」と言っているのは？",
+  "why": "「{善|ぜん}は急げ」は、よいことは早くしようという意味。どちらが合うかは場面でちがうよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d34-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "電車が8時47分に出て、9時12分に着きました。何分間？",
+  "choices": [
+   "35分間",
+   "65分間",
+   "25分間"
+  ],
+  "answer": 2,
+  "hint": "9時まで、何分？",
+  "why": "9時まで13分、そこから12分。あわせて25分間だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d34-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "画用紙が60まい。1人に4まいずつ配ると、何人に配れる？",
+  "choices": [
+   "56人",
+   "15人",
+   "64人"
+  ],
+  "answer": 1,
+  "hint": "60の中に4がいくつ？",
+  "why": "60÷4＝15人。15×4＝60でたしかめよう。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d35-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{口約束|くちやくそく}」の意味は？",
+  "choices": [
+   "口を開けるやくそく",
+   "ごはんのやくそく",
+   "紙に書かず、ことばだけでしたやくそく"
+  ],
+  "answer": 2,
+  "hint": "「口」だけでしたこと。",
+  "why": "ことばだけのやくそくのことだよ。{大切|たいせつ}なことは書いておくと安心だね。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d35-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "0.1Lは、1Lを10に分けた1つ分。0.3Lは何mL？",
+  "choices": [
+   "3mL",
+   "30mL",
+   "300mL"
+  ],
+  "answer": 2,
+  "hint": "1Lは1000mL。10に分けると？",
+  "why": "1つ分が100mL。その3つ分で300mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d35-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "「かさ、使う？」\nりくが聞くと、転校生のさやは、小さく首をふりました。でも、雨はどんどん強くなります。りくは、かさをさやの方へかたむけて、だまって歩き出しました。\nりくの行動から、分かる気持ちは？",
+  "choices": [
+   "早く一人で帰りたい",
+   "ぬれないようにしてあげたい",
+   "かさを売りたい"
+  ],
+  "answer": 1,
+  "hint": "かさを、どちらへかたむけた？",
+  "why": "ことばにしなくても、かさのかたむきに気持ちが出ているね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d36-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{一致団結|いっちだんけつ}」に合うのは？",
+  "choices": [
+   "だれも集まらなかった",
+   "一人ずつ、べつのことをした",
+   "みんなが心を一つにして、力を合わせた"
+  ],
+  "answer": 2,
+  "hint": "みんなの気持ちは、いくつ？",
+  "why": "同じ目ひょうに向けて、力を合わせることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d36-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1.5cmは何mm？",
+  "choices": [
+   "105mm",
+   "15mm",
+   "6mm"
+  ],
+  "answer": 1,
+  "hint": "1cmは10mm。のこりの0.5cmは？",
+  "why": "10mmと5mmで15mmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d36-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "きのう145円、今日はその2{倍|ばい}をちょ金しました。2日間であわせていくら？",
+  "choices": [
+   "147円",
+   "290円",
+   "435円"
+  ],
+  "answer": 2,
+  "hint": "今日の分を先に出そう。",
+  "why": "145×2＝290。145＋290＝435円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d37-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{顔|かお}が広い」に合うのは？",
+  "choices": [
+   "{鏡|かがみ}をよく見る",
+   "顔が大きい",
+   "知り合いが多い"
+  ],
+  "answer": 2,
+  "hint": "町を歩くと、よく声をかけられる人。",
+  "why": "たくさんの人に知られているということだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d37-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "3000gは何kg？",
+  "choices": [
+   "3kg",
+   "300kg",
+   "30kg"
+  ],
+  "answer": 0,
+  "hint": "1000gが1kg。",
+  "why": "1000gが3つで3kgだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d37-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "紙は、木などの植物のせんいからできています。使った紙を集めてとかすと、また紙を作れます。ただし、くり返すとせんいが短くなるので、新しいせんいをまぜることがあります。\n新しいせんいをまぜるのは、なぜ？",
+  "choices": [
+   "紙が重いから",
+   "色をつけるため",
+   "くり返すと、せんいが短くなるから"
+  ],
+  "answer": 2,
+  "hint": "「ので」の前を見よう。",
+  "why": "「せんいが短くなるので」が理由だよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d38-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「一を聞いて十を知る」に合うのは？",
+  "choices": [
+   "少し聞いただけで、多くのことが分かる",
+   "十回聞かないと分からない",
+   "一から十まで数える"
+  ],
+  "answer": 0,
+  "hint": "聞いたのは一つ、分かったのは？",
+  "why": "少しのことから、全体を理かいすることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d38-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1tは1000kg。2tは何kg？",
+  "choices": [
+   "2000kg",
+   "20kg",
+   "200kg"
+  ],
+  "answer": 0,
+  "hint": "1000が2つ。",
+  "why": "1000×2＝2000kgだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d38-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "池のまわりに、8mおきに木が6本植えてあります。池のまわりは何m？",
+  "choices": [
+   "48m",
+   "40m",
+   "14m"
+  ],
+  "answer": 0,
+  "hint": "丸くならんでいるとき、間の数は？",
+  "why": "まわりは、間の数も6つ。8×6＝48mだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d39-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{朝令暮改|ちょうれいぼかい}」に合うのは？",
+  "choices": [
+   "朝決めたことが、夕方にはかわる",
+   "朝から夕方まで{働|はたら}く",
+   "夕方に朝ごはんを食べる"
+  ],
+  "answer": 0,
+  "hint": "「朝」と「{暮|く}れ」で、何がかわった？",
+  "why": "決まりがすぐかわって、あてにならないことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d39-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "まわりの長さが24cmの正方形。1つの{辺|へん}は？",
+  "choices": [
+   "12cm",
+   "4cm",
+   "6cm"
+  ],
+  "answer": 2,
+  "hint": "正方形の{辺|へん}は4つとも同じ。",
+  "why": "24÷4＝6cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d39-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "あきは、発表会で、せりふを一つわすれました。まっ白になったとき、となりのえまが、小さな声で始めの一文字を言ってくれました。あきはつづきを思い出し、さいごまで言えました。あきは、あとでえまに手紙を書きました。\n手紙に書いたと考えられることは？",
+  "choices": [
+   "次は出ないでね",
+   "助けてくれて、ありがとう",
+   "どうして{笑|わら}ったの"
+  ],
+  "answer": 1,
+  "hint": "えまは、あきに何をしてくれた？",
+  "why": "せりふを思い出すきっかけをくれたお礼だと考えられるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d40-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「のれんにうでおし」に合うのは？",
+  "choices": [
+   "店の入り口をかざる",
+   "いくら言っても、手ごたえがない",
+   "力が強い"
+  ],
+  "answer": 1,
+  "hint": "ぬのをおしたら、どうなる？",
+  "why": "いくら力を入れても、手ごたえがないことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d40-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "{直径|ちょっけい}12cmの円の、{半径|はんけい}は？",
+  "choices": [
+   "3cm",
+   "24cm",
+   "6cm"
+  ],
+  "answer": 2,
+  "hint": "{半径|はんけい}は{直径|ちょっけい}の半分。",
+  "why": "12÷2＝6cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d40-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "テープを3等分したら、1本が15cmでした。はじめのテープは何cm？",
+  "choices": [
+   "45cm",
+   "18cm",
+   "5cm"
+  ],
+  "answer": 0,
+  "hint": "1本の3つ分が、はじめの長さ。",
+  "why": "15×3＝45cm。「3等分」だけで、わり算と決めないでね。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d41-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{悪戦苦闘|あくせんくとう}」に合うのは？",
+  "choices": [
+   "だれとも話さなかった",
+   "楽にできた",
+   "むずかしい問題に、苦しみながら取り組んだ"
+  ],
+  "answer": 2,
+  "hint": "「苦」の字に気をつけよう。",
+  "why": "苦しい中で、がんばることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d41-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1mを4つに同じ長さに分けた1つ分は？",
+  "choices": [
+   "4cm",
+   "40cm",
+   "25cm"
+  ],
+  "answer": 2,
+  "hint": "100cmを4つに分けよう。",
+  "why": "100÷4＝25cm。4分の1mとも言うよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d41-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "昔の人は、星の動きを見て、たねをまく時期を知りました。同じ星が夕方に見えるころになると、毎年同じきせつが来るからです。\n星を見ると、たねをまく時期が分かるのは、なぜ？",
+  "choices": [
+   "星の見え方と、きせつがつながっているから",
+   "星が明るいから",
+   "星が雨をふらせるから"
+  ],
+  "answer": 0,
+  "hint": "「からです」の前を読もう。",
+  "why": "毎年、同じ星が見えるころに同じきせつが来るからだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d42-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「ねこの手もかりたい」に合うのは？",
+  "choices": [
+   "とてもいそがしい",
+   "手がいたい",
+   "ねこをかいたい"
+  ],
+  "answer": 0,
+  "hint": "ねこにも手つだってほしいほど…。",
+  "why": "だれでもいいから手つだってほしいほど、いそがしいことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d42-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "牛にゅうパックは1L。200mLのコップで何ばい分？",
+  "choices": [
+   "20ぱい",
+   "2はい",
+   "5はい"
+  ],
+  "answer": 2,
+  "hint": "200を何回たすと1000？",
+  "why": "200×5＝1000で5はいだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d42-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "ゆうとは、カードを52まい持っています。弟に何まいかあげると、38まいになりました。あげたのは？",
+  "choices": [
+   "14まい",
+   "24まい",
+   "90まい"
+  ],
+  "answer": 0,
+  "hint": "へった分をもとめよう。",
+  "why": "52−38＝14まいだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d43-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{心機一転|しんきいってん}」に合うのは？",
+  "choices": [
+   "あるきっかけで、気持ちを新しくした",
+   "同じ気持ちのままでいた",
+   "心ぱいで動けない"
+  ],
+  "answer": 0,
+  "hint": "「一転」は、がらりとかわること。",
+  "why": "きっかけがあって、気持ちがすっかりかわることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d43-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "米5kgのふくろから、1日に500gずつ使います。何日分？",
+  "choices": [
+   "10日分",
+   "5日分",
+   "100日分"
+  ],
+  "answer": 0,
+  "hint": "1kgは何日分？",
+  "why": "1kgで2日分。5kgで10日分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d43-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "店の前に、長い列ができていました。ゆなは「きっと、おいしいんだね」と言いました。でも、母は店のはり紙を読んで「今日だけ半がくなんだって」と言いました。\nこのお話から、{大切|たいせつ}だと分かることは？",
+  "choices": [
+   "思いこみだけで決めず、たしかめる",
+   "列にはならばない",
+   "はり紙は読まない"
+  ],
+  "answer": 0,
+  "hint": "ゆなの考えと、本当の理由をくらべよう。",
+  "why": "ゆなはよそうしたけれど、たしかな理由ははり紙にあったね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d44-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{船頭|せんどう}多くして船山に上る」に合うのは？",
+  "choices": [
+   "船が新しくなった",
+   "大ぜいで山登りをする",
+   "さしずする人が多すぎて、うまく進まない"
+  ],
+  "answer": 2,
+  "hint": "一そうの船に、さしずする人が何人もいたら？",
+  "why": "さしずする人が多いと、まとまらないということだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d44-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "12時50分に始まる45分のじゅ業。終わりは？",
+  "choices": [
+   "1時95分",
+   "1時25分",
+   "1時35分"
+  ],
+  "answer": 2,
+  "hint": "1時まで10分使うよ。",
+  "why": "のこり35分で、1時35分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d44-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "1箱に12こ入りのチョコが4箱。6人で同じ数ずつ分けると、1人何こ？",
+  "choices": [
+   "8こ",
+   "48こ",
+   "2こ"
+  ],
+  "answer": 0,
+  "hint": "先にぜんぶの数を出そう。",
+  "why": "12×4＝48。48÷6＝8こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d45-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{自由自在|じゆうじざい}」に合うのは？",
+  "choices": [
+   "何もできない",
+   "決められた通りにしかできない",
+   "思いのままにできる"
+  ],
+  "answer": 2,
+  "hint": "ボールを思った所へけれる人。",
+  "why": "自分の思い通りにできることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d45-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "100gで180円の肉を300g買います。いくら？",
+  "choices": [
+   "360円",
+   "480円",
+   "540円"
+  ],
+  "answer": 2,
+  "hint": "300gは、100gがいくつ分？",
+  "why": "180×3＝540円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d45-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "竹は、とても早くのびます。中が空どうで、ふしがあります。空どうなので軽く、ふしがあるので、まがっても{折|お}れにくいのです。\n竹が{折|お}れにくいのは、なぜ？",
+  "choices": [
+   "ふしがあるから",
+   "早くのびるから",
+   "緑色だから"
+  ],
+  "answer": 0,
+  "hint": "「軽い」理由と「{折|お}れにくい」理由を分けよう。",
+  "why": "軽いのは空どうだから、{折|お}れにくいのはふしがあるからだよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d46-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「へそをまげる」に合うのは？",
+  "choices": [
+   "おなかの運動をする",
+   "わらいすぎる",
+   "きげんをわるくして、すなおにならない"
+  ],
+  "answer": 2,
+  "hint": "思い通りにならなくて…。",
+  "why": "きげんをそこねて、意地をはることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d46-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "4kmの道のり。1km500m歩きました。のこりは？",
+  "choices": [
+   "3km500m",
+   "5km500m",
+   "2km500m"
+  ],
+  "answer": 2,
+  "hint": "4kmを3kmと1000mに分けよう。",
+  "why": "4000−1500＝2500m、2km500mだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d46-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "赤い車は、青い車より25cm前にいます。緑の車は、青い車より10cm後ろです。赤と緑は何cmはなれている？",
+  "choices": [
+   "250cm",
+   "35cm",
+   "15cm"
+  ],
+  "answer": 1,
+  "hint": "青をまん中にして、図をかこう。",
+  "why": "青から前へ25、後ろへ10。25＋10＝35cmだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d47-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「ちりも{積|つ}もれば山となる」と、にた意味は？",
+  "choices": [
+   "さるも木から落ちる",
+   "ねこの手もかりたい",
+   "千里の道も一歩から"
+  ],
+  "answer": 2,
+  "hint": "小さなことの{大切|たいせつ}さを言っているのは？",
+  "why": "どちらも、小さなことを重ねる{大切|たいせつ}さをつたえているよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d47-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "はかりのはりが1200gをさしました。何kg何g？",
+  "choices": [
+   "12kg",
+   "1kg20g",
+   "1kg200g"
+  ],
+  "answer": 2,
+  "hint": "1000gで1kg。",
+  "why": "1000gと200gに分けて、1kg200gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d47-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "そうたは、はじめて一人でおつかいに行きました。店の前で、買う物を書いた紙がないことに気づきました。そうたは目をつぶり、{台所|だいどころ}のようすを思いうかべました。まな板の上に、にんじんと玉ねぎ。なべの横に、カレーのこな。「じゃがいもだ」。\nそうたは、どうやって思い出した？",
+  "choices": [
+   "店の人に聞いた",
+   "紙を見つけた",
+   "{台所|だいどころ}にあった物から考えた"
+  ],
+  "answer": 2,
+  "hint": "目をつぶって、何を思いうかべた？",
+  "why": "{台所|だいどころ}にある物とカレーのこなから、足りない物を考えたんだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d48-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{公明正大|こうめいせいだい}」に合うのは？",
+  "choices": [
+   "声が大きい",
+   "だれに対しても、かくさず正しい",
+   "こっそり決める"
+  ],
+  "answer": 1,
+  "hint": "「公」「明」「正」。どんな字？",
+  "why": "かくしごとがなく、正しいようすだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d48-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "90秒は？",
+  "choices": [
+   "1分30秒",
+   "9分",
+   "1分40秒"
+  ],
+  "answer": 0,
+  "hint": "60秒で1分。",
+  "why": "90−60＝30で、1分30秒だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d48-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "50人が、7人乗りのボートに乗ります。ボートは、少なくとも何そう？",
+  "choices": [
+   "8そう",
+   "43そう",
+   "7そう"
+  ],
+  "answer": 0,
+  "hint": "7そうで何人乗れる？",
+  "why": "50÷7＝7あまり1。のこりの1人のために、もう1そうで8そうだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d49-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「うり二つ」に合うのは？",
+  "choices": [
+   "とてもよくにている",
+   "うりを二つ買う",
+   "二つに分ける"
+  ],
+  "answer": 0,
+  "hint": "うりを半分に切ると、切り口は？",
+  "why": "切り口のように、そっくりなことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d49-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1日8時間ねると、1週間では何時間？",
+  "choices": [
+   "56時間",
+   "15時間",
+   "48時間"
+  ],
+  "answer": 0,
+  "hint": "1週間は7日。",
+  "why": "8×7＝56時間だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d49-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "{点字|てんじ}は、もり上がった点を、ゆびでさわって読む文字です。六つの点の組み合わせで、ひらがなや数字を表します。エレベーターのボタンや、かんの飲み物にもついていることがあります。\n文に合っているのは？",
+  "choices": [
+   "{点字|てんじ}は、点の組み合わせで文字を表す",
+   "{点字|てんじ}は、目で見る文字だけに使う",
+   "{点字|てんじ}は、エレベーターにはない"
+  ],
+  "answer": 0,
+  "hint": "一文ずつ、くらべてみよう。",
+  "why": "「六つの点の組み合わせで」と書いてあるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d50-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{適材適所|てきざいてきしょ}」に合うのは？",
+  "choices": [
+   "その人に合う役目についてもらう",
+   "くじだけで決める",
+   "全員が同じ役目をする"
+  ],
+  "answer": 0,
+  "hint": "人と役目の組み合わせだよ。",
+  "why": "それぞれの力を生かせる役目につくことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d50-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "同じ重さのかんづめ6こで、900g。1この重さは？",
+  "choices": [
+   "894g",
+   "540g",
+   "150g"
+  ],
+  "answer": 2,
+  "hint": "900を6つに分けよう。",
+  "why": "900÷6＝150g。150×6＝900でたしかめられるよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d50-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "140円のパンと、90円の牛にゅうを1組にして、3組買うと？",
+  "choices": [
+   "690円",
+   "230円",
+   "510円"
+  ],
+  "answer": 0,
+  "hint": "1組のねだんを先に。",
+  "why": "140＋90＝230。230×3＝690円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d51-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{雨|あま}だれ石をうがつ」に合うのは？",
+  "choices": [
+   "小さな力でも、つづければなしとげられる",
+   "石を投げる",
+   "雨の日は休む"
+  ],
+  "answer": 0,
+  "hint": "一てきずつの水が、石にあなをあけるよ。",
+  "why": "小さな力でも、つづければ大きなことができるということだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d51-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1円玉、10円玉、100円玉が3まいずつ。ぜんぶで？",
+  "choices": [
+   "330円",
+   "333円",
+   "111円"
+  ],
+  "answer": 1,
+  "hint": "それぞれ3まい分を出そう。",
+  "why": "300＋30＋3＝333円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d51-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "はなの弟は、よく「どうして？」と聞きます。「どうして空は青いの」「どうして氷はうくの」。はなは、はじめはめんどうでした。でも、答えられないことが多いと気づき、本を開きました。今では、はなの方が「どうして？」と言っています。\nはなは、どうかわった？",
+  "choices": [
+   "弟と話さなくなった",
+   "本がきらいになった",
+   "自分から知りたいと思うようになった"
+  ],
+  "answer": 2,
+  "hint": "はじめと今のちがいは？",
+  "why": "めんどうだと思っていたのに、自分もぎもんを持つようになったね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d52-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「水に流す」に合うのは？",
+  "choices": [
+   "水で手をあらう",
+   "川で遊ぶ",
+   "すぎたことを、とがめない"
+  ],
+  "answer": 2,
+  "hint": "けんかのあと、なかなおり。",
+  "why": "すんだことを、なかったことにするという意味だよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d52-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "地図で1cmが、本当の100mを表します。7cmは？",
+  "choices": [
+   "7km",
+   "700m",
+   "107m"
+  ],
+  "answer": 1,
+  "hint": "1cmが100mなら、2cmは？",
+  "why": "100×7＝700mだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d52-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "りんごは、みかんより40円高く、2つをあわせて200円。みかんはいくら？",
+  "choices": [
+   "160円",
+   "80円",
+   "100円"
+  ],
+  "answer": 1,
+  "hint": "40円のちがいをとると、同じねだんが2つ。",
+  "why": "200−40＝160。160÷2＝80円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d53-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{臨機応変|りんきおうへん}」に合うのは？",
+  "choices": [
+   "いつも同じやり方をする",
+   "何もしない",
+   "その場のようすに合わせて、やり方をかえる"
+  ],
+  "answer": 2,
+  "hint": "雨がふったので、外遊びを室内の遊びにかえた。",
+  "why": "そのときどきに合うように、行動することだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d53-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "2分の1Lは何mL？",
+  "choices": [
+   "500mL",
+   "200mL",
+   "1200mL"
+  ],
+  "answer": 0,
+  "hint": "1Lを同じように2つに分けるよ。",
+  "why": "1000mLの半分で500mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d53-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "動物園のしいく員は、毎朝、動物のふんを見ます。色やかたさがいつもとちがうと、体の調子がわるいのかもしれないからです。動物は「おなかがいたい」と言えません。\nふんを見るのは、なぜ？",
+  "choices": [
+   "えさをへらすため",
+   "そうじの時間を決めるため",
+   "体の調子を知るため"
+  ],
+  "answer": 2,
+  "hint": "動物は、ことばで言えないね。",
+  "why": "ふんのようすから、体の調子を知るためだよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d54-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{大器晩成|たいきばんせい}」に合うのは？",
+  "choices": [
+   "大きな皿を買う",
+   "夜になるとねむい",
+   "大きな人物は、時間をかけて力をつける"
+  ],
+  "answer": 2,
+  "hint": "大きな入れ物を作るには、時間がかかるよね。",
+  "why": "時間をかけて、りっぱになることだよ。早い、おそいは人によってちがうよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d54-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "午後2時から午後5時30分まで。何時間何分？",
+  "choices": [
+   "3時間30分",
+   "7時間30分",
+   "3時間3分"
+  ],
+  "answer": 0,
+  "hint": "2時から5時まで何時間？",
+  "why": "3時間と30分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d54-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "ある数に6をかけるのを、まちがえて6をたしたら15になりました。正しい答えは？",
+  "choices": [
+   "21",
+   "90",
+   "54"
+  ],
+  "answer": 2,
+  "hint": "まず「ある数」をもとめよう。",
+  "why": "15−6＝9。9×6＝54だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d55-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「火のない所にけむりは立たぬ」に合うのは？",
+  "choices": [
+   "けむりはきれい",
+   "火事はない",
+   "うわさには、何か元になることがある"
+  ],
+  "answer": 2,
+  "hint": "けむりが出るのは、なぜ？",
+  "why": "うわさには、もとがあるという意味。でも、うわさだけで決めず、たしかめようね。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d55-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "0.8mは何cm？",
+  "choices": [
+   "108cm",
+   "80cm",
+   "8cm"
+  ],
+  "answer": 1,
+  "hint": "0.1mは10cm。",
+  "why": "10cmの8つ分で80cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d55-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "「遠足は中止です」。教室が、しんとしました。先生は、まどの外の雨を見てから、にっこりしました。「でも、べんとうはありますね。つくえを丸くならべましょう」。はくしゅがおこりました。\n先生がしたことは？",
+  "choices": [
+   "べんとうを持ち帰らせた",
+   "遠足に行くことにした",
+   "教室で、遠足の気分を楽しめるようにした"
+  ],
+  "answer": 2,
+  "hint": "つくえをならべかえると、どうなる？",
+  "why": "行けなくても、みんなでべんとうを食べて楽しめるようにしたんだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d56-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{十年一日|じゅうねんいちじつ}」に合うのは？",
+  "choices": [
+   "十年が一日で終わる",
+   "長い間、同じことをくり返す",
+   "十日休む"
+  ],
+  "answer": 1,
+  "hint": "十年がたっても、一日のように…。",
+  "why": "長い間、かわらず同じようすでいることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d56-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "{重|おも}さ350gの荷物に、50gの箱。3つ送ると、荷物と箱ぜんぶで？",
+  "choices": [
+   "1200g",
+   "1100g",
+   "450g"
+  ],
+  "answer": 0,
+  "hint": "先に、荷物1つと箱1つをあわせよう。",
+  "why": "350＋50＝400。400×3＝1200gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d56-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "長さ1mの板から、18cmの板を4まい切りました。のこりは？",
+  "choices": [
+   "72cm",
+   "82cm",
+   "28cm"
+  ],
+  "answer": 2,
+  "hint": "1mは100cm。",
+  "why": "18×4＝72。100−72＝28cmだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d57-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「板につく」に合うのは？",
+  "choices": [
+   "板にくぎを打つ",
+   "板の上でねる",
+   "仕事や役目が、その人になじんでいる"
+  ],
+  "answer": 2,
+  "hint": "ぶたいの「板」から来たことばだよ。",
+  "why": "けいけんを重ねて、すっかりなじむことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d57-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "たて5cm、よこ9cmの長方形。まわりの長さは？",
+  "choices": [
+   "28cm",
+   "14cm",
+   "45cm"
+  ],
+  "answer": 0,
+  "hint": "たてとよこが2つずつあるよ。",
+  "why": "5＋9＝14。14×2＝28cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d57-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "海の水には、しおがふくまれています。海の水を太陽と風でかわかすと、水だけが空気中に出ていき、しおがのこります。昔から、この{方法|ほうほう}でしおを作る所がありました。\nしおがのこるのは、なぜ？",
+  "choices": [
+   "太陽がしおを作るから",
+   "水だけが空気中に出ていくから",
+   "風がしおを運ぶから"
+  ],
+  "answer": 1,
+  "hint": "かわかすと、出ていくのは何？",
+  "why": "出ていくのは水だけなので、しおはのこるよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d58-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{四苦八苦|しくはっく}」に合うのは？",
+  "choices": [
+   "とてもくろうする",
+   "とても楽をする",
+   "四と八をたす"
+  ],
+  "answer": 0,
+  "hint": "「苦」が二つも入っているね。",
+  "why": "ひどく{苦労|くろう}することだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d58-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "消ひぜいをふくめて、1こ108円のパン2こ。300円を出すと、おつりは？",
+  "choices": [
+   "84円",
+   "192円",
+   "94円"
+  ],
+  "answer": 0,
+  "hint": "先に2こ分のねだん。",
+  "why": "108×2＝216。300−216＝84円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d58-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "クラスで、犬がすきな人は14人、ねこがすきな人は11人、どちらもすきな人は5人です。犬かねこがすきな人は、何人？",
+  "choices": [
+   "20人",
+   "25人",
+   "30人"
+  ],
+  "answer": 0,
+  "hint": "「どちらもすき」な人を、2回数えていないかな？",
+  "why": "14＋11＝25。5人を2回数えたので、25−5＝20人だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d59-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{花|はな}を持たせる」に合うのは？",
+  "choices": [
+   "花びんをわたす",
+   "花を買ってもらう",
+   "相手を立てて、手がらをゆずる"
+  ],
+  "answer": 2,
+  "hint": "自分より、相手をほめてもらうよ。",
+  "why": "手がらや名よを、相手にゆずることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d59-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "いつもの歩はばが50cm。40歩で何m？",
+  "choices": [
+   "2000m",
+   "90m",
+   "20m"
+  ],
+  "answer": 2,
+  "hint": "40歩で何cm？ それをmに。",
+  "why": "50×40＝2000cm。100cmで1mだから20mだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d59-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "day",
+  "prompt": "ゆづきは、六十日前のノートを開きました。字は大きくて、線からはみ出しています。「何を書いているのか、自分でも読めないね」とわらいました。それから、今日のページに、日づけと「六十日目」を書きました。その字は、きれいにならんでいました。\nゆづきのノートから分かることは？",
+  "choices": [
+   "はじめから字がきれいだった",
+   "ノートをなくした",
+   "つづけるうちに、字がかわった"
+  ],
+  "answer": 2,
+  "hint": "前のページと今日のページをくらべよう。",
+  "why": "はみ出していた字が、きれいにならぶようになったね。人の{成長|せいちょう}は、昔の自分とくらべると見えるよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d60-word",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "day",
+  "prompt": "「{有終|ゆうしゅう}の美」に合うのは？",
+  "choices": [
+   "さいごまでやりぬき、りっぱに終える",
+   "さいしょだけがんばる",
+   "とちゅうでやめる"
+  ],
+  "answer": 0,
+  "hint": "「終」わりが「美」しい。",
+  "why": "さいごまでやりとげて、りっぱに終わることだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d60-unit",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "day",
+  "prompt": "1週間に350mLの水を7本飲みました。ぜんぶで何L何mL？",
+  "choices": [
+   "2L450mL",
+   "24L50mL",
+   "3L570mL"
+  ],
+  "answer": 0,
+  "hint": "350×7をして、1000mLずつまとめよう。",
+  "why": "350×7＝2450mLで、2L450mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "d60-read",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "day",
+  "prompt": "毎日3ページずつ読む本があります。10日読んで、のこりは24ページ。この本は何ページ？",
+  "choices": [
+   "30ページ",
+   "54ページ",
+   "34ページ"
+  ],
+  "answer": 1,
+  "hint": "読んだ分と、のこりをあわせよう。",
+  "why": "3×10＝30。30＋24＝54ページだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "p4-math-001",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "1さつ150円のノートを2さつと、80円のえんぴつを1本。ぜんぶで？",
+  "choices": [
+   "230円",
+   "460円",
+   "380円"
+  ],
+  "answer": 2,
+  "hint": "ノート2さつ分を先に。",
+  "why": "150×2＝300。300＋80＝380円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "p4-math-002",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "たくみは、弟より12cm高く、弟は118cmです。たくみは何cm？",
+  "choices": [
+   "12cm",
+   "106cm",
+   "130cm"
+  ],
+  "answer": 2,
+  "hint": "高いのは、たくみ。",
+  "why": "118＋12＝130cmだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-003",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "36人が4つのグループに、同じ人数ずつ分かれます。1グループは何人？",
+  "choices": [
+   "9人",
+   "32人",
+   "40人"
+  ],
+  "answer": 0,
+  "hint": "同じ数ずつ分けるよ。",
+  "why": "36÷4＝9人だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-004",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "青いリボンは赤の4{倍|ばい}で、20cm。赤は何cm？",
+  "choices": [
+   "5cm",
+   "80cm",
+   "16cm"
+  ],
+  "answer": 0,
+  "hint": "長いのは青。赤の4つ分が20cm。",
+  "why": "20÷4＝5cm。「{倍|ばい}」だけで、かけ算と決めないでね。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "75ページの本を、9ページずつ読みます。読み終わるのは何日目？",
+  "choices": [
+   "8日目",
+   "9日目",
+   "66日目"
+  ],
+  "answer": 1,
+  "hint": "8日で何ページ？",
+  "why": "75÷9＝8あまり3。のこりの3ページを読むのは9日目だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "p4-math-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "practice",
+  "prompt": "かごに玉が23こ。何こか入れたら、41こになりました。入れたのは？",
+  "choices": [
+   "22こ",
+   "18こ",
+   "64こ"
+  ],
+  "answer": 1,
+  "hint": "ふえた分をもとめよう。",
+  "why": "41−23＝18こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "5cm8mmは何mm？",
+  "choices": [
+   "58mm",
+   "508mm",
+   "13mm"
+  ],
+  "answer": 0,
+  "hint": "5cmは50mm。",
+  "why": "50＋8＝58mmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "1kg600gと700gをあわせると？",
+  "choices": [
+   "2kg300g",
+   "1kg1300g",
+   "8kg300g"
+  ],
+  "answer": 0,
+  "hint": "600と700で？",
+  "why": "1300gは1kg300g。あわせて2kg300gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "2時間は何分？",
+  "choices": [
+   "62分",
+   "120分",
+   "200分"
+  ],
+  "answer": 1,
+  "hint": "1時間は60分。",
+  "why": "60×2＝120分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "{半径|はんけい}5cmの円がぴったり入る正方形。1つの{辺|へん}は？",
+  "choices": [
+   "20cm",
+   "5cm",
+   "10cm"
+  ],
+  "answer": 2,
+  "hint": "{辺|へん}の長さは、{直径|ちょっけい}と同じ。",
+  "why": "5×2＝10cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "50円玉4まいと、10円玉7まい。いくら？",
+  "choices": [
+   "120円",
+   "270円",
+   "2070円"
+  ],
+  "answer": 1,
+  "hint": "50円玉4まいで？",
+  "why": "200＋70＝270円だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-math-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "practice",
+  "prompt": "1L200mLから500mLを使うと？",
+  "choices": [
+   "800mL",
+   "1L700mL",
+   "700mL"
+  ],
+  "answer": 2,
+  "hint": "1200mLとして考えよう。",
+  "why": "1200−500＝700mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-jpn-001",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "practice",
+  "prompt": "はとは、朝からかばんの中を何度も見ました。ノートを開いて、とじて、また開きました。「ある」。今日は、図書館で{借|か}りた本を返す日です。\nはとが何度も見たのは、なぜ？",
+  "choices": [
+   "本をわすれていないか、たしかめるため",
+   "かばんをあらうため",
+   "新しいノートを使うため"
+  ],
+  "answer": 0,
+  "hint": "今日は、何をする日？",
+  "why": "返す本があるか、気になっていたんだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-jpn-002",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "practice",
+  "prompt": "雪の多い地方の家には、やねが急な家があります。雪がすべり落ちやすくなり、家がつぶれるのをふせげるからです。\nやねが急なのは、なぜ？",
+  "choices": [
+   "遠くを見るため",
+   "雪が落ちやすいように",
+   "雨をためるため"
+  ],
+  "answer": 1,
+  "hint": "「からです」の前を読もう。",
+  "why": "雪の重さで家がつぶれないようにする{工夫|くふう}だよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "p4-jpn-003",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "practice",
+  "prompt": "「ありがとう」と、ことりは言いました。声は小さかったけれど、耳は赤くなっていました。\nことりの気持ちは？",
+  "choices": [
+   "てれている",
+   "ねむい",
+   "おこっている"
+  ],
+  "answer": 0,
+  "hint": "耳が赤くなるのは、どんなとき？",
+  "why": "お礼を言うのが、少しはずかしかったんだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "test",
+  "prompt": "「{猿|さる}も木から落ちる」と、にた意味は？",
+  "choices": [
+   "{弘法|こうぼう}にも筆のあやまり",
+   "犬も歩けばぼうに当たる",
+   "早起きは三文のとく"
+  ],
+  "answer": 0,
+  "hint": "字の名人が、まちがえることもある。",
+  "why": "どちらも、名人でもしっぱいすることがあるという意味だよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "test",
+  "prompt": "「首を長くする」に合うのは？",
+  "choices": [
+   "せのびをする",
+   "首がいたい",
+   "今か今かと待つ"
+  ],
+  "answer": 2,
+  "hint": "遠くを見ようとするようす。",
+  "why": "楽しみに待つことだよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "test",
+  "prompt": "「はやい時こくに起きる」。「はやい」に合う漢字は？",
+  "choices": [
+   "速い",
+   "林い",
+   "早い"
+  ],
+  "answer": 2,
+  "hint": "スピードではなく、時こくの話。",
+  "why": "時こくが前なら「早い」、スピードなら「速い」だよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "test",
+  "prompt": "「大きな犬が、にわを走る。」の、主語は？",
+  "choices": [
+   "犬が",
+   "走る",
+   "大きな"
+  ],
+  "answer": 0,
+  "hint": "「何が」走る？",
+  "why": "「何が」に当たる「犬が」が主語だよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "ことば"
+  ],
+  "use": "test",
+  "prompt": "「しずかに歩く。」で、「しずかに」がくわしくしているのは？",
+  "choices": [
+   "人",
+   "歩く",
+   "しずか"
+  ],
+  "answer": 1,
+  "hint": "どのように、どうする？",
+  "why": "「歩く」ようすをくわしくしているよ。",
+  "source": "自作",
+  "ability": "知識",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "とうまは、かさを開こうとして、手を止めました。ほねの間に、小さなクモが糸をはっていたのです。とうまは、ぼうしを深くかぶって、雨の中へ走り出しました。\nとうまが、かさを使わなかったのは、なぜ？",
+  "choices": [
+   "雨がやんだから",
+   "クモのすを、こわしたくなかったから",
+   "かさがきらいだから"
+  ],
+  "answer": 1,
+  "hint": "かさの中に、何がいた？",
+  "why": "クモが糸をはっていたので、そっとしておいたと読み取れるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "こんにゃくは、いもから作られます。生のいもには、えぐみがありますが、{石灰|せっかい}をとかした水などをまぜてかためると、食べられるようになります。\n生のままでは食べにくいのは、なぜ？",
+  "choices": [
+   "かたまっているから",
+   "白いから",
+   "えぐみがあるから"
+  ],
+  "answer": 2,
+  "hint": "「生のいもには」の後を読もう。",
+  "why": "「えぐみがあります」と書いてあるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "夕食のあと、さきは皿を二まい運びました。次の日は四まい。その次の日は、だまって、ぜんぶ運びました。母は何も言わず、さきのすきなりんごをむきました。\n母の気持ちは？",
+  "choices": [
+   "おこっている",
+   "気づいていない",
+   "うれしく思っている"
+  ],
+  "answer": 2,
+  "hint": "すきなりんごをむいたのは、なぜ？",
+  "why": "ことばはなくても、りんごに気持ちが表れているね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-013",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "つばさの大きな鳥は、風に乗って、あまりはばたかずに遠くまでとびます。小さな鳥は、はばたく回数が多く、すばやく向きをかえられます。\n向きをすばやくかえられるのは？",
+  "choices": [
+   "どちらも同じ",
+   "小さな鳥",
+   "つばさの大きな鳥"
+  ],
+  "answer": 1,
+  "hint": "二つの文を分けて読もう。",
+  "why": "二つ目の文に「小さな鳥は」と書いてあるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-014",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "「あと五分」。先生が言いました。みなみは、答えを全部書き終えていました。えんぴつをおこうとして、もう一度、問題を読みました。「小さいじゅんに書きましょう」。みなみは、いそいで消しゴムを取りました。\nみなみは、何に気づいた？",
+  "choices": [
+   "えんぴつがなかった",
+   "ならべるじゅん番をまちがえていた",
+   "時間が終わっていた"
+  ],
+  "answer": 1,
+  "hint": "もう一度読んだのは、問題のどこ？",
+  "why": "「小さいじゅんに」を読み直して、まちがいに気づいたんだね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-jpn-015",
+  "version": 1,
+  "grade": 3,
+  "subject": "国語",
+  "skills": [
+   "読解"
+  ],
+  "use": "test",
+  "prompt": "天気よほうの「雨のかくりつ30％」は、雨の強さを表す数字ではありません。同じよほうが100回出たとき、およそ30回は雨がふる、という意味です。\n「30％」が表すのは？",
+  "choices": [
+   "雨の時間",
+   "雨のふりやすさ",
+   "雨の強さ"
+  ],
+  "answer": 1,
+  "hint": "「ではありません」に気をつけよう。",
+  "why": "強さではなく、どのくらい雨になりやすいかを表しているよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "チョウの育つじゅん番は？",
+  "choices": [
+   "たまご→さなぎ→よう虫→せい虫",
+   "たまご→よう虫→さなぎ→せい虫",
+   "よう虫→たまご→せい虫→さなぎ"
+  ],
+  "answer": 1,
+  "hint": "さなぎの前は、葉を食べているよ。",
+  "why": "チョウは、さなぎになってから、せい虫になるよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "バッタのように、さなぎにならずに育つのは？",
+  "choices": [
+   "チョウ",
+   "カブトムシ",
+   "トンボ"
+  ],
+  "answer": 2,
+  "hint": "水の中で育つ虫がいるよ。",
+  "why": "トンボは、さなぎにならずにせい虫になるよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "かげの向きが、朝から夕方へかわるのは、なぜ？",
+  "choices": [
+   "風がふくから",
+   "かげが生きているから",
+   "太陽の見える方角がかわるから"
+  ],
+  "answer": 2,
+  "hint": "光の来る方が動くと？",
+  "why": "太陽の見える{位置|いち}がかわると、かげの向きもかわるよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "太陽は、東から出て、どこを通って西へしずむ？",
+  "choices": [
+   "真下",
+   "北の空",
+   "南の空"
+  ],
+  "answer": 2,
+  "hint": "日本で、昼に太陽が高く見える方角は？",
+  "why": "日本では、南の空の高い所を通るよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "じしゃくの、NきょくとNきょくを近づけると？",
+  "choices": [
+   "しりぞけ合う",
+   "何もおきない",
+   "引き合う"
+  ],
+  "answer": 0,
+  "hint": "同じきょくどうしだよ。",
+  "why": "同じきょくはしりぞけ合い、ちがうきょくは引き合うよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "電気を通す物は？",
+  "choices": [
+   "わりばし",
+   "アルミニウムはく",
+   "ガラス"
+  ],
+  "answer": 1,
+  "hint": "金ぞくはどれ？",
+  "why": "アルミニウムは金ぞくなので、電気を通すよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "じしゃくにつかないのは？",
+  "choices": [
+   "アルミかん（かん全体がアルミの物）",
+   "鉄くぎ",
+   "スチールかん"
+  ],
+  "answer": 0,
+  "hint": "鉄でできていない物は？",
+  "why": "アルミニウムは、じしゃくにつかないよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "虫めがねで、太陽を見てはいけないのは、なぜ？",
+  "choices": [
+   "太陽がにげるから",
+   "虫めがねがよごれるから",
+   "目をいためるから"
+  ],
+  "answer": 2,
+  "hint": "光を一か所に集めるはたらきがあるよ。",
+  "why": "強い光が集まり、目をひどくいためるので、ぜったいに見ないでね。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-013",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "糸電話で話しているとき、糸をつまむと？",
+  "choices": [
+   "聞こえなくなる",
+   "声が大きくなる",
+   "声が高くなる"
+  ],
+  "answer": 0,
+  "hint": "音は、糸の何でつたわる？",
+  "why": "ふるえが止まって、つたわらなくなるよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-014",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "同じ大きさの、鉄の玉と木の玉。重いのは？",
+  "choices": [
+   "鉄の玉",
+   "同じ重さ",
+   "木の玉"
+  ],
+  "answer": 0,
+  "hint": "大きさが同じでも、ざいりょうがちがうよ。",
+  "why": "同じ体せきでも、物によって重さがちがうよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-sci-015",
+  "version": 1,
+  "grade": 3,
+  "subject": "理科",
+  "skills": [
+   "観察"
+  ],
+  "use": "test",
+  "prompt": "ホウセンカのからだは、根・葉と、あと一つは？",
+  "choices": [
+   "はね",
+   "つばさ",
+   "くき"
+  ],
+  "answer": 2,
+  "hint": "葉をささえている所。",
+  "why": "植物のからだは、根・くき・葉からできているよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "地図記号で「文」の形は、何を表す？",
+  "choices": [
+   "病院",
+   "ゆうびん局",
+   "学校"
+  ],
+  "answer": 2,
+  "hint": "文字を習う所は？",
+  "why": "「文」は、小学校や中学校を表すよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "地図記号で、丸の中に「〒」は？",
+  "choices": [
+   "消ぼうしょ",
+   "市役所",
+   "ゆうびん局"
+  ],
+  "answer": 2,
+  "hint": "手紙に書く記号と同じ。",
+  "why": "〒は、ゆうびんの記号だよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "地図で、{方位|ほうい}の記号がないとき、ふつう上はどの方角？",
+  "choices": [
+   "北",
+   "南",
+   "東"
+  ],
+  "answer": 0,
+  "hint": "多くの地図の決まりだよ。",
+  "why": "{方位|ほうい}記号がなければ、上を北と考えるよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "119番に電話したら、さいしょにつたえることは？",
+  "choices": [
+   "天気",
+   "火事か、きゅうきゅうか",
+   "すきな食べ物"
+  ],
+  "answer": 1,
+  "hint": "どの車が出るか決めるため。",
+  "why": "まず「火事です」か「きゅうきゅうです」とつたえ、場所を言うよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "消火せんが、町のあちこちにあるのは？",
+  "choices": [
+   "火事のとき、近くで水を使えるように",
+   "遊ぶため",
+   "車を止めるため"
+  ],
+  "answer": 0,
+  "hint": "火を消すには何がいる？",
+  "why": "どこで火事がおきても、水を使えるようにするためだよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "工場で、白いぼうしや手あらいが{大切|たいせつ}なのは？",
+  "choices": [
+   "早く帰るため",
+   "かっこよくするため",
+   "食べ物を、きれいで安全に作るため"
+  ],
+  "answer": 2,
+  "hint": "食べる人のことを考えよう。",
+  "why": "かみの毛やばいきんが入らないようにする{工夫|くふう}だよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "農家の人が、作物を作る時期をずらすのは？",
+  "choices": [
+   "長い期間、とどけられるようにするため",
+   "休まないため",
+   "雨をよぶため"
+  ],
+  "answer": 0,
+  "hint": "一度にぜんぶできたら、どうなる？",
+  "why": "少しずつ、長い間、出荷できるからだよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "店のちらしで、一番分かることは？",
+  "choices": [
+   "店の人の年れい",
+   "商品のねだんと、売り出しの日",
+   "明日の天気"
+  ],
+  "answer": 1,
+  "hint": "ちらしには何が書いてある？",
+  "why": "ねだんや日づけが書いてあるので、買い物の計画に使えるね。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-013",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "昔のせんたく板は、何に使った？",
+  "choices": [
+   "字を書く",
+   "魚を切る",
+   "手で服をあらう"
+  ],
+  "answer": 2,
+  "hint": "でこぼこした板だよ。",
+  "why": "でこぼこに服をこすって、よごれを落としたよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-014",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "市役所の仕事に入るのは？",
+  "choices": [
+   "ごみの集め方を決めたり、とどけを受けつけたりする",
+   "手じゅつをする",
+   "パンを売る"
+  ],
+  "answer": 0,
+  "hint": "くらす人みんなに{関|かか}わる仕事。",
+  "why": "市のみんなのくらしをささえる仕事をしているよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-soc-015",
+  "version": 1,
+  "grade": 3,
+  "subject": "社会",
+  "skills": [
+   "くらし"
+  ],
+  "use": "test",
+  "prompt": "北へ1km、東へ1km進むと、はじめの場所から見てどの方角？",
+  "choices": [
+   "北東",
+   "南西",
+   "北西"
+  ],
+  "answer": 0,
+  "hint": "北と東の間だよ。",
+  "why": "北と東の、まん中の方角が北東だよ。",
+  "source": "自作",
+  "ability": "理解",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"Good morning.\" に合う時間は？",
+  "choices": [
+   "夜",
+   "昼",
+   "朝"
+  ],
+  "answer": 2,
+  "hint": "morning は朝。",
+  "why": "朝のあいさつだよ。",
+  "en": "Good morning.",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "「ねこ」は{英語|えいご}で？",
+  "choices": [
+   "cat",
+   "dog",
+   "bird"
+  ],
+  "answer": 0,
+  "hint": "c から始まるよ。",
+  "why": "cat だよ。",
+  "en": "cat",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"I can swim.\" の意味は？",
+  "choices": [
+   "泳げます",
+   "泳ぎません",
+   "走ります"
+  ],
+  "answer": 0,
+  "hint": "can は「できる」。",
+  "why": "「わたしは泳げます」だよ。",
+  "en": "I can swim.",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"What time is it?\" は、何を聞いている？",
+  "choices": [
+   "ねだん",
+   "天気",
+   "時こく"
+  ],
+  "answer": 2,
+  "hint": "time は時間。",
+  "why": "「何時ですか」だよ。",
+  "en": "What time is it?",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "曜日の \"Sunday\" は？",
+  "choices": [
+   "月曜日",
+   "日曜日",
+   "土曜日"
+  ],
+  "answer": 1,
+  "hint": "sun は太陽、「日」だね。",
+  "why": "Sunday は日曜日だよ。",
+  "en": "Sunday",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "「すわってください」は？",
+  "choices": [
+   "Open the door.",
+   "Stand up, please.",
+   "Sit down, please."
+  ],
+  "answer": 2,
+  "hint": "down は「下へ」。",
+  "why": "Sit down, please. だよ。",
+  "en": "Sit down, please.",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"It is under the desk.\" どこにある？",
+  "choices": [
+   "つくえの下",
+   "つくえの中",
+   "つくえの上"
+  ],
+  "answer": 0,
+  "hint": "under は「下に」。",
+  "why": "under the desk は「つくえの下」だよ。",
+  "en": "It is under the desk.",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "12を{英語|えいご}で？",
+  "choices": [
+   "two",
+   "twenty",
+   "twelve"
+  ],
+  "answer": 2,
+  "hint": "eleven の次。",
+  "why": "twelve だよ。twenty は20。",
+  "en": "twelve",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-013",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"I don't like milk.\" の意味は？",
+  "choices": [
+   "牛にゅうがすきではありません",
+   "牛にゅうがすきです",
+   "牛にゅうをください"
+  ],
+  "answer": 0,
+  "hint": "don't は「〜しない」。",
+  "why": "「すきではない」とつたえる文だよ。",
+  "en": "I don't like milk.",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-014",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "「お元気ですか？」に近いのは？",
+  "choices": [
+   "Where are you?",
+   "How are you?",
+   "Who are you?"
+  ],
+  "answer": 1,
+  "hint": "how は「どのよう」。",
+  "why": "How are you? だよ。",
+  "en": "How are you?",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-eng-015",
+  "version": 1,
+  "grade": 3,
+  "subject": "英語",
+  "skills": [
+   "会話"
+  ],
+  "use": "test",
+  "prompt": "\"Where is the station?\" は、何をたずねている？",
+  "choices": [
+   "駅の名前",
+   "電車の時こく",
+   "駅の場所"
+  ],
+  "answer": 2,
+  "hint": "where は「どこ」。",
+  "why": "「駅はどこですか」だよ。",
+  "en": "Where is the station?",
+  "source": "自作",
+  "ability": "伝達",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-005",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "色紙が34まいあります。18まい使うと、のこりは？",
+  "choices": [
+   "26まい",
+   "16まい",
+   "52まい"
+  ],
+  "answer": 1,
+  "hint": "使うと、ふえる？ へる？",
+  "why": "34−18＝16まいだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-006",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "どんぐりが52こあります。27こ使うと、のこりは？",
+  "choices": [
+   "25こ",
+   "35こ",
+   "79こ"
+  ],
+  "answer": 0,
+  "hint": "使うと、ふえる？ へる？",
+  "why": "52−27＝25こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-007",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "ビーズが81こあります。36こ使うと、のこりは？",
+  "choices": [
+   "117こ",
+   "45こ",
+   "55こ"
+  ],
+  "answer": 1,
+  "hint": "使うと、ふえる？ へる？",
+  "why": "81−36＝45こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-008",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "白い花は46本です。白い花は、赤い花より19本多いです。赤い花は何本？",
+  "choices": [
+   "19本",
+   "65本",
+   "27本"
+  ],
+  "answer": 2,
+  "hint": "多いのは、どちら？",
+  "why": "白い花の方が多いので、46−19＝27本だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-009",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "大きい箱は63こです。大きい箱は、小さい箱より25こ多いです。小さい箱は何こ？",
+  "choices": [
+   "25こ",
+   "38こ",
+   "88こ"
+  ],
+  "answer": 1,
+  "hint": "多いのは、どちら？",
+  "why": "大きい箱の方が多いので、63−25＝38こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-010",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "兄は37まいです。兄は、弟より16まい多いです。弟は何まい？",
+  "choices": [
+   "53まい",
+   "16まい",
+   "21まい"
+  ],
+  "answer": 2,
+  "hint": "多いのは、どちら？",
+  "why": "兄の方が多いので、37−16＝21まいだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-011",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "あめが1ふくろに7こずつ、6ふくろあります。4こ食べたり使ったりすると、のこりは？",
+  "choices": [
+   "46こ",
+   "38こ",
+   "42こ"
+  ],
+  "answer": 1,
+  "hint": "先に、ぜんぶの数。",
+  "why": "7×6＝42。42−4＝38こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-012",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "シールが1ふくろに8まいずつ、5ふくろあります。9まい食べたり使ったりすると、のこりは？",
+  "choices": [
+   "31まい",
+   "49まい",
+   "40まい"
+  ],
+  "answer": 0,
+  "hint": "先に、ぜんぶの数。",
+  "why": "8×5＝40。40−9＝31まいだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-013",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "くりが1ふくろに6こずつ、9ふくろあります。12こ食べたり使ったりすると、のこりは？",
+  "choices": [
+   "66こ",
+   "42こ",
+   "54こ"
+  ],
+  "answer": 1,
+  "hint": "先に、ぜんぶの数。",
+  "why": "6×9＝54。54−12＝42こだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-014",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "長いす1つに5人ずつすわります。38人では、長いすはいくつ？",
+  "choices": [
+   "8つ",
+   "33つ",
+   "7つ"
+  ],
+  "answer": 0,
+  "hint": "あまりは、どうする？",
+  "why": "38÷5＝7あまり3。のこりの分もいるので8つだよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-015",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "{卵|たまご}を8こずつ箱に入れます。45こをぜんぶ入れるには、箱はいくつ？",
+  "choices": [
+   "5箱",
+   "6箱",
+   "37箱"
+  ],
+  "answer": 1,
+  "hint": "あまりは、どうする？",
+  "why": "45÷8＝5あまり5。のこりの分もいるので6箱だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-016",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "1こ120円のおかしを6こ買い、1000円を出しました。おつりは？",
+  "choices": [
+   "280円",
+   "720円",
+   "880円"
+  ],
+  "answer": 0,
+  "hint": "代金を先に出そう。",
+  "why": "120×6＝720。1000−720＝280円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-017",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "文章題"
+  ],
+  "use": "test",
+  "prompt": "1こ95円のおかしを4こ買い、500円を出しました。おつりは？",
+  "choices": [
+   "405円",
+   "120円",
+   "380円"
+  ],
+  "answer": 1,
+  "hint": "代金を先に出そう。",
+  "why": "95×4＝380。500−380＝120円だよ。",
+  "source": "自作",
+  "ability": "思考",
+  "format": "choice",
+  "level": 2
+ },
+ {
+  "id": "test-math-018",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "3kmは何m？",
+  "choices": [
+   "1003m",
+   "3000m",
+   "30000m"
+  ],
+  "answer": 1,
+  "hint": "1kmは1000m。",
+  "why": "1000×3＝3000mだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-019",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "6Lは何mL？",
+  "choices": [
+   "60000mL",
+   "1006mL",
+   "6000mL"
+  ],
+  "answer": 2,
+  "hint": "1Lは1000mL。",
+  "why": "1000×6＝6000mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-020",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "5kgは何g？",
+  "choices": [
+   "50000g",
+   "5000g",
+   "1005g"
+  ],
+  "answer": 1,
+  "hint": "1kgは1000g。",
+  "why": "1000×5＝5000gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-021",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "4分は何秒？",
+  "choices": [
+   "64秒",
+   "2400秒",
+   "240秒"
+  ],
+  "answer": 2,
+  "hint": "1分は60秒。",
+  "why": "60×4＝240秒だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-022",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "7cmは何mm？",
+  "choices": [
+   "700mm",
+   "17mm",
+   "70mm"
+  ],
+  "answer": 2,
+  "hint": "1cmは10mm。",
+  "why": "10×7＝70mmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-023",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "10時35分から50分後は？",
+  "choices": [
+   "11時5分",
+   "11時35分",
+   "11時25分"
+  ],
+  "answer": 2,
+  "hint": "11時まで、あと何分？",
+  "why": "25分で11時。のこり25分で11時25分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-024",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "2時40分から45分後は？",
+  "choices": [
+   "3時5分",
+   "3時35分",
+   "3時25分"
+  ],
+  "answer": 2,
+  "hint": "3時まで、あと何分？",
+  "why": "20分で3時。のこり25分で3時25分だよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-025",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "2Lのお茶から、300mLと550mLを飲みました。のこりは？",
+  "choices": [
+   "850mL",
+   "1150mL",
+   "1700mL"
+  ],
+  "answer": 1,
+  "hint": "2Lを、mLになおそう。",
+  "why": "2000−850＝1150mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-026",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "3Lのお茶から、400mLと1300mLを飲みました。のこりは？",
+  "choices": [
+   "1300mL",
+   "1700mL",
+   "2600mL"
+  ],
+  "answer": 0,
+  "hint": "3Lを、mLになおそう。",
+  "why": "3000−1700＝1300mLだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-027",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "たて4cm、よこ11cmの長方形。まわりの長さは？",
+  "choices": [
+   "30cm",
+   "15cm",
+   "44cm"
+  ],
+  "answer": 0,
+  "hint": "{辺|へん}は、いくつある？",
+  "why": "4＋11＝15。その2つ分で30cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-028",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "たて7cm、よこ8cmの長方形。まわりの長さは？",
+  "choices": [
+   "15cm",
+   "56cm",
+   "30cm"
+  ],
+  "answer": 2,
+  "hint": "{辺|へん}は、いくつある？",
+  "why": "7＋8＝15。その2つ分で30cmだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-029",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "250gの入れ物にみかんを入れると、900g。みかんの重さは？",
+  "choices": [
+   "900g",
+   "1150g",
+   "650g"
+  ],
+  "answer": 2,
+  "hint": "全体から、入れ物をひこう。",
+  "why": "900−250＝650gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
+ },
+ {
+  "id": "test-math-030",
+  "version": 1,
+  "grade": 3,
+  "subject": "算数",
+  "skills": [
+   "単位"
+  ],
+  "use": "test",
+  "prompt": "180gの入れ物にみかんを入れると、650g。みかんの重さは？",
+  "choices": [
+   "650g",
+   "470g",
+   "830g"
+  ],
+  "answer": 1,
+  "hint": "全体から、入れ物をひこう。",
+  "why": "650−180＝470gだよ。",
+  "source": "自作",
+  "ability": "基礎",
+  "format": "choice",
+  "level": 1
  }
 ];

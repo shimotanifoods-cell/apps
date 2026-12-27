@@ -14,6 +14,9 @@ function checkItem(q,ids){
  if(!Array.isArray(q.skills)||!q.skills.length||q.skills.some(s=>typeof s!=='string'||!s))e.push('skills が正しくありません')
  if(!Array.isArray(q.choices)||q.choices.length<2||q.choices.length>6||q.choices.some(c=>typeof c!=='string'||!c.trim()))e.push('答えは2〜6こ必要です')
  else{if(new Set(q.choices.map(plain)).size!==q.choices.length)e.push('同じ答えがあります');if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.choices.length)e.push('正解の番号が範囲の外です')}
+ if(q.level!==undefined&&![1,2,3].includes(q.level))e.push('むずかしさは 1〜3 です')
+ for(const k of['ability','format'])if(q[k]!==undefined&&(typeof q[k]!=='string'||q[k].length>20))e.push(k+' が正しくありません')
+ if(q.grade!==undefined&&!(Number.isInteger(q.grade)&&q.grade>=1&&q.grade<=12))e.push('grade は 1〜12 です')
  const all=[q.prompt,q.hint,q.why,q.en,q.source,...(Array.isArray(q.choices)?q.choices:[]),...(Array.isArray(q.skills)?q.skills:[])].join(' ')
  if(/<\s*[a-z!\/]|javascript:/i.test(all))e.push('HTMLのタグは使えません')
  return e
@@ -29,5 +32,5 @@ const Mat={
  lastSeen(id){let d='';for(const l of S.log)if(l.qid===id&&l.date>d)d=l.date;return d},
  // まちがえた問題と同じ力の「べつの問題」。まだ見ていないものを先に。
  another(r){const used=new Set(S.reviews.map(x=>x.qid).filter(Boolean));const c=this.live().filter(i=>i.use!=='test'&&i.id!==r.from&&i.subject===r.subject&&i.skills.includes(r.skill))
-  const key=i=>[this.lastSeen(i.id),used.has(i.id)?1:0,i.use==='day'?1:0,i.use==='day'?String(99-+i.id.slice(1,3)):i.id].join('|');return c.sort((a,b)=>key(a)<key(b)?-1:1)[0]}
+  const key=i=>[this.lastSeen(i.id),used.has(i.id)?1:0,i.use==='day'?1:0,i.use==='day'?String(99-(+i.id.slice(1,3)||0)).padStart(2,'0'):i.id].join('|');return c.sort((a,b)=>key(a)<key(b)?-1:1)[0]}
 }
