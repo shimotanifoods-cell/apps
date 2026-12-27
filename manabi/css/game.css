@@ -55,3 +55,4 @@
 .maker .stage{background:linear-gradient(#ffe9f2,#eee6ff);border-radius:20px;padding:10px}
 @media(max-width:600px){.rpg section{padding:14px}.tbig{width:150px}.tme{width:92px}.tstage{height:170px}.stages svg{width:64px;height:62px}.stages li{font-size:13px}}
 .petrow{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}.petrow .bigpet{width:132px}
+.obj{display:grid!important;justify-items:center}.obj span{width:max-content}.obj.post{width:auto!important}
