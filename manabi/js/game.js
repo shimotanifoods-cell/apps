@@ -1,7 +1,7 @@
 // ごほうびのルール。学習の成績や能力評価とは別のデータ（S.game）で動く。減らす処理は持たない（買い物のコインだけ）。
 'use strict'
 const Game={
- on:()=>S.settings.style!=='simple',R:GAME.rules,
+ on:()=>!!(THEMES.find(t=>t.id===S.settings.style)||THEMES[0]).game,R:GAME.rules,
  blank:()=>({v:1,made:false,avatar:{skin:0,hair:'bob',hairColor:'choco',color:'sakura',outfit:'o-dress',acc:'a-ribbon',tool:'t-none',job:'adventurer'},exp:0,coin:0,pets:[],pet:0,owned:[],placed:{},paid:{},ledger:[],journal:[],days:[],chests:0,badges:{},title:'t-0'}),
  // 足りない項目を足し、こわれた値を直す。前の版の学習記録があれば、その分を一度だけ数える
  norm(){const b=this.blank(),o=S.game&&typeof S.game==='object'?S.game:{},num=(v,m=1e7)=>Number.isFinite(v)&&v>0?Math.min(Math.floor(v),m):0,g={...b,...o},fresh=!o.v
