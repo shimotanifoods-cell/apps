@@ -1,6 +1,6 @@
 // 教材の読み出し・検証・版の管理。画面を変えずに教材をふやせる。
 'use strict'
-const FORMATS={choice:true},USES={practice:'練習',day:'30日コース',test:'テスト専用'}
+const USES={practice:'練習',day:'30日コース',test:'テスト専用'}
 const plain=s=>String(s??'').replace(/\{([^{}|]+)\|[^{}|]+\}/g,'$1')
 function checkItem(q,ids){
  const e=[],str=(k,max)=>{if(typeof q[k]!=='string'||!q[k].trim())e.push(k+' が空です');else if(q[k].length>max)e.push(k+' が長すぎます')}
@@ -12,8 +12,7 @@ function checkItem(q,ids){
  if(!(q.use in USES))e.push('use が正しくありません')
  if(!Number.isInteger(q.version)||q.version<1)e.push('version が正しくありません')
  if(!Array.isArray(q.skills)||!q.skills.length||q.skills.some(s=>typeof s!=='string'||!s))e.push('skills が正しくありません')
- if(!Array.isArray(q.choices)||q.choices.length<2||q.choices.length>6||q.choices.some(c=>typeof c!=='string'||!c.trim()))e.push('答えは2〜6こ必要です')
- else{if(new Set(q.choices.map(plain)).size!==q.choices.length)e.push('同じ答えがあります');if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.choices.length)e.push('正解の番号が範囲の外です')}
+ const F=FORMATS[q.format||'choice'];if(!F)e.push('形式「'+q.format+'」には対応していません');else e.push(...F.check(q))
  if(q.level!==undefined&&![1,2,3].includes(q.level))e.push('むずかしさは 1〜3 です')
  for(const k of['ability','format'])if(q[k]!==undefined&&(typeof q[k]!=='string'||q[k].length>20))e.push(k+' が正しくありません')
  if(q.grade!==undefined&&!(Number.isInteger(q.grade)&&q.grade>=1&&q.grade<=17))e.push('grade は 1〜17 です')

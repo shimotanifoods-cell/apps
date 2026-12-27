@@ -2,27 +2,26 @@
 'use strict'
 const CAUSES=['読みちがい','式の立て方','計算','単位','説明','うっかり','まだ分からない']
 const FLOWER='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#c04a72">'+[0,72,144,216,288].map(a=>`<path transform="rotate(${a} 20 20)" d="M20 20C12 15 12 6 17 2L20 5L23 2C28 6 28 15 20 20Z"/>`).join('')+'</g></svg>'
-function record(q,chose,ok,mode,extra={}){const l={id:uid('log'),date:today(),time:Date.now(),qid:q.id,version:q.version,grade:q.grade||3,subject:q.subject,skill:q.skills[0],prompt:plain(q.prompt),chose:chose===null?'':plain(q.choices[chose]),answer:plain(q.choices[q.answer]),ok,hint:false,tries:1,mode,cause:'',note:'',...extra};S.log.push(l);if(!ok)schedule(q,l);return l}
+function record(q,chose,ok,mode,extra={}){const l={id:uid('log'),date:today(),time:Date.now(),qid:q.id,version:q.version,grade:q.grade||3,subject:q.subject,skill:q.skills[0],prompt:plain(q.prompt),chose:chose===null?'':plain(fmt(q).show(q,chose)),answer:plain(fmt(q).text(q)),ok,hint:false,tries:1,mode,cause:'',note:'',...extra};S.log.push(l);if(!ok)schedule(q,l);return l}
 // まちがいから、よく日と7日後にべつの問題を出す
 function schedule(q,l){for(const n of[1,7]){const due=plus(n);if(!S.reviews.some(r=>!r.done&&r.skill===q.skills[0]&&r.subject===q.subject&&r.due===due))S.reviews.push({id:uid('rev'),log:l.id,from:q.id,subject:q.subject,skill:q.skills[0],due,rephrase:false,done:''})}Store.save('reviews')}
 function setCause(l,c){l.cause=c;Store.touch(l);const rw=Game.reflect(l);S.reviews.forEach(r=>{if(r.log===l.id&&!r.done)r.rephrase=c==='読みちがい'});Store.save('log','reviews');FX.toast([...(rw?.exp?[{t:'＋'+rw.exp+' けいけんち',d:'まよった所を見つけたね。'}]:[]),...(rw?.news||[])])}
 const causeSelect=l=>`<label class="tag">どこでまよった？ <select data-cause="${esc(l.id)}">${opts([['','えらばなくてもいいよ'],...CAUSES],l.cause)}</select></label>`
 function bindCauses(root){$$('[data-cause]',root).forEach(s=>s.onchange=()=>{const l=S.log.find(x=>x.id===s.dataset.cause);if(l)setCause(l,s.value)})}
-function qcard(q,{mode,n,rephrase,onDone}={}){
+function qcard(q,{mode,n,rephrase,onDone}={}){const F=fmt(q)
  const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n?n+'　':''}${esc(q.subject)}・${esc(q.skills[0])}</div><p class="prompt">${ruby(q.prompt)}</p>
  ${rephrase?'<div class="say"><label>先に、何を聞かれているか、自分のことばで書こう。声に出すだけでもいいよ。<textarea class="re"></textarea></label></div>':''}
- <div class="choices">${q.choices.map((t,i)=>`<button data-i="${i}">${ruby(t)}</button>`).join('')}</div>
+ ${F.html(q)}
  <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.voice?'<button class="small vo">声で聞く</button>':''}</div><div class="out" role="status"></div></div>`)
  const out=$('.out',c);let log=null,hint=false
  $('.hintb',c).onclick=()=>{hint=true;if(!log?.ok&&!c.dataset.done)out.innerHTML=Teach.say(q,ruby(q.hint),'ask')}
  $('.hintb',c).after(Tutor.button(q,c,()=>hint=true))
- $('.vo',c)?.addEventListener('click',()=>speakJa(q.prompt+'。'+(c.dataset.done?q.why:q.choices.join('。'))))
+ $('.vo',c)?.addEventListener('click',()=>speakJa(q.prompt+'。'+(c.dataset.done?q.why:(q.choices||[]).join('。'))))
  $('.talk',c)?.addEventListener('click',()=>speak(q.en,out))
- $$('.choices button',c).forEach(b=>b.onclick=()=>{
-  const i=+b.dataset.i,ok=i===q.answer
+ F.bind(c,q,(i,b)=>{if(c.dataset.done)return;const ok=F.ok(q,i)
   if(!log)log=record(q,i,ok,mode,{hint,note:$('.re',c)?.value||''});else log.tries++
-  if(!ok){b.disabled=true;b.classList.add('wrong');out.innerHTML=Teach.say(q,'もう一度考えよう。'+ruby(q.hint))}
-  else{c.dataset.done=1;log.solved=true;b.classList.add('right');$$('.choices button',c).forEach(x=>x.disabled=true);$('.hintb',c).disabled=$('.ask',c).disabled=true
+  if(!ok){F.mark(c,b,false);out.innerHTML=Teach.say(q,'もう一度考えよう。'+ruby(q.hint))}
+  else{c.dataset.done=1;log.solved=true;F.mark(c,b,true);$('.hintb',c).disabled=$('.ask',c).disabled=true
    out.innerHTML=Teach.say(q,'○ '+(log.tries>1?'あきらめずに見つけたね。':'')+ruby(q.why),true)+(log.ok?'':causeSelect(log));bindCauses(out);const re=$('.re',c)?.value;if(re)log.note=re;onDone?.(log);const rw=Game.question(q,log,mode);FX.show(rw,b,out);Adapt.answered(log,out);FX.ok();FX.burst(b);const dd=allDays().find(x=>x.items.includes(q.id));if(dd)FX.show(Game.day(dd),null,out)}
   Store.save('log')})
  return c}
@@ -82,20 +81,20 @@ function viewTest(root,showId){clearInterval(tick)
 function runTest(root,t){
  const s=el(`<section><div class="row between"><h2>テスト　${esc(t.subject)}</h2><span class="timer" role="timer"></span></div><p class="mute st"></p></section>`)
  const stat=()=>{const n=Object.keys(t.ans).length;$('.st',s).textContent='答えた '+n+' / '+t.ids.length+(t.hold.length?'　ほりゅう '+t.hold.length:'')}
- t.items.forEach((q,n)=>{const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n+1}　${esc(q.subject)}</div><p class="prompt">${ruby(q.prompt)}</p><div class="choices">${q.choices.map((x,i)=>`<button data-i="${i}" aria-pressed="${t.ans[q.id]===i}" class="${t.ans[q.id]===i?'pick':''}">${ruby(x)}</button>`).join('')}</div><label class="inline" style="margin-top:8px"><input type="checkbox" ${t.hold.includes(q.id)?'checked':''}> ほりゅう（あとで考える）</label></div>`)
-  $$('.choices button',c).forEach(b=>b.onclick=()=>{t.ans[q.id]=+b.dataset.i;$$('.choices button',c).forEach(x=>{x.classList.toggle('pick',x===b);x.setAttribute('aria-pressed',x===b)});Store.save('tests');stat()})
-  $('input',c).onchange=e=>{t.hold=t.hold.filter(x=>x!==q.id);if(e.target.checked)t.hold.push(q.id);Store.save('tests');stat()};s.append(c)})
+ t.items.forEach((q,n)=>{const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n+1}　${esc(q.subject)}</div><p class="prompt">${ruby(q.prompt)}</p>${fmt(q).html(q,t.ans[q.id])}<label class="inline" style="margin-top:8px"><input type="checkbox" ${t.hold.includes(q.id)?'checked':''}> ほりゅう（あとで考える）</label></div>`)
+  fmt(q).bind(c,q,(g,b)=>{if(g===undefined)delete t.ans[q.id];else t.ans[q.id]=g;fmt(q).pick(c,b);Store.save('tests');stat()},true,t.ans[q.id])
+  $('input[type=checkbox]',c).onchange=e=>{t.hold=t.hold.filter(x=>x!==q.id);if(e.target.checked)t.hold.push(q.id);Store.save('tests');stat()};s.append(c)})
  s.append(el('<p class="say">出す前に見直そう。何を聞かれた？ 単位は合っている？</p>'));const b=el('<div class="row"><button class="main sub">答えを出す</button><button class="quit">やめる</button></div>');s.append(b);root.append(s);stat()
  const show=()=>{const left=t.limit*60-Math.floor((Date.now()-t.start)/1000);$('.timer',s).textContent=left>0?'のこり '+Math.floor(left/60)+'分'+String(left%60).padStart(2,'0')+'秒':'時間になったよ。区切りのよい所まででいいよ';if(left<=0)clearInterval(tick)};if(t.limit){show();if(t.limit*60e3>Date.now()-t.start)tick=setInterval(show,1000)}
  $('.quit',b).onclick=async()=>{if(await ask('このテストをやめる？ 答えはのこりません。','やめる','つづける')){S.tests=S.tests.filter(x=>x!==t);await Store.save('tests');go('test')}}
  $('.sub',b).onclick=async()=>{const no=t.ids.length-Object.keys(t.ans).length;if((no||t.hold.length)&&!await ask((no?'まだ答えていない問題が '+no+' 問。':'')+(t.hold.length?'ほりゅうが '+t.hold.length+' 問。':'')+'このまま出す？','出す','もどる'))return
-  t.end=Date.now();t.logs=t.items.map(q=>record(q,t.ans[q.id]??null,t.ans[q.id]===q.answer,'test',{test:t.id}).id);const rw=Game.test(t);t.score=t.items.filter(q=>t.ans[q.id]===q.answer).length;await Store.save('tests','log');go('test',t.id);scrollTo(0,0);FX.show(rw?.exp?{...rw,news:[{t:'＋'+rw.exp+' けいけんち',d:'さいごまでちょうせんしたね。点数とは関係ないよ。'},...rw.news]}:rw)}}
-function testResult(t){const s=el(`<section><div class="tag">${jd(t.date)}　${esc(t.subject)}</div><h2>${t.score} / ${t.ids.length} 問正解</h2><p>まちがいは、つぎの作戦のヒント。まよった所をえらんでおくと、あした、べつの問題でためせるよ。</p>${t.items.map((q,i)=>{const a=t.ans[q.id],ok=a===q.answer,l=S.log.find(x=>x.id===t.logs?.[i]);return`<div class="q"><div class="tag">${i+1}　${esc(q.subject)}</div><p class="prompt">${ruby(q.prompt)}</p><p>${ok?'○ ':a===undefined?'まだ答えていなかった問題　':'えらんだ答え：'}${a===undefined?'':ruby(q.choices[a])}${ok?'':'<br>正しい答え：<b>'+ruby(q.choices[q.answer])+'</b>'}</p><p class="say ${ok?'good':''}">${ruby(q.why)}</p>${!ok&&l?causeSelect(l):''}</div>`}).join('')}</section>`);bindCauses(s);return s}
+  t.end=Date.now();t.logs=t.items.map(q=>record(q,t.ans[q.id]??null,fmt(q).ok(q,t.ans[q.id]),'test',{test:t.id}).id);const rw=Game.test(t);t.score=t.items.filter(q=>fmt(q).ok(q,t.ans[q.id])).length;await Store.save('tests','log');go('test',t.id);scrollTo(0,0);FX.show(rw?.exp?{...rw,news:[{t:'＋'+rw.exp+' けいけんち',d:'さいごまでちょうせんしたね。点数とは関係ないよ。'},...rw.news]}:rw)}}
+function testResult(t){const s=el(`<section><div class="tag">${jd(t.date)}　${esc(t.subject)}</div><h2>${t.score} / ${t.ids.length} 問正解</h2><p>まちがいは、つぎの作戦のヒント。まよった所をえらんでおくと、あした、べつの問題でためせるよ。</p>${t.items.map((q,i)=>{const a=t.ans[q.id],ok=fmt(q).ok(q,a),l=S.log.find(x=>x.id===t.logs?.[i]);return`<div class="q"><div class="tag">${i+1}　${esc(q.subject)}</div><p class="prompt">${ruby(q.prompt)}</p><p>${ok?'○ ':a===undefined?'まだ答えていなかった問題　':'自分の答え：'}${a===undefined?'':ruby(fmt(q).show(q,a))}${ok?'':'<br>正しい答え：<b>'+ruby(fmt(q).text(q))+'</b>'}</p><p class="say ${ok?'good':''}">${ruby(q.why)}</p>${!ok&&l?causeSelect(l):''}</div>`}).join('')}</section>`);bindCauses(s);return s}
 
 // ---- 印刷（答え・名前・写真はのせない）
 const phead=(t,id)=>`<div class="phead"><h1>${t}</h1><span>${esc(id)}　　　月　　　日</span></div>`,box=(t,h)=>`<div class="box" style="height:${h}mm">${t}${/しき|図|文|ことば/.test(t)?sq(h):''}</div>`
 const paperMission=i=>{const w=MISSIONS[i];return phead(ruby(w.title),'ミッション '+w.id)+[['読む','read','聞かれたこと・答え',56],['ためす','try','よそうと、けっか',64],['つたえる','tell','絵やことばで',70]].map(([a,k,b,h])=>`<h2>${a}</h2><p>${ruby(w[k])}</p>${box(b,h)}`).join('')}
-const paperDay=i=>{const d=DAYS[i];return phead('第'+(i+1)+'日',d.id)+d.items.map(Mat.item,Mat).filter(q=>q&&!S.off[q.id]).map((q,n)=>{const story=q.skills[0]==='文章題';return`<div class="pq"><p><b>${n+1}</b>　${ruby(q.prompt)}</p>${q.subject==='算数'?'':`<p class="ch">${q.choices.map((c,i)=>'アイウエオカ'[i]+'　'+ruby(c)).join('<br>')}</p>`}${story?`<div class="grid">${box('だれが・何を・どれだけ・何を聞かれた？',32)}${box('図',32)}${box('しき',18)}${box('答え（単位も）',18)}</div>`:q.skills[0]==='読解'?box('答えと、手がかりになったことば',24):q.skills[0]==='単位'?`<div class="grid">${box('しき・図',26)}${box('答え（単位も）',26)}</div>`:box('答えと、このことばを使った文',20)}</div>`}).join('')+`<h2>画面をはなれて　${ruby(d.title)}</h2><p>${ruby(d.task)}</p>${box('やってみて、分かったこと（絵でもいいよ）',44)}<p class="self">見直し　□ 聞かれたことに答えた　□ 単位を書いた　□ 理由を話した</p>`}
+const paperDay=i=>{const d=DAYS[i];return phead('第'+(i+1)+'日',d.id)+d.items.map(Mat.item,Mat).filter(q=>q&&!S.off[q.id]).map((q,n)=>{const story=q.skills[0]==='文章題';return`<div class="pq"><p><b>${n+1}</b>　${ruby(q.prompt)}</p>${fmt(q).paper(q)?`<p class="ch">${fmt(q).paper(q)}</p>`:''}${story?`<div class="grid">${box('だれが・何を・どれだけ・何を聞かれた？',32)}${box('図',32)}${box('しき',18)}${box('答え（単位も）',18)}</div>`:q.skills[0]==='読解'?box('答えと、手がかりになったことば',24):q.skills[0]==='単位'?`<div class="grid">${box('しき・図',26)}${box('答え（単位も）',26)}</div>`:box('答えと、このことばを使った文',20)}</div>`}).join('')+`<h2>画面をはなれて　${ruby(d.title)}</h2><p>${ruby(d.task)}</p>${box('やってみて、分かったこと（絵でもいいよ）',44)}<p class="self">見直し　□ 聞かれたことに答えた　□ 単位を書いた　□ 理由を話した</p>`}
 function setPaper(html){$('#paper').innerHTML=html}
 function printPaper(html){setPaper(html);if(isIOS()&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))tell('印刷の画面が出ない時は、Safariで同じページを開いて印刷してください。').then(()=>window.print());else window.print()}
 

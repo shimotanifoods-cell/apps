@@ -1,7 +1,7 @@
 // アプリの版と、読みこむファイルの一覧。画面・オフライン・公開の全部がここだけを見る。
 // 教材を足す: packs に1行。機能を足す: scripts に1行。どちらかを変えたら build を1つ上げる。
-;(g=>{const packs=['data/packs/g3-core.js','data/packs/g4-core.js','data/packs/g5-core.js','data/packs/g6-core.js'],
- M=g.MANIFEST={app:'0.6.0',build:1,local:[],
- scripts:['js/core.js','js/ui.js','js/materials.js','js/store.js','js/backup.js',...packs,'data/events.js','data/world.js','data/game.js','data/themes.js','data/changelog.js','js/ai.js','js/art.js','js/game.js','js/adapt.js','js/tutor.js','js/study.js','js/learn.js','js/adventure.js','js/world.js','js/future.js','js/works.js','js/redpen.js','js/growth.js','js/parent.js','js/reader.js','js/sources.js','js/app.js'],
+;(g=>{const packs=['data/packs/g3-core.js','data/packs/g4-core.js','data/packs/g5-core.js','data/packs/g6-core.js','data/packs/g3-plus.js','data/packs/g46-number.js'],
+ M=g.MANIFEST={app:'0.7.0',build:1,local:[],
+ scripts:['js/core.js','js/ui.js','js/formats.js','js/materials.js','js/store.js','js/backup.js',...packs,'data/events.js','data/world.js','data/game.js','data/themes.js','data/changelog.js','js/ai.js','js/art.js','js/game.js','js/adapt.js','js/tutor.js','js/study.js','js/learn.js','js/adventure.js','js/world.js','js/future.js','js/works.js','js/redpen.js','js/growth.js','js/parent.js','js/reader.js','js/sources.js','js/app.js'],
  assets:['./','index.html','practice.html','css/style.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/manifest.js','js/boot.js']}
  M.cache='manabi-'+M.app+'-'+M.build})(self)
