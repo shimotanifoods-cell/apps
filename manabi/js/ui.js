@@ -14,7 +14,6 @@ function ask(msg,yes='はい',no='やめる'){return new Promise(ok=>{const d=el
 const tell=msg=>ask(msg,'とじる','')
 // data-key のついた入力らんを notes に保存する
 function bindNotes(root){$$('[data-key]',root).forEach(x=>{const k=x.dataset.key;if(S.notes[k]!==undefined)x.value=S.notes[k];let t;x.addEventListener('input',()=>{S.notes[k]=x.value;clearTimeout(t);t=setTimeout(()=>Store.save('notes'),250)});x.addEventListener('change',()=>{clearTimeout(t);S.notes[k]=x.value;Store.save('notes')})})}
-function speak(text,out){try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{out.textContent='この端末では、読み上げが使えません。家の人といっしょに読もう。'}}
 const photoBox=()=>`<label>写真をえらぶ（ここで見るだけ。保存も送信もしません）<input type="file" accept="image/*" class="full"></label><img class="photo" alt="えらんだ写真" hidden>`
 function bindPhoto(root){const f=$('input[type=file]',root),im=$('img.photo',root);let u;f.onchange=()=>{if(u)URL.revokeObjectURL(u);u='';im.hidden=true;im.removeAttribute('src');if(f.files[0]){im.src=u=URL.createObjectURL(f.files[0]);im.hidden=false}}}
 function download(name,text){const f=new File([text],name,{type:name.endsWith('.csv')?'text/csv':'application/json'});if(isIOS()&&navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')save()});return}save();function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}

@@ -8,15 +8,19 @@ function schedule(q,l){for(const n of[1,7]){const due=plus(n);if(!S.reviews.some
 function setCause(l,c){l.cause=c;Store.touch(l);const rw=Game.reflect(l);S.reviews.forEach(r=>{if(r.log===l.id&&!r.done)r.rephrase=c==='読みちがい'});Store.save('log','reviews');FX.toast([...(rw?.exp?[{t:'＋'+rw.exp+' けいけんち',d:'まよった所を見つけたね。'}]:[]),...(rw?.news||[])])}
 const causeSelect=l=>`<label class="tag">どこでまよった？ <select data-cause="${esc(l.id)}">${opts([['','えらばなくてもいいよ'],...CAUSES],l.cause)}</select></label>`
 function bindCauses(root){$$('[data-cause]',root).forEach(s=>s.onchange=()=>{const l=S.log.find(x=>x.id===s.dataset.cause);if(l)setCause(l,s.value)})}
+// 画面のことばを、ふりがなの読みで取り出す（ボタンや入力らんは読まない）
+function heard(e){const k=e.cloneNode(true);$$('button,select,textarea,input,label,rp',k).forEach(x=>x.remove());$$('ruby',k).forEach(r=>r.replaceWith($$('rt',r).map(t=>t.textContent).join('')));$$('br',k).forEach(b=>b.replaceWith('\n'));return k.textContent}
 function qcard(q,{mode,n,rephrase,onDone}={}){const F=fmt(q)
  const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n?n+'　':''}${esc(q.subject)}・${esc(q.skills[0])}</div><p class="prompt">${ruby(q.prompt)}</p>
  ${rephrase?'<div class="say"><label>先に、何を聞かれているか、自分のことばで書こう。声に出すだけでもいいよ。<textarea class="re"></textarea></label></div>':''}
  ${F.html(q)}
- <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.voice?'<button class="small vo">声で聞く</button>':''}</div><div class="out" role="status"></div></div>`)
+ <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.read!==false&&Voice.has()?Voice.html('問題を聞く','vo'):''}</div><div class="out" role="status"></div></div>`)
  const out=$('.out',c);let log=null,hint=false
  $('.hintb',c).onclick=()=>{hint=true;if(!log?.ok&&!c.dataset.done)out.innerHTML=Teach.say(q,ruby(q.hint),'ask')}
  $('.hintb',c).after(Tutor.button(q,c,()=>hint=true))
- $('.vo',c)?.addEventListener('click',()=>speakJa(q.prompt+'。'+(c.dataset.done?q.why:(q.choices||[]).join('。'))))
+ Voice.bind($('.vo',c),()=>q.prompt+'。\n'+(q.choices||[]).map((x,i)=>(i+1)+'番。'+x+'。').join('\n'))
+ // せつめいやヒントが出たら、それも聞けるようにする
+ new MutationObserver(()=>{const y=$('.say',out);if(y&&!$('.vb',out))Voice.add(y,()=>y.dataset.v||heard(y),'せつめいを聞く')}).observe(out,{childList:true})
  $('.talk',c)?.addEventListener('click',()=>speak(q.en,out))
  F.bind(c,q,(i,b)=>{if(c.dataset.done)return;const ok=F.ok(q,i)
   if(!log)log=record(q,i,ok,mode,{hint,note:$('.re',c)?.value||''});else log.tries++
@@ -41,10 +45,10 @@ function viewToday(root,di=dayNo()){if(!DAYS.length)return root.append(el('<sect
  const s=el(`<section><div class="row between"><h2>第${di+1}日</h2><button class="small pr">A4で印刷</button></div></section>`)
  $('.pr',s).onclick=()=>printPaper(paperDay(di))
  d.items.map(id=>Mat.item(id)).filter(q=>q&&!S.off[q.id]).forEach((q,i)=>s.append(qcard(q,{mode:'day',n:i+1})))
- s.append(el(`<div class="q"><h3>画面をはなれて　${ruby(d.title)}</h3><p>${ruby(d.task)}</p><label>やってみて、分かったこと・家の人につたえたこと<textarea data-key="talk-${d.id}"></textarea></label><details><summary>おうちの人へ</summary><p>${esc(d.parent)}</p><p class="mute">実測の前に答えを言わず、「どの言葉を足せば分かる？」と聞いてみてください。</p>${photoBox()}</details><button class="main fin">${st.done?'この日はできたよ（'+jd(st.done)+'）':'きょうの分、できた！'}</button></div>`))
- bindPhoto(s);bindNotes(s);$('.fin',s).disabled=!!st.done
+ s.append(el(`<div class="q"><h3>画面をはなれて　${ruby(d.title)}</h3><p>${ruby(d.task)}</p><div class="vt"></div><label>やってみて、分かったこと・家の人につたえたこと<textarea data-key="talk-${d.id}"></textarea></label><details><summary>おうちの人へ</summary><p>${esc(d.parent)}</p><p class="mute">実測の前に答えを言わず、「どの言葉を足せば分かる？」と聞いてみてください。</p>${photoBox()}</details><button class="main fin">${st.done?'この日はできたよ（'+jd(st.done)+'）':'きょうの分、できた！'}</button></div>`))
+ Voice.add($('.vt',s),plain(d.title)+'。\n'+d.task,'課題を聞く');bindPhoto(s);bindNotes(s);$('.fin',s).disabled=!!st.done
  $('.fin',s).onclick=async()=>{const left=$$('.q[data-q]',s).filter(x=>!x.dataset.done).length;if(left&&!await ask('まだの問題が '+left+' 問あるよ。今日はここまでにする？','ここまでにする','つづける'))return;const tx=$('[data-key^="talk-"]',s).value.trim();S.days[d.id]={done:today()};if(tx.length>=5)Game.note('try',tx,{key:'day:'+d.id,label:'第'+(di+1)+'日 '+plain(d.title)});const rw=Game.day(d);await Store.save('days');go('today',di);FX.show(rw?.exp?{...rw,news:[{t:'第'+(di+1)+'日の花がさいたよ',d:tx.length>=5?'書いたことは「ノート」へ。おうちの人にはんこをもらおう。':'今日はここまでで、じゅうぶん。'},...rw.news]}:rw);$('.garden')?.scrollIntoView()}
- root.append(s);if(S.settings.course===25)longCourse(root)
+ root.append(s);oralToday(root);if(S.settings.course===25)longCourse(root)
  const half=Math.floor(di/30)*30,last=Math.ceil(DAYS.length/30)*30,nx=(half+30)%last;root.append(el(`<section class="garden"><div class="row between"><h2>${half?(half+1)+'〜'+(half+30)+'日':'30日'}の花だより</h2>${last>30?`<button class="small hf">${nx+1}〜${nx+30}日を見る</button>`:''}</div>${COURSES.length>1?`<label class="inline">コース <select class="cs">${opts(COURSES.map(c=>[c.id,c.name]),COURSES.find(c=>c.days===DAYS)?.id)}</select></label>`:''}<p class="mute">一日分できたら、花が一つさくよ。休んだ日があってもだいじょうぶ。つづきから始めよう。</p><div class="stamps">${DAYS.map((x,i)=>i<half||i>=half+30?'':`<button data-d="${i}" class="${S.days[x.id]?.done?'done':''} ${i===di?'now':''}" aria-label="${i+1}日目${S.days[x.id]?.done?' できた':''}">${S.days[x.id]?.done?FLOWER:''}<span>${i+1}</span></button>`).join('')}</div></section>`))
  $$('.stamps button',root).forEach(b=>b.onclick=()=>{go('today',+b.dataset.d);scrollTo(0,0)});$('.hf',root)?.addEventListener('click',()=>{go('today',nx);$('.garden').scrollIntoView()});$('.cs',root)?.addEventListener('change',async e=>{S.settings.courseId=e.target.value;PACKS.useCourse(e.target.value);await Store.save('settings');go('today')})}
 
@@ -62,9 +66,9 @@ function viewSubjects(root,sub){Study.bar(root,()=>go('subjects'));const have=SU
 
 const LEVELS=['未確認','一緒にできた','自分でできた','別の場面でもできた']
 function viewMission(root,i){Study.bar(root,()=>go('mission'));const ms=MISSIONS.map((m,k)=>[k,m]).filter(x=>Study.in(x[1]));if(!ms.length)return root.append(el('<section><p>この学年のミッションは、まだありません。</p></section>'));i=i??ms[0][0];const w=MISSIONS[i],nk=/^m[1-7]$/.test(w.id)?+w.id.slice(1)-1:w.id
- const s=el(`<section><div class="row between"><select aria-label="ミッション">${opts(ms.map(([k,m],n)=>[k,(n+1)+'　'+plain(m.title)]),i)}</select><button class="small pr">A4で印刷</button></div><h2 style="margin-top:14px">${ruby(w.title)}</h2>${[['読む','read','聞かれたことは何かな'],['ためす','try','よそうしてから、やってみよう'],['つたえる','tell','絵やことばで']].map(([a,k,b])=>`<div class="q"><h3>${a}　<span class="mute">${b}</span></h3><p>${ruby(w[k])}</p></div>`).join('')}
+ const s=el(`<section><div class="row between"><select aria-label="ミッション">${opts(ms.map(([k,m],n)=>[k,(n+1)+'　'+plain(m.title)]),i)}</select><button class="small pr">A4で印刷</button></div><h2 style="margin-top:14px">${ruby(w.title)}</h2>${[['読む','read','聞かれたことは何かな'],['ためす','try','よそうしてから、やってみよう'],['つたえる','tell','絵やことばで']].map(([a,k,b])=>`<div class="q"><h3>${a}　<span class="mute">${b}</span></h3><p>${ruby(w[k])}</p><div class="vt" data-t="${k}"></div></div>`).join('')}
  <details><summary>おうちの人の記録・写真で見直す</summary>${photoBox()}<p class="say">${esc(w.parent)}</p>${['読解','測る・観察','計算','書く','説明','工夫して再挑戦'].map((x,k)=>`<label>${x} <select data-key="d${nk}_${k}">${opts(LEVELS)}</select></label>`).join('')}<label>できたこと・次にためすこと<textarea data-key="note${nk}"></textarea></label></details></section>`)
- $('select',s).onchange=e=>go('mission',+e.target.value);$('.pr',s).onclick=()=>printPaper(paperMission(i));bindPhoto(s);bindNotes(s);root.append(s)}
+ $('select',s).onchange=e=>go('mission',+e.target.value);$('.pr',s).onclick=()=>printPaper(paperMission(i));bindPhoto(s);bindNotes(s);$$('.vt',s).forEach(x=>Voice.add(x,w[x.dataset.t]));root.append(s)}
 
 // ---- テスト
 let tick
