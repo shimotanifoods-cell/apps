@@ -14,11 +14,12 @@ function qcard(q,{mode,n,rephrase,onDone}={}){const F=fmt(q)
  const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n?n+'　':''}${esc(q.subject)}・${esc(q.skills[0])}</div><p class="prompt">${ruby(q.prompt)}</p>
  ${rephrase?'<div class="say"><label>先に、何を聞かれているか、自分のことばで書こう。声に出すだけでもいいよ。<textarea class="re"></textarea></label></div>':''}
  ${F.html(q)}
- <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.read!==false&&Voice.has()?Voice.html('問題を聞く','vo'):''}</div><div class="out" role="status"></div></div>`)
+ <div class="row acts" style="margin-top:10px"><button class="small hintb">ヒント</button>${q.en?'<button class="small talk">英語を聞く</button>':''}${S.settings.read!==false&&Voice.has()?Voice.html('問題を聞く','vo'):''}</div><div class="out" role="status"></div><div class="mbox"></div></div>`)
  const out=$('.out',c);let log=null,hint=false
  $('.hintb',c).onclick=()=>{hint=true;if(!log?.ok&&!c.dataset.done)out.innerHTML=Teach.say(q,ruby(q.hint),'ask')}
  $('.hintb',c).after(Tutor.button(q,c,()=>hint=true))
  Voice.bind($('.vo',c),()=>q.prompt+'。\n'+(q.choices||[]).map((x,i)=>(i+1)+'番。'+x+'。').join('\n'))
+ Memo.attach($('.acts',c),$('.mbox',c),'q:'+q.id,{subject:q.subject,prompt:q.prompt})
  // せつめいやヒントが出たら、それも聞けるようにする
  new MutationObserver(()=>{const y=$('.say',out);if(y&&!$('.vb',out))Voice.add(y,()=>y.dataset.v||heard(y),'せつめいを聞く')}).observe(out,{childList:true})
  $('.talk',c)?.addEventListener('click',()=>speak(q.en,out))
@@ -87,6 +88,7 @@ function runTest(root,t){
  const stat=()=>{const n=Object.keys(t.ans).length;$('.st',s).textContent='答えた '+n+' / '+t.ids.length+(t.hold.length?'　ほりゅう '+t.hold.length:'')}
  t.items.forEach((q,n)=>{const c=el(`<div class="q" data-q="${esc(q.id)}"><div class="tag">${n+1}　${esc(q.subject)}</div><p class="prompt">${ruby(q.prompt)}</p>${fmt(q).html(q,t.ans[q.id])}<label class="inline" style="margin-top:8px"><input type="checkbox" ${t.hold.includes(q.id)?'checked':''}> ほりゅう（あとで考える）</label></div>`)
   fmt(q).bind(c,q,(g,b)=>{if(g===undefined)delete t.ans[q.id];else t.ans[q.id]=g;fmt(q).pick(c,b);Store.save('tests');stat()},true,t.ans[q.id])
+  const mh=el('<div><div class="row"></div><div class="mbox"></div></div>');c.append(mh);Memo.attach(mh.firstElementChild,mh.lastElementChild,'t:'+t.id+q.id,{subject:q.subject,prompt:q.prompt})
   $('input[type=checkbox]',c).onchange=e=>{t.hold=t.hold.filter(x=>x!==q.id);if(e.target.checked)t.hold.push(q.id);Store.save('tests');stat()};s.append(c)})
  s.append(el('<p class="say">出す前に見直そう。何を聞かれた？ 単位は合っている？</p>'));const b=el('<div class="row"><button class="main sub">答えを出す</button><button class="quit">やめる</button></div>');s.append(b);root.append(s);stat()
  const show=()=>{const left=t.limit*60-Math.floor((Date.now()-t.start)/1000);$('.timer',s).textContent=left>0?'のこり '+Math.floor(left/60)+'分'+String(left%60).padStart(2,'0')+'秒':'時間になったよ。区切りのよい所まででいいよ';if(left<=0)clearInterval(tick)};if(t.limit){show();if(t.limit*60e3>Date.now()-t.start)tick=setInterval(show,1000)}

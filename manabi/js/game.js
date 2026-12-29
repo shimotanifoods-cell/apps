@@ -2,7 +2,7 @@
 'use strict'
 const Game={
  on:()=>!!(THEMES.find(t=>t.id===S.settings.style)||THEMES[0]).game,R:GAME.rules,
- blank:()=>({v:1,made:false,avatar:{skin:0,hair:'bob',hairColor:'choco',color:'sakura',outfit:'o-dress',acc:'a-ribbon',tool:'t-none',job:'adventurer',eye:'brown',bang:'bangs'},exp:0,coin:0,pets:[],pet:0,owned:[],placed:{},paid:{},ledger:[],journal:[],days:[],chests:0,stages:{},friends:[],room:null,buddy:'',stageLog:[],badges:{},title:'t-0'}),
+ blank:()=>({v:1,made:false,avatar:{skin:0,hair:'bob',hairColor:'choco',color:'sakura',outfit:'o-dress',acc:'a-ribbon',tool:'t-none',job:'adventurer',eye:'brown',bang:'bangs',...LOOK0},exp:0,coin:0,pets:[],pet:0,owned:[],placed:{},paid:{},ledger:[],journal:[],days:[],chests:0,stages:{},friends:[],room:null,buddy:'',stageLog:[],badges:{},title:'t-0'}),
  // 足りない項目を足し、こわれた値を直す。前の版の学習記録があれば、その分を一度だけ数える
  norm(){const b=this.blank(),o=S.game&&typeof S.game==='object'?S.game:{},num=(v,m=1e7)=>Number.isFinite(v)&&v>0?Math.min(Math.floor(v),m):0,g={...b,...o},fresh=!o.v
   g.avatar={...b.avatar,...(o.avatar&&typeof o.avatar==='object'?o.avatar:{})};g.exp=num(o.exp);g.coin=num(o.coin);g.chests=num(o.chests);for(const k of['pets','owned','ledger','journal','days'])if(!Array.isArray(g[k]))g[k]=[];for(const k of['placed','paid','badges'])if(!g[k]||typeof g[k]!=='object'||Array.isArray(g[k]))g[k]={}

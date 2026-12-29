@@ -88,6 +88,7 @@ const Art={
  chest:()=>'<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M8 32Q8 10 28 10H52Q72 10 72 32Z" fill="#c98a4e"/><rect x="8" y="32" width="64" height="30" rx="4" fill="#a96f3a"/><path d="M8 32H72M24 11V62M56 11V62" stroke="#f7cf5e" stroke-width="5"/><rect x="33" y="26" width="14" height="16" rx="3" fill="#ffe79a"/><circle cx="40" cy="33" r="2.500" fill="#8a5f3e"/></svg>',
  item(i){const sm={rug:'170 310 320 90',bed:'14 205 200 135',desk:'470 196 156 150',shelf:'462 62 148 114',small:'384 226 96 110',wall:'26 26 190 120'}
   if(i.cat==='tool')return i.art==='none'?`<svg viewBox="0 0 60 60" style="height:70px" aria-hidden="true"><path d="M14 14L46 46M46 14L14 46" stroke="#b79be6" stroke-width="5"/></svg>`:`<svg viewBox="-26 -26 52 52" style="height:70px" aria-hidden="true">${JOBTOOL[i.art]}</svg>`
+  if(i.cat==='bg')return i.art==='auto'?Art.autoBg(S.game,'style="height:92px;width:100%;position:static;border-radius:10px"'):Art.bg(i.id,'style="height:92px;width:100%;border-radius:10px"')
   if(i.cat==='acc'||i.cat==='outfit'){const a={...S.game.avatar,[i.cat]:i.id};return Art.avatar(a,`style="height:92px"`)}
   if(['room','wallp','floor'].includes(i.cat))return Room.thumb(i)
   return Art.town({placed:{[i.slot]:i.id}},0).replace('0 0 640 320','10 166 160 140').replace('role="img" aria-label="自分の家と街"','aria-hidden="true" style="height:92px"')}
