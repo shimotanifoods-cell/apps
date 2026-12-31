@@ -53,6 +53,7 @@ export function start() {
   app().replaceChildren(h('div', { id: 'page' }), h('div', { id: 'player' }), h('nav', { id: 'nav', 'aria-label': 'メニュー' }));
   go({ name: 'home' }); drawPlayer();
 }
+export const working = () => busy;
 export function stopUI() { full = false; app().replaceChildren(); document.body.classList.remove('full'); document.querySelectorAll('dialog').forEach(d => d.remove()); }
 async function go(v, keep) {
   view = v; snap = await snapshot(); const p = $('#page'); if (!p) return;
@@ -93,7 +94,7 @@ function setupCard() {
     h('p', {}, 'Safariのまま音声を入れると、しばらく使わない時にiPhoneが自動で消すことがあります。ホーム画面のアプリから入れれば、選び直しは要りません。'),
     h('ol', { class: 'steps' }, h('li', {}, 'Safariの共有ボタンを押す'), h('li', {}, '「ホーム画面に追加」を選ぶ'), h('li', {}, 'ホーム画面の「長文トレ」を開き、パスワードを決めて音声を入れる')),
     h('details', {}, h('summary', {}, 'このまま試しに使う'), importer()));
-  return h('section', { class: 'card' }, h('h2', {}, '音声を入れましょう'), h('p', {}, '16レッスンの音声をまとめたZIPを1つ選ぶか、MP3をまとめて選びます。レッスンには自動で分かれます。最初の1回だけで済みます。'), importer());
+  return h('section', { class: 'card' }, h('h2', {}, '音声を入れましょう'), h('p', {}, '16レッスンの音声をまとめたZIPを1つ選ぶか、MP3をまとめて選びます。レッスンには自動で分かれます。最初の1回だけで済みます。'), h('p', { class: 'sub' }, isIOS() ? 'パソコンで入れた音声は、このiPhoneには移りません。「ファイル」からZIPを選んでください。' : '音声はこの機械の中だけに入ります。iPhoneでも使う時は、iPhoneでも1回入れてください。'), importer());
 }
 
 // ---------- 取り込み ----------
@@ -116,7 +117,9 @@ function importer(lesson) {
     } catch (e) { out.replaceChildren(h('p', { class: 'err' }, e.message || '取り込めませんでした')); }
     busy = false; wl?.release?.();
   };
-  const pick = (label, attrs, main) => { const i = h('input', { type: 'file', class: 'vh', onchange: e => run(e.target), ...attrs }); if (attrs.dir) i.webkitdirectory = true; return h('label', { class: main ? 'btn main' : 'btn' }, label, i); };
+  // 選んだ後、iPhoneがファイルを取り寄せる間は何も起きないように見えるので、押した時点で案内を出す
+  const wait = () => { if (!busy) out.replaceChildren(h('p', { class: 'waiting' }, h('b', {}, 'ファイルを待っています…')), h('p', { class: 'sub' }, '選んだ後、始まるまで数分かかることがあります。Wi-Fiにつなぎ、この画面を開いたままお待ちください。')); };
+  const pick = (label, attrs, main) => { const i = h('input', { type: 'file', class: 'vh', onclick: wait, oncancel: () => { if (!busy) out.replaceChildren(h('p', { class: 'sub' }, 'ファイルは選ばれませんでした。')); }, onchange: e => run(e.target), ...attrs }); if (attrs.dir) i.webkitdirectory = true; return h('label', { class: main ? 'btn main' : 'btn' }, label, i); };
   const canDir = !isIOS() && 'webkitdirectory' in document.createElement('input');
   return h('div', {}, h('div', { class: 'row' }, pick('ZIP・MP3を選ぶ', { multiple: true, accept: '.zip,.mp3,audio/mpeg,application/zip' }, true), canDir && !lesson && pick('フォルダを選ぶ', { dir: 1 })), out);
 }

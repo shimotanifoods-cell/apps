@@ -1,7 +1,7 @@
 // アプリの画面だけをオフライン用に保存する。教材（音声・本文）はここでは扱わない。
 // ファイルを変えたら VERSION を必ず上げる。
 const PREFIX = 'chobun-';
-const VERSION = PREFIX + '1.2.0';
+const VERSION = PREFIX + '1.2.1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/auth.js', 'js/changelog.js', 'js/config.js', 'js/update.js', 'js/content.js', 'js/db.js', 'js/decor.js', 'js/importer.js', 'js/player.js',
   'js/progress.js', 'js/recorder.js', 'js/segments.js', 'js/ui.js', 'js/util.js',

@@ -34,7 +34,7 @@ function chandelier(t) {
   g.globalCompositeOperation = 'lighter'; g.globalAlpha = fade * (.26 + Math.sin(t * 1.1) * .05); g.drawImage(glow, -260, -130, 520, 520); g.globalCompositeOperation = 'source-over'; g.globalAlpha = fade;
   const silver = g.createLinearGradient(-150, 0, 150, 60); ['#3f5f70', '#e6f0f5', '#5d7c8d', '#f7fcfe', '#52707f', '#dbe8ee', '#3f5f70'].forEach((c, i) => silver.addColorStop(i / 6, c));
   g.strokeStyle = silver; g.fillStyle = silver; g.lineCap = 'round';
-  g.lineWidth = 1.5; for (let y = -140; y < 18; y += 8) { g.beginPath(); g.ellipse(0, y, 2.4, 4.6, 0, 0, TAU); g.stroke(); }
+  g.strokeStyle = '#5b7a8b'; g.lineWidth = 1.7; for (let y = -140; y < 18; y += 8) { g.beginPath(); g.ellipse(0, y, 2.4, 4.6, 0, 0, TAU); g.stroke(); } g.strokeStyle = silver;
   for (const [y, w, h] of [[24, 15, 5], [34, 9, 7], [52, 6, 13], [70, 13, 6], [88, 8, 13], [108, 17, 7], [128, 9, 14], [150, 20, 8], [168, 11, 8]]) { g.beginPath(); g.ellipse(0, y, w, h, 0, 0, TAU); g.fill(); }
   CUPS.forEach(([x, y], i) => { // 腕
     const up = i > 6, y0 = up ? 72 : 150; if (!x) return; g.lineWidth = up ? 2.4 : 3.1;
@@ -55,15 +55,17 @@ function chandelier(t) {
   for (const q of glints) { const v = Math.max(0, Math.sin(t * q.f + q.p)) ** 9; if (v < .03) continue; g.globalAlpha = fade * v; const s = 9 + v * 15; g.drawImage(star, q.x - s / 2, q.y - s / 2, s, s); }
   g.restore();
 }
-// 濡れた床への映り込み: 描いたシャンデリアを上下逆に、さざ波でずらしながら薄く重ねる
+// 濡れた床への映り込み: 上下逆の写しを1枚だけ小さく作り、さざ波でずらしながら薄く重ねる
+const pool = document.createElement('canvas'), pg = pool.getContext('2d');
 function wetFloor(t) {
-  const d = cv.width / W, h = Math.min(H * .34, size + top), n = 44, dh = h / n;
+  const d = cv.width / W, src = size + top, h = Math.min(H * .34, src), n = Math.ceil(h / 4), dh = h / n;
+  const w = Math.round(W), ph = Math.round(h); if (pool.width !== w || pool.height !== ph) { pool.width = w; pool.height = ph; }
+  pg.setTransform(1, 0, 0, -1, 0, ph); pg.clearRect(0, 0, w, ph); pg.drawImage(cv, 0, 0, cv.width, src * d, 0, 0, w, ph);
   g.save(); g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
-    const k = i / n, wave = Math.sin(t * 1.3 + i * .55) * (1 + k * 5) + Math.sin(t * .8 + i * .21) * 2;
+    const k = i / n, wave = Math.sin(t * 1.3 + k * 24) * (.6 + k * 3.4) + Math.sin(t * .8 + k * 9) * 1.6;
     g.globalAlpha = fade * .42 * (1 - k * .55);
-    const sy = Math.max(0, (size + top) * (1 - (i + 1) / n)); // 下から順に写す
-    g.drawImage(cv, 0, sy * d, cv.width, Math.max(1, (size + top) / n * d), wave, H - h + i * dh, W, dh + .6);
+    g.drawImage(pool, 0, i * dh, w, dh, wave, H - h + i * dh, W, dh);
   }
   g.restore();
 }

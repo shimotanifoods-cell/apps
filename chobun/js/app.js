@@ -2,7 +2,7 @@ import { $, toast } from './util.js';
 import { LOCK_AFTER_MS } from './config.js';
 import * as auth from './auth.js';
 import { player } from './player.js';
-import { keypad, ask, start, stopUI } from './ui.js';
+import { keypad, ask, start, stopUI, working } from './ui.js';
 import { relayout } from './decor.js';
 import * as update from './update.js';
 import { discard, stop as stopRec } from './recorder.js';
@@ -30,7 +30,7 @@ async function lock() {
 addEventListener('app-lock', lock);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
-  else if (open && hiddenAt && Date.now() - hiddenAt > LOCK_AFTER_MS && !player.playing) lock();
+  else if (open && hiddenAt && Date.now() - hiddenAt > LOCK_AFTER_MS && !player.playing && !working()) lock();
 });
 if (!globalThis.crypto?.subtle || !globalThis.indexedDB) root.textContent = 'このアプリは https:// のページで開いてください。';
 else lock().catch(e => { console.error(e); root.textContent = '保存場所を開けませんでした。プライベートブラウズを終了して、開き直してください。'; });
