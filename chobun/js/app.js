@@ -3,20 +3,21 @@ import { LOCK_AFTER_MS } from './config.js';
 import * as auth from './auth.js';
 import { player } from './player.js';
 import { keypad, ask, start, stopUI, working } from './ui.js';
+import * as S from './study.js';
 import { relayout } from './decor.js';
 import * as update from './update.js';
 import { discard, stop as stopRec } from './recorder.js';
 
 const root = $('#app'); let open = false, hiddenAt = 0;
 const show = el => { delete document.body.dataset.view; root.replaceChildren(el); relayout(); };
-async function unlock() { open = true; await update.migrate(); await player.init(); start(); }
+async function unlock() { open = true; await update.migrate(); await player.init(); await S.init(); start(); }
 function firstPin(note = '家族で使う4桁の数字を決めてください') {
   show(keypad({ title: 'パスワードを決める', note, onDone: async a => {
     show(keypad({ title: 'もう一度入力', onDone: async b => { if (a !== b) return firstPin('一致しませんでした。もう一度決めてください'); await auth.setPin(b); await unlock(); } }));
   } }));
 }
 async function lock() {
-  open = false; player.close(); await stopRec().catch(() => {}); discard(); stopUI(); document.body.className = '';
+  open = false; S.closeReader(true); player.close(); await stopRec().catch(() => {}); discard(); stopUI(); document.body.className = '';
   document.querySelectorAll('body > .lock').forEach(x => x.remove());
   if (!await auth.hasPin()) return firstPin();
   const w = await auth.waitSec();

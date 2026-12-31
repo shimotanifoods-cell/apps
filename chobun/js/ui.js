@@ -8,6 +8,8 @@ import * as C from './content.js';
 import * as rec from './recorder.js';
 import * as auth from './auth.js';
 import { clear } from './db.js';
+import * as Study from './study.js';
+import * as R from './review.js';
 import * as update from './update.js';
 import { CHANGES } from './changelog.js';
 import { relayout, celebrate, setStill } from './decor.js';
@@ -53,17 +55,19 @@ export function start() {
   app().replaceChildren(h('div', { id: 'page' }), h('div', { id: 'player' }), h('nav', { id: 'nav', 'aria-label': 'メニュー' }));
   go({ name: 'home' }); drawPlayer();
 }
-export const working = () => busy;
+export const working = () => busy, setBusy = v => { busy = v; }, snapNow = () => snap;
+export const showFull = () => { full = true; drawPlayer(); };
 export function stopUI() { full = false; app().replaceChildren(); document.body.classList.remove('full'); document.querySelectorAll('dialog').forEach(d => d.remove()); }
-async function go(v, keep) {
-  view = v; snap = await snapshot(); const p = $('#page'); if (!p) return;
-  const y = scrollY, page = { home, lesson, record, settings }[v.name];
+export async function go(v, keep) {
+  if (v.name !== 'lesson' || tab !== 'text') Study.leaveText(); view = v; snap = await snapshot(); const p = $('#page'); if (!p) return;
+  const y = scrollY, page = { home, lesson, record, settings, book: Study.bookView, review: Study.reviewView }[v.name];
   p.replaceChildren(await page(v)); if (!keep) scrollTo(0, 0); else scrollTo(0, y);
   if (document.body.dataset.view !== v.name) { document.body.dataset.view = v.name; relayout(); }
-  const T = [['home', 'book', 'レッスン'], ['record', 'chart', '記録'], ['settings', 'gear', '設定']], cur = v.name === 'lesson' ? 'home' : v.name;
-  $('#nav').replaceChildren(...T.map(([n, i, l]) => h('button', { type: 'button', 'aria-current': n === cur ? 'page' : null, onclick: () => go({ name: n }) }, icon(i), l)));
+  const T = [['home', 'play', 'レッスン'], ['book', 'book', '本'], ['review', 'check', '見直し'], ['record', 'chart', '記録'], ['settings', 'gear', '設定']], cur = v.name === 'lesson' ? 'home' : v.name;
+  $('#nav').replaceChildren(...T.map(([n, i, l]) => h('button', { type: 'button', 'aria-current': n === cur ? 'page' : null, onclick: () => go({ name: n }) }, icon(i), l, n === 'review' && R.count() ? h('span', { class: 'dot', 'aria-label': `${R.count()}件` }, R.count()) : null)));
 }
-const refresh = () => $('#page') && !busy && view.name !== 'settings' && !$('.editor') && go(view, true);
+export const reopen = () => go(view);
+export const refresh = () => $('#page') && !busy && !$('.test') && view.name !== 'settings' && !$('.editor') && go(view, true);
 const bar = (a, b, label) => h('div', { class: 'bar', role: 'img', 'aria-label': label || `${b}のうち${a}` }, h('i', { style: `width:${b ? Math.min(100, a / b * 100) : 0}%` }));
 
 // ---------- レッスン一覧 ----------
@@ -127,8 +131,8 @@ function importer(lesson) {
 // ---------- レッスン ----------
 async function lesson({ n }) {
   const L = snap.lessons[n - 1], c = await C.getContent(n);
-  const tabs = [['audio', '音声'], ['text', '本文'], ['words', '単語']];
-  const body = tab === 'audio' ? audioTab(L) : tab === 'text' ? textTab(n, c) : wordsTab(n, c);
+  const tabs = [['audio', '音声'], ['book', '本'], ['text', '本文'], ['words', '単語']];
+  const body = tab === 'audio' ? audioTab(L) : tab === 'book' ? Study.bookTab(n) : tab === 'text' ? textTab(n, c) : wordsTab(n, c);
   return h('main', {}, h('header', { class: 'top' }, h('button', { type: 'button', class: 'back', onclick: () => go({ name: 'home' }) }, icon('back'), '一覧'), h('h1', {}, `Lesson ${n}`), c?.title && h('p', { class: 'sub' }, c.title)),
     h('div', { class: 'seg', role: 'tablist' }, tabs.map(([k, l]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => { tab = k; go(view, true); } }, l))), body);
 }
@@ -144,15 +148,14 @@ function audioTab(L) {
   })))), L.tracks.length < L.total && h('section', { class: 'card' }, h('p', {}, `あと${L.total - L.tracks.length}本足りません。`), importer(L.n)));
 }
 const editBtn = (n, c, label) => h('button', { type: 'button', class: 'btn', onclick: () => editor(n, c) }, label);
-const passages = (c, ja) => c.passages.map(p => h('article', { class: 'text' }, p.title && h('h2', {}, p.title), p.paragraphs.map(q => h('div', { class: 'para' }, q.en && h('p', { lang: 'en' }, q.en), ja && q.ja && h('p', { class: 'ja' }, q.ja)))));
 function textTab(n, c) {
   if (!C.hasBody(c) && !c?.notes) return h('section', { class: 'card' }, h('p', {}, '本文はまだ登録されていません。お手元の本を見ながら追加できます。登録した内容はこの端末の中だけに保存されます。'), editBtn(n, c, '本文を追加'));
-  return h('div', {}, h('div', { class: 'row tools' }, h('button', { type: 'button', class: 'btn', 'aria-pressed': String(showJa), onclick: () => { showJa = !showJa; go(view, true); } }, showJa ? '訳をかくす' : '訳を出す'), editBtn(n, c, '編集')), passages(c, showJa), c.notes && h('section', { class: 'card' }, h('h2', {}, 'メモ'), h('p', { class: 'pre' }, c.notes)));
+  return h('div', {}, h('div', { class: 'row tools' }, h('button', { type: 'button', class: 'btn', 'aria-pressed': String(showJa), onclick: () => { showJa = !showJa; go(view, true); } }, showJa ? '訳をかくす' : '訳を出す'), editBtn(n, c, '編集')), Study.textTools(c, () => go(view, true)), Study.passages(c, showJa), c.notes && h('section', { class: 'card' }, h('h2', {}, 'メモ'), h('p', { class: 'pre' }, c.notes)));
 }
 function wordsTab(n, c) {
   if (!c?.vocab?.length) return h('section', { class: 'card' }, h('p', {}, '単語はまだ登録されていません。'), editBtn(n, c, '単語を追加'));
-  return h('div', {}, h('div', { class: 'row tools' }, h('button', { type: 'button', class: 'btn', 'aria-pressed': String(hideJa), onclick: () => { hideJa = !hideJa; go(view, true); } }, hideJa ? '意味を全部出す' : '意味をかくす'), editBtn(n, c, '編集')), hideJa && h('p', { class: 'hint' }, 'かくれている所を押すと意味が出ます。'),
-    h('ul', { class: 'words' }, c.vocab.map(v => h('li', {}, h('b', { lang: 'en' }, v.en), h('button', { type: 'button', class: hideJa ? 'mean hid' : 'mean', onclick: e => e.currentTarget.classList.remove('hid') }, v.ja, v.note && h('small', {}, v.note))))));
+  return h('div', {}, h('div', { class: 'row tools' }, h('button', { type: 'button', class: 'btn', 'aria-pressed': String(hideJa), onclick: () => { hideJa = !hideJa; go(view, true); } }, hideJa ? '意味を全部出す' : '意味をかくす'), h('button', { type: 'button', class: 'btn main', onclick: () => Study.wordTest(c.vocab.map(v => ({ ...v, lesson: n })), `Lesson ${n}`) }, 'テスト'), editBtn(n, c, '編集')), hideJa && h('p', { class: 'hint' }, 'かくれている所を押すと意味が出ます。'),
+    h('ul', { class: 'words' }, c.vocab.map(v => h('li', {}, Study.wordCheck(n, v), h('b', { lang: 'en' }, v.en), h('button', { type: 'button', class: hideJa ? 'mean hid' : 'mean', onclick: e => e.currentTarget.classList.remove('hid') }, v.ja, v.note && h('small', {}, v.note))))));
 }
 function editor(n, c) {
   const f = C.toForm(c), area = (l, k, rows, help, lang) => h('label', {}, l, h('small', {}, help), h('textarea', { name: k, rows, lang }, f[k]));
@@ -187,8 +190,8 @@ async function settings() {
   return h('main', {}, h('header', { class: 'top' }, h('h1', {}, '設定')),
     h('section', { class: 'card' }, h('h2', {}, '音声'), h('p', {}, `${snap.tracks.length} / ${TOTAL_TRACKS}本（${Math.round(size / 1048576)}MB）`), e?.quota && h('p', { class: 'sub' }, `このアプリに使える残り: 約${((e.quota - e.usage) / 1073741824).toFixed(1)}GB${per ? '・自動で消えない設定になっています' : ''}`), importer(),
       snap.tracks.length ? h('button', { type: 'button', class: 'link danger', onclick: async () => { if (await ask('音声を全部消しますか？', '学習の記録と本文は残ります。もう一度使うには、音声の入れ直しが必要です。', '音声を消す', true)) { player.close(); await clear(['tracks', 'audio']); go(view); } } }, '音声を全部消す') : null),
-    h('section', { class: 'card' }, h('h2', {}, '本の内容をまとめて追加'), h('p', {}, '教材ファイル（JSON）から、本文・訳・単語を一度に入れられます。1レッスンずつなら、レッスンの「本文」から追加できます。'), file('教材ファイルを選ぶ', async t => { const n = await C.importContent(t); toast(`${n}レッスン分を入れました`); go(view); })),
-    h('section', { class: 'card' }, h('h2', {}, '控え'), h('p', {}, '学習の記録・本文・設定をファイルに残します。音声とパスワードは入りません。機種変更の前に取ってください。'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: async () => { if (await saveFile(`長文トレ控え_${dayKey()}.json`, await C.makeBackup())) toast('控えを作りました'); } }, '控えを作る'), file('控えから戻す', async t => { if (!await ask('控えから戻しますか？', '今の学習の記録と本文は、控えの内容に置きかわります。', '戻す', true)) return; player.close(); await C.restoreBackup(t); await player.init(); toast('戻しました'); go(view); }))),
+    h('section', { class: 'card' }, h('h2', {}, '本の内容をまとめて追加'), h('p', {}, '教材ファイル（JSON）から、本文・訳・単語を一度に入れられます。1レッスンずつなら、レッスンの「本文」から追加できます。'), file('教材ファイルを選ぶ', async t => { const n = await C.importContent(t); await Study.init(); toast(`${n}レッスン分を入れました`); go(view); })),
+    h('section', { class: 'card' }, h('h2', {}, '控え'), h('p', {}, '学習の記録・本文・本の区切り・見直しのチェック・設定をファイルに残します。音声・本のPDF・パスワードは入りません。機種変更の前に取ってください。'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: async () => { if (await saveFile(`長文トレ控え_${dayKey()}.json`, await C.makeBackup())) toast('控えを作りました'); } }, '控えを作る'), file('控えから戻す', async t => { if (!await ask('控えから戻しますか？', '今の学習の記録と本文は、控えの内容に置きかわります。', '戻す', true)) return; player.close(); await C.restoreBackup(t); await player.init(); await Study.init(); toast('戻しました'); go(view); }))),
     h('section', { class: 'card' }, h('h2', {}, 'シャンデリアのきらめき'), h('div', { class: 'seg' }, [[false, '動かす'], [true, '静かに灯す']].map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(!!player.set.still === v), onclick: async () => { await player.change({ still: v }); applyStill(); go(view, true); } }, l)))),
     h('section', { class: 'card' }, h('h2', {}, 'パスワード'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: changePin }, 'パスワードを変える'), h('button', { type: 'button', class: 'btn', onclick: () => dispatchEvent(new Event('app-lock')) }, '今すぐロック'))),
     h('section', { class: 'card' }, h('h2', {}, 'アプリの更新'), h('p', {}, `今の版は ${APP_VERSION} です。更新しても、音声・記録・本文・パスワードは残ります。`),
@@ -231,7 +234,7 @@ export function drawPlayer() {
     h('div', { class: 'ctls' }, b('prev', '前の音声', 'prev', () => player.step(-1)), h('button', { type: 'button', class: 'ctl skip', 'data-f': 'b5', 'aria-label': '5秒もどる', onclick: () => player.skip(-5) }, '−5秒'), b('play', player.playing ? '一時停止' : '再生', player.playing ? 'pause' : 'play', () => player.toggle(), 'big'), h('button', { type: 'button', class: 'ctl skip', 'data-f': 'f5', 'aria-label': '5秒すすむ', onclick: () => player.skip(5) }, '＋5秒'), b('next', '次の音声', 'next', () => player.step(1))),
     h('section', { class: 'pbox' }, h('div', { class: 'line' }, h('h3', {}, '速さ'), h('div', { class: 'stepper' }, h('button', { type: 'button', 'data-f': 'r-', 'aria-label': '遅くする', disabled: ri === 0, onclick: () => rate(-1) }, '−'), h('output', {}, `${S.rate}倍`), h('button', { type: 'button', 'data-f': 'r+', 'aria-label': '速くする', disabled: ri === RATES.length - 1, onclick: () => rate(1) }, '＋')))),
     !ph && h('section', { class: 'pbox' }, h('h3', {}, '反復'), opt('loop', [['next', '次へ進む'], ['one', '1本'], ['all', '全体'], ['stop', '1回だけ']], '反復の範囲'),
-      h('button', { type: 'button', class: 'btn wide' + (A != null ? ' on' : ''), 'data-f': 'ab', onclick: () => { if (!player.markAB()) toast('もう少し先で押してください'); } }, A == null ? '区間をくり返す：ここから' : B == null ? `${clock(A)} から … ここまで` : `${clock(A)}〜${clock(B)} をくり返し中（解除）`)),
+      h('button', { type: 'button', class: 'btn wide' + (A != null ? ' on' : ''), 'data-f': 'ab', onclick: () => { if (!player.markAB()) toast('もう少し先で押してください'); } }, A == null ? '区間をくり返す：ここから' : B == null ? `${clock(A)} から … ここまで` : `${clock(A)}〜${clock(B)} をくり返し中（解除）`), B != null && Study.clipBtn(t, A, B)),
     phraseBox(ph, opt), recBox(), ui.text ||= h('div')));
   $('.sheet').scrollTop = y; if (focus) box.querySelector(`[data-f="${focus}"]`)?.focus({ preventScroll: true });
   textBox(t.lesson); tick();
@@ -241,7 +244,7 @@ function phraseBox(ph, opt) {
   if (!ph.segs) return h('section', { class: 'pbox' }, h('h3', {}, 'シャドーイング'), h('p', { role: 'status' }, 'フレーズに分けています…'));
   const say = { listen: '聞く', speak: '声に出す', idle: '再生で始まります' }[ph.phase];
   return h('section', { class: 'pbox phrase ' + ph.phase }, h('h3', {}, 'シャドーイング'), h('div', { class: 'phase', role: 'status' }, h('b', {}, say), ph.phase === 'speak' && h('i', { style: `animation-duration:${ph.gapMs}ms` })),
-    h('div', { class: 'line' }, h('button', { type: 'button', class: 'btn', 'data-f': 'p-', onclick: () => player.phraseStep(-1) }, '前'), h('span', {}, `${ph.k + 1} / ${ph.segs.length}${player.set.times > 1 ? `（${ph.r + 1}回目）` : ''}`), h('button', { type: 'button', class: 'btn', 'data-f': 'p+', onclick: () => player.phraseStep(1) }, '次')),
+    h('div', { class: 'line' }, h('button', { type: 'button', class: 'btn', 'data-f': 'p-', onclick: () => player.phraseStep(-1) }, '前'), h('span', {}, `${ph.k + 1} / ${ph.segs.length}${player.set.times > 1 ? `（${ph.r + 1}回目）` : ''}`), h('button', { type: 'button', class: 'btn', 'data-f': 'p+', onclick: () => player.phraseStep(1) }, '次')), Study.clipBtn(player.t, ...ph.segs[ph.k]),
     h('h4', {}, '声に出す時間'), opt('gap', [[0, 'なし'], [1, '同じ'], [1.2, '少し長め'], [1.8, '長い']], '声に出す時間'), h('h4', {}, '1フレーズの回数'), opt('times', [[1, '1回'], [2, '2回'], [3, '3回'], [5, '5回']], 'くり返す回数'), h('h4', {}, '区切り'), opt('split', [['short', '短く'], ['mid', 'ふつう'], ['long', '長く']], '区切りの長さ'),
     h('button', { type: 'button', class: 'btn wide', 'data-f': 'ph', onclick: () => player.stopPhrase() }, 'フレーズ練習を終える'));
 }
@@ -256,7 +259,7 @@ function recBox() {
 async function textBox(n) {
   const slot = ui.text; if (slot.dataset.n === String(n) && slot.dataset.at === String(slot._at)) { const c = await C.getContent(n); if ((c?.updatedAt || 0) === slot._at) return; }
   const c = await C.getContent(n); slot.dataset.n = n; slot._at = c?.updatedAt || 0; slot.dataset.at = slot._at;
-  slot.replaceChildren(C.hasBody(c) ? h('details', { class: 'pbox' }, h('summary', {}, '本文を見る'), passages(c, true)) : '');
+  slot.replaceChildren(C.hasBody(c) ? h('details', { class: 'pbox' }, h('summary', {}, '本文を見る'), Study.passages(c, true)) : '');
 }
 function tick() {
   const d = player.dur, c = player.a.currentTime; if (ui.line) ui.line.style.width = `${d ? c / d * 100 : 0}%`;

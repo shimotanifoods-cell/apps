@@ -1,5 +1,5 @@
 // 教材の「枠」だけを持つ。本文・音声・問題は絶対にここへ書かない（端末内にだけ保存する）。
-export const APP_VERSION = '1.2.1';
+export const APP_VERSION = '1.3.0';
 export const LESSON_COUNT = 16;
 // 各レッスンの音声の本数。取り込みもれの確認に使う。
 export const expectedTracks = lesson => (lesson === 1 ? 23 : 14);
